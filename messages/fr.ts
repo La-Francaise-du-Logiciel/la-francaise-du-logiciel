@@ -292,6 +292,16 @@ export const fr = {
           },
         ],
       },
+      areas: {
+        title: 'Où nous intervenons',
+        intro:
+          'Une équipe à distance, un fondateur à Strasbourg, l’autre en région parisienne : nous nous déplaçons là où le projet le demande.',
+      },
+      sectors: {
+        title: 'Pour quels métiers',
+        intro:
+          'Le sur mesure prend tout son sens là où les logiciels du marché imposent leurs cases. Quelques métiers où nous savons quoi construire :',
+      },
     },
 
     audit: {
@@ -470,7 +480,7 @@ export const fr = {
         items: [
           {
             title: 'Qu’est-ce qu’un logiciel souverain ?',
-            desc: 'Un logiciel dont vous maîtrisez le code, les données et les comptes techniques qui le font fonctionner. Vous pouvez le confier à l’équipe de votre choix, l’héberger où vous voulez et en sortir avec vos données : la souveraineté se mesure à la facilité de départ, pas au drapeau sur la plaquette.',
+            desc: 'Un logiciel dont vous maîtrisez le code, les données et les comptes techniques qui le font fonctionner. Vous pouvez le confier à l’équipe de votre choix, l’héberger où vous voulez et en sortir avec vos données : la souveraineté se mesure au coût du départ, pas au drapeau sur la plaquette.',
           },
           {
             title: 'Souveraineté et hébergement en Europe, est-ce la même chose ?',
@@ -603,6 +613,24 @@ export const fr = {
   },
 
   /**
+   * The chrome around the location pages, whose copy lives in
+   * content/locations/ for the same reason the articles live outside the
+   * catalogues: a place is addressed in its own language.
+   */
+  locations: {
+    also: 'Nous intervenons aussi',
+    /** {place} is the location's `inPlace`: `à Paris`, `en Alsace`. */
+    link: 'Logiciel sur mesure {place}',
+  },
+
+  /** Chrome around the industry pages of content/sectors/, same regime. */
+  sectors: {
+    also: 'Voir aussi',
+    /** {sector} is the sector's `forSector`: `pour le BTP et les artisans`. */
+    link: 'Logiciel {sector}',
+  },
+
+  /**
    * The chrome around the articles: index header, bylines, labels. The
    * articles themselves live in content/articles/, outside the catalogues,
    * because they exist only in the language they were written in.
@@ -674,6 +702,9 @@ export const fr = {
         ],
       },
     ],
+    /** Lead-ins of the landing-page rows; the links come from the registries. */
+    byRegion: 'Par région :',
+    byTrade: 'Par métier :',
     /** {year} is replaced at render time. */
     copyright: '© {year} La Française du Logiciel. Tous droits réservés.',
     legal: 'Mentions légales',

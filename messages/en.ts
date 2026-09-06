@@ -288,6 +288,16 @@ export const en = {
           },
         ],
       },
+      areas: {
+        title: 'Where we work',
+        intro:
+          'A remote team, one founder in Strasbourg, the other near Paris: we travel wherever the project needs us.',
+      },
+      sectors: {
+        title: 'For which trades',
+        intro:
+          'Custom software earns its keep where off-the-shelf tools impose their boxes. A few trades where we know what to build:',
+      },
     },
 
     audit: {
@@ -601,6 +611,23 @@ export const en = {
   },
 
   /**
+   * The chrome around the location pages, whose copy lives in
+   * content/locations/. French-only today, like the articles.
+   */
+  locations: {
+    also: 'We also work',
+    /** {place} is the location's `inPlace` form. */
+    link: 'Custom software {place}',
+  },
+
+  /** Chrome around the industry pages of content/sectors/, same regime. */
+  sectors: {
+    also: 'See also',
+    /** {sector} is the sector's `forSector` form. */
+    link: 'Software {sector}',
+  },
+
+  /**
    * The chrome around the articles. The articles themselves live in
    * content/articles/ and exist only in the language they were written in;
    * these strings wait for the first English article.
@@ -671,6 +698,9 @@ export const en = {
         ],
       },
     ],
+    /** Lead-ins of the landing-page rows; the links come from the registries. */
+    byRegion: 'By region:',
+    byTrade: 'By trade:',
     /** {year} is replaced at render time. */
     copyright: '© {year} La Française du Logiciel. All rights reserved.',
     legal: 'Legal notice',

@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { prefersMarkdown } from '@/lib/accept'
 import { ARTICLES_BASE } from '@/lib/articles'
+import { LOCATIONS_BASE } from '@/lib/locations'
+import { SECTORS_BASE } from '@/lib/sectors'
 import {
   isLocale,
   LOCALE_COOKIE,
@@ -152,8 +154,8 @@ function pageOf(markdownPath: string): string {
  * negotiated request and a `.md` address.
  */
 function markdownFor(request: NextRequest, pathname: string): NextResponse | null {
-  const article = articleMarkdownFor(request, pathname)
-  if (article) return article
+  const section = sectionMarkdownFor(request, pathname)
+  if (section) return section
 
   const id = pageIdOf(pathname)
   if (id === null || !isPublicPage(id)) return null
@@ -162,17 +164,29 @@ function markdownFor(request: NextRequest, pathname: string): NextResponse | nul
 }
 
 /**
- * The article routes, matched on shape alone: the registry stays out of
- * the middleware bundle, and a slug it does not know 404s at the route
- * handler, which owns the registry anyway.
+ * The registry-backed sections — articles, location pages — matched on
+ * path shape alone: the registries stay out of the middleware bundle, and
+ * a slug they do not know 404s at the route handler, which owns the
+ * registry anyway. `index` says whether the base path itself has a
+ * markdown document; the locations do not.
  */
-function articleMarkdownFor(request: NextRequest, pathname: string): NextResponse | null {
-  for (const [locale, base] of Object.entries(ARTICLES_BASE)) {
-    if (pathname === base) return rewriteToMarkdown(request, locale, 'articles')
-    if (pathname.startsWith(`${base}/`)) {
-      const slug = pathname.slice(base.length + 1)
-      if (slug && !slug.includes('/')) {
-        return rewriteToMarkdown(request, locale, `articles/${slug}`)
+const CONTENT_SECTIONS: { bases: Record<string, string>; segment: string; index: boolean }[] = [
+  { bases: ARTICLES_BASE, segment: 'articles', index: true },
+  { bases: LOCATIONS_BASE, segment: 'logiciel-sur-mesure', index: false },
+  { bases: SECTORS_BASE, segment: 'logiciel-metier', index: false },
+]
+
+function sectionMarkdownFor(request: NextRequest, pathname: string): NextResponse | null {
+  for (const { bases, segment, index } of CONTENT_SECTIONS) {
+    for (const [locale, base] of Object.entries(bases)) {
+      if (pathname === base) {
+        return index ? rewriteToMarkdown(request, locale, segment) : null
+      }
+      if (pathname.startsWith(`${base}/`)) {
+        const slug = pathname.slice(base.length + 1)
+        if (slug && !slug.includes('/')) {
+          return rewriteToMarkdown(request, locale, `${segment}/${slug}`)
+        }
       }
     }
   }

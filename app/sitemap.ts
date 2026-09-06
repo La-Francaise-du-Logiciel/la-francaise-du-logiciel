@@ -1,6 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { ARTICLES, articleLocales, articlesFor } from '@/content/articles'
+import { LOCATIONS } from '@/content/locations'
+import { SECTORS } from '@/content/sectors'
 import { articlePath, articlesIndexPath, lastModifiedOf } from '@/lib/articles'
+import { locationPath } from '@/lib/locations'
+import { sectorPath } from '@/lib/sectors'
 import { alternateLanguages, publicPaths, type PublicPageId } from '@/lib/routes'
 import { absoluteUrl } from '@/lib/site'
 
@@ -58,5 +62,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  return [...pages, ...indexes, ...articles]
+  const locations: MetadataRoute.Sitemap = LOCATIONS.map((location) => ({
+    url: absoluteUrl(locationPath(location)),
+    lastModified: day(lastModifiedOf(location)),
+    priority: 0.6,
+  }))
+
+  const sectors: MetadataRoute.Sitemap = SECTORS.map((sector) => ({
+    url: absoluteUrl(sectorPath(sector)),
+    lastModified: day(lastModifiedOf(sector)),
+    priority: 0.6,
+  }))
+
+  return [...pages, ...indexes, ...articles, ...locations, ...sectors]
 }

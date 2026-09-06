@@ -54,11 +54,24 @@ export function ArticleBody({ article }: { article: Article }) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
       <div className="max-w-2xl">
-        {article.sections.map((section, i) => (
-          <ArticleSection key={section.title ?? i} section={section} depth={2} />
-        ))}
+        <BlockSections sections={article.sections} />
       </div>
     </div>
+  )
+}
+
+/**
+ * The body alone, for any page written in the Section/Block vocabulary —
+ * the articles here, the location pages elsewhere. The caller owns the
+ * container and its measure.
+ */
+export function BlockSections({ sections }: { sections: readonly Section[] }) {
+  return (
+    <>
+      {sections.map((section, i) => (
+        <ArticleSection key={section.title ?? i} section={section} depth={2} />
+      ))}
+    </>
   )
 }
 

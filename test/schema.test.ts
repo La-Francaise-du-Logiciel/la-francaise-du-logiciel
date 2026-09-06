@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ARTICLES } from '@/content/articles'
+import { LOCATIONS } from '@/content/locations'
+import { SECTORS } from '@/content/sectors'
 import { authorOf, lastModifiedOf } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
 import { getMessages, locales } from '@/lib/i18n'
@@ -7,8 +9,10 @@ import { CATALOGUE_PAGES, PAGES } from '@/lib/routes'
 import {
   articleGraph,
   articlesIndexGraph,
+  locationGraph,
   organizationSchema,
   pageGraph,
+  sectorGraph,
   serializeGraph,
   siteGraph,
 } from '@/lib/schema'
@@ -113,12 +117,34 @@ describe('the article graph', () => {
   })
 })
 
+describe('the landing graphs', () => {
+  const landings = [
+    ...LOCATIONS.map((location) => ({ landing: location, graph: locationGraph(location) })),
+    ...SECTORS.map((sector) => ({ landing: sector, graph: sectorGraph(sector) })),
+  ]
+
+  it.each(landings)('walks home, the service, then $landing.slug', ({ landing, graph }) => {
+    const [page, breadcrumb, service] = graph as Record<string, unknown>[]
+
+    expect(page['@type']).toBe('WebPage')
+    expect(page.name).toBe(landing.metaTitle)
+    expect(service['@type']).toBe('Service')
+    expect(page.mainEntity).toEqual({ '@id': service['@id'] })
+
+    const trail = breadcrumb.itemListElement as { position: number; name: string }[]
+    expect(trail.map((step) => step.position)).toEqual([1, 2, 3])
+    expect(trail[2].name).toBe(landing.name)
+  })
+})
+
 describe('serializeGraph', () => {
   it('resolves every reference to a node the page actually emits', () => {
     const graph = [
       ...siteGraph('fr'),
       ...pageGraph('audit', 'fr'),
       ...ARTICLES.flatMap((article) => articleGraph(article)),
+      ...LOCATIONS.flatMap((location) => locationGraph(location)),
+      ...SECTORS.flatMap((sector) => sectorGraph(sector)),
     ]
     const ids = new Set(graph.map((node) => node['@id'] as string))
     const referenced = JSON.stringify(graph).matchAll(/\{"@id":"([^"]+)"\}/g)

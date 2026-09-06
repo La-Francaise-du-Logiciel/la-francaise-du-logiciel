@@ -131,6 +131,34 @@ describe('markdown negotiation', () => {
     expect(rewriteOf(get(path, MARKDOWN))).toContain(`/api/markdown/${target}`)
   })
 
+  it.each([
+    ['/logiciel-sur-mesure/strasbourg', 'fr/logiciel-sur-mesure/strasbourg'],
+    ['/logiciel-sur-mesure/paris', 'fr/logiciel-sur-mesure/paris'],
+  ])('routes the location page %s to its markdown when asked', (path, target) => {
+    expect(rewriteOf(get(path, MARKDOWN))).toContain(`/api/markdown/${target}`)
+  })
+
+  /* The locations have no index document, so the bare base is an unknown
+     path and gets the markdown 404 rather than a broken rewrite. */
+  it('sends the bare location base to the markdown 404', () => {
+    expect(rewriteOf(get('/logiciel-sur-mesure', MARKDOWN))).toContain('/api/markdown/fr/_missing')
+  })
+
+  it('answers a location .md address from the location markdown route', () => {
+    expect(rewriteOf(get('/logiciel-sur-mesure/alsace.md', BROWSER))).toContain(
+      '/api/markdown/fr/logiciel-sur-mesure/alsace',
+    )
+  })
+
+  it('routes an industry page to its markdown when asked', () => {
+    expect(rewriteOf(get('/logiciel-metier/btp', MARKDOWN))).toContain(
+      '/api/markdown/fr/logiciel-metier/btp',
+    )
+    expect(rewriteOf(get('/logiciel-metier/industrie.md', BROWSER))).toContain(
+      '/api/markdown/fr/logiciel-metier/industrie',
+    )
+  })
+
   it('answers an article .md address from the article markdown route', () => {
     expect(rewriteOf(get('/articles/pourquoi-nous-lancons-la-francaise-du-logiciel.md', BROWSER))).toContain(
       '/api/markdown/fr/articles/pourquoi-nous-lancons-la-francaise-du-logiciel',

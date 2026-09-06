@@ -54,8 +54,9 @@ export function articlePath(article: Article): string {
   return `${ARTICLES_BASE[article.locale]}/${article.slug}`
 }
 
-export function lastModifiedOf(article: Article): string {
-  return article.updated ?? article.published
+/** Shared with the location pages, which carry the same pair of dates. */
+export function lastModifiedOf(dated: { published: string; updated?: string }): string {
+  return dated.updated ?? dated.published
 }
 
 /** `2026-09-05` as `5 septembre 2026`, in the article's own language. */

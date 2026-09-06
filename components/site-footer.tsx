@@ -1,10 +1,17 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
 import { BrandBanner } from '@/components/logo'
+import { locationsFor } from '@/content/locations'
+import { sectorsFor } from '@/content/sectors'
 import { format, getMessages, type Locale } from '@/lib/i18n'
+import { locationPath } from '@/lib/locations'
 import { path } from '@/lib/routes'
+import { sectorPath } from '@/lib/sectors'
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = getMessages(locale).footer
+  const areas = locationsFor(locale)
+  const trades = sectorsFor(locale)
 
   return (
     <footer className="border-t border-border">
@@ -40,6 +47,28 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           ))}
         </div>
 
+        {/* The landing pages, as two quiet rows rather than more columns:
+            short anchors, site-wide reach, and no city-links wall. */}
+        {areas.length > 0 || trades.length > 0 ? (
+          <div className="mt-14 flex flex-col gap-2.5">
+            {areas.length > 0 ? (
+              <InlineLinkRow
+                label={t.byRegion}
+                links={areas.map((location) => ({
+                  label: location.name,
+                  href: locationPath(location),
+                }))}
+              />
+            ) : null}
+            {trades.length > 0 ? (
+              <InlineLinkRow
+                label={t.byTrade}
+                links={trades.map((sector) => ({ label: sector.name, href: sectorPath(sector) }))}
+              />
+            ) : null}
+          </div>
+        ) : null}
+
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 sm:flex-row sm:items-center">
           <p className="text-xs text-muted-foreground">
             {format(t.copyright, { year: new Date().getFullYear() })}
@@ -61,6 +90,32 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
       </div>
     </footer>
+  )
+}
+
+/** A label then its links on one wrapping line, separated by middots. */
+function InlineLinkRow({
+  label,
+  links,
+}: {
+  label: string
+  links: readonly { label: string; href: string }[]
+}) {
+  return (
+    <p className="text-xs leading-relaxed text-muted-foreground">
+      <span>{label}</span>{' '}
+      {links.map((link, i) => (
+        <Fragment key={link.href}>
+          {i > 0 ? <span aria-hidden="true"> · </span> : null}
+          <Link
+            href={link.href}
+            className="transition-colors duration-300 ease-out hover:text-foreground"
+          >
+            {link.label}
+          </Link>
+        </Fragment>
+      ))}
+    </p>
   )
 }
 

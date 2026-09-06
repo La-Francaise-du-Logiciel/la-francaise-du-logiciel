@@ -31,7 +31,7 @@ export const pourquoiNousLancons: Article = {
           paragraphs: [
             'Pendant vingt ans, choisir un fournisseur américain était le choix raisonnable : meilleur, moins cher, mieux intégré. Nous avons fait ce choix nous-mêmes, longtemps, et sans regret. Mais ce n’est plus vrai partout, et le risque juridique, lui, n’a fait que grandir.',
             'Le problème n’est pas la qualité de ces outils. C’est la position dans laquelle ils placent celui qui en dépend : un changement de tarif, de conditions ou de politique, et vous n’avez aucun recours. Une entreprise qui ne maîtrise ni son code, ni ses données, ni les comptes qui font fonctionner son logiciel ne possède pas son outil de travail. Elle le loue, à des conditions qu’elle ne négocie pas.',
-            'Nous détaillons cette position dans [nos convictions](/convictions), et ce qu’elle change concrètement sur la page consacrée à la [souveraineté numérique](/souverainete). La version courte : la souveraineté est la capacité de choisir ses dépendances et d’en sortir. Elle ne se décrète pas, elle se construit projet par projet.',
+            'Nous détaillons cette position dans [nos convictions](/convictions), et ce qu’elle change concrètement sur la page consacrée à la [souveraineté numérique](/souverainete). En deux mots : la souveraineté est la capacité de choisir ses dépendances et d’en sortir. Elle ne se décrète pas, elle se construit projet par projet.',
           ],
         },
       ],
@@ -42,7 +42,7 @@ export const pourquoiNousLancons: Article = {
         {
           kind: 'prose',
           paragraphs: [
-            'Deux métiers, qui se répondent. Le premier : le [développement de logiciel sur mesure](/conseil), logiciels métier, applications web et automatisations. Nous partons du fonctionnement réel d’une équipe, pas d’un cahier des charges théorique, et l’objectif est de remplacer les tableurs partagés, les doubles saisies et les relances par e-mail par un outil qui fait le travail à leur place.',
+            'Deux métiers, qui se répondent. Le premier : le [développement de logiciel sur mesure](/conseil), logiciels métier, applications web et automatisations. Nous partons du fonctionnement réel d’une équipe, pas d’un cahier des charges théorique, et l’objectif est de remplacer les tableurs partagés, les doubles saisies et les relances manuelles par un outil qui fait le travail à leur place.',
             'Le second : l’[audit d’applications existantes](/audit). Un outil hérité, un prestataire parti, un logiciel que personne n’ose toucher : nous examinons l’état réel du code, du déploiement et des données, puis nous chiffrons les deux chemins, reprendre ou refaire, pour que la décision repose sur autre chose qu’une impression.',
             'Dans les deux cas, la fin du projet est la même : le code dans un dépôt à votre nom, la documentation, et le contrôle des comptes techniques transférable sur simple demande. C’est le cœur de [notre méthode](/methode).',
           ],

@@ -1,6 +1,10 @@
 import { articleLocales, articlesFor } from '@/content/articles'
+import { locationLocales, locationsFor } from '@/content/locations'
+import { sectorLocales, sectorsFor } from '@/content/sectors'
 import { articlePath } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
+import { locationPath } from '@/lib/locations'
+import { sectorPath } from '@/lib/sectors'
 import { getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
 import { CATALOGUE_PAGES, PAGES, path, type CataloguePageId } from '@/lib/routes'
 import { absoluteUrl } from '@/lib/site'
@@ -90,6 +94,34 @@ function pageIndex(locale: Locale): string {
   ].join('\n')
 }
 
+/** The local landing pages: same offer, addressed to a place. */
+function locationIndex(): string[] {
+  return locationLocales().map((locale) =>
+    [
+      `## Service areas in ${LOCALE_ENGLISH_NAMES[locale]}`,
+      '',
+      ...locationsFor(locale).map(
+        (location) =>
+          `- [${location.metaTitle}](${absoluteUrl(locationPath(location))}): ${location.description}`,
+      ),
+    ].join('\n'),
+  )
+}
+
+/** The industry pages: same offer, addressed to a métier. */
+function sectorIndex(): string[] {
+  return sectorLocales().map((locale) =>
+    [
+      `## Industries in ${LOCALE_ENGLISH_NAMES[locale]}`,
+      '',
+      ...sectorsFor(locale).map(
+        (sector) =>
+          `- [${sector.metaTitle}](${absoluteUrl(sectorPath(sector))}): ${sector.description}`,
+      ),
+    ].join('\n'),
+  )
+}
+
 /** The articles, dated, in every locale that has any. */
 function articleIndex(): string[] {
   return articleLocales().map((locale) =>
@@ -120,6 +152,8 @@ function llmsTxt(): string {
     '',
     ...INDEX_LOCALES.flatMap((locale) => [pageIndex(locale), '']),
     ...articleIndex().flatMap((section) => [section, '']),
+    ...locationIndex().flatMap((section) => [section, '']),
+    ...sectorIndex().flatMap((section) => [section, '']),
     '## About the publisher',
     '',
     `- Legal name: ${COMPANY.legalName}, sole trader (entrepreneur individuel)`,

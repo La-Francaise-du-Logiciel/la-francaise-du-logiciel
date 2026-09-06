@@ -8,6 +8,8 @@ import {
   type Article,
 } from '@/lib/articles'
 import { getIntlTag, getMessages, locales, type Locale } from '@/lib/i18n'
+import { locationPath, type Location } from '@/lib/locations'
+import { sectorPath, type Sector } from '@/lib/sectors'
 import { alternateLanguages, PAGES, type CataloguePageId, type PublicPageId } from '@/lib/routes'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 
@@ -146,6 +148,53 @@ export function articlesIndexMetadata(locale: Locale): Metadata {
         'text/markdown': `${canonical}.md`,
         'application/rss+xml': FEED_PATH,
       },
+    },
+    openGraph: {
+      type: 'website',
+      url: absoluteUrl(canonical),
+      siteName: t.brand.name,
+      title,
+      description,
+      locale: openGraphLocale(locale),
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [OG_IMAGE.url],
+    },
+  }
+}
+
+/**
+ * A landing page — a place or a métier: canonical, unique description,
+ * the `.md` variant, and no hreflang, since the page exists only in the
+ * language of what it names.
+ */
+export function locationMetadata(location: Location): Metadata {
+  return landingMetadata(location.locale, location.metaTitle, location.description, locationPath(location))
+}
+
+export function sectorMetadata(sector: Sector): Metadata {
+  return landingMetadata(sector.locale, sector.metaTitle, sector.description, sectorPath(sector))
+}
+
+function landingMetadata(
+  locale: Locale,
+  metaTitle: string,
+  description: string,
+  canonical: string,
+): Metadata {
+  const t = getMessages(locale)
+  const title = metaTitle + t.metadata.titleSuffix
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical,
+      types: { 'text/markdown': `${canonical}.md` },
     },
     openGraph: {
       type: 'website',

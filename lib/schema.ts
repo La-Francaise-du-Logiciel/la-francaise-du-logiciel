@@ -8,6 +8,8 @@ import {
 } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
 import { getIntlTag, getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
+import { locationPath, type Location } from '@/lib/locations'
+import { sectorPath, type Sector } from '@/lib/sectors'
 import { PAGES, path, type CataloguePageId } from '@/lib/routes'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 
@@ -236,6 +238,66 @@ export function pageGraph(id: CataloguePageId, locale: Locale): JsonLdNode[] {
   if (id === 'souverainete') nodes.push(faqSchema(locale))
 
   return nodes
+}
+
+/**
+ * A landing page — a place or a métier: the page, a three-level trail
+ * through the service it specialises, and the service node itself so the
+ * reference resolves.
+ */
+export function locationGraph(location: Location): JsonLdNode[] {
+  return landingGraph(location.locale, location.name, location.metaTitle, location.description, locationPath(location))
+}
+
+export function sectorGraph(sector: Sector): JsonLdNode[] {
+  return landingGraph(sector.locale, sector.name, sector.metaTitle, sector.description, sectorPath(sector))
+}
+
+function landingGraph(
+  locale: Locale,
+  name: string,
+  metaTitle: string,
+  description: string,
+  path: string,
+): JsonLdNode[] {
+  const t = getMessages(locale)
+  const url = absoluteUrl(path)
+  const breadcrumbId = `${url}#breadcrumb`
+
+  return [
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: metaTitle,
+      description,
+      inLanguage: getIntlTag(locale),
+      isPartOf: ref(WEBSITE_ID),
+      about: ref(ORGANIZATION_ID),
+      mainEntity: ref(SERVICE_IDS.conseil),
+      breadcrumb: ref(breadcrumbId),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: t.brand.name,
+          item: absoluteUrl(PAGES.home[locale]),
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: t.pages.conseil.metaTitle,
+          item: absoluteUrl(PAGES.conseil[locale]),
+        },
+        { '@type': 'ListItem', position: 3, name, item: url },
+      ],
+    },
+    serviceSchema('conseil', locale),
+  ]
 }
 
 /** One article: the posting and the trail to it, three levels this time. */
