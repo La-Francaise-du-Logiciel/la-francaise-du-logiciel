@@ -1,6 +1,6 @@
 # Envoi d'e-mails
 
-Le formulaire de contact (`/contact`) poste vers `app/api/contact/route.ts`, qui
+Le formulaire de contact (`/contact`) poste vers `src/pages/api/contact.ts`, qui
 relaie le message via `lib/email`. Scaleway Transactional Email (TEM) est le
 fournisseur par défaut.
 
@@ -9,9 +9,9 @@ fournisseur par défaut.
 Tout le site dépend d'une seule interface, jamais d'un fournisseur :
 
 ```
-components/contact-form.tsx
+src/components/ContactForm.astro
         ↓ POST /api/contact
-app/api/contact/route.ts   ──►   mailer.send(message)      (interface Mailer)
+src/pages/api/contact.ts   ──►   mailer.send(message)      (interface Mailer)
                                         │
                                  lib/email/index.ts        (registre + config)
                                         │
@@ -53,8 +53,9 @@ Variables propres à Scaleway TEM :
 | `SCW_EMAIL_REGION` | `fr-par`. |
 
 En développement, ces valeurs vont dans `.env` ou `.env.local`, tous deux
-ignorés par git. En production, elles vont dans l'environnement de
-l'hébergeur. `.env.example` liste les variables et la marche à suivre côté
+ignorés par git ; `astro.config.mjs` les recopie dans `process.env` pour
+`astro dev`. En production, elles vont dans les variables d'environnement
+du projet Vercel. `.env.example` liste les variables et la marche à suivre côté
 console.
 
 Par défaut, le courrier Scaleway TEM part de
@@ -105,7 +106,7 @@ Ajouter un fournisseur :
    variables d'environnement et construit l'adaptateur.
 3. Documenter les variables dans `.env.example` et ici.
 
-Rien d'autre ne bouge : `app/api/contact/route.ts` et les composants ne
+Rien d'autre ne bouge : `src/pages/api/contact.ts` et les composants ne
 connaissent que l'interface.
 
 ## Erreurs et confidentialité
