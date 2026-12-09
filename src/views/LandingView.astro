@@ -5,8 +5,8 @@ import Faq from '@/src/components/Faq.astro'
 import LandingFacts from '@/src/components/LandingFacts.astro'
 import LinkList from '@/src/components/LinkList.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
-import Section from '@/src/components/Section.astro'
-import type { Locale } from '@/lib/i18n'
+import RailSection from '@/src/components/RailSection.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
 import type { FaqItem, Section as Body } from '@/lib/markdown/render'
 
 /**
@@ -25,19 +25,36 @@ interface Props {
 }
 
 const { page, siblingsTitle, siblings } = Astro.props
+const t = getMessages(page.locale)
 ---
 
 <PageHeader title={page.title} intro={page.description} />
+<LandingFacts locale={page.locale} />
 <div class="landing wrap">
-  <LandingFacts locale={page.locale} />
   <BlockSections sections={page.sections} />
-  <Faq locale={page.locale} items={page.faq} />
 </div>
 {
+  page.faq.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <Faq locale={page.locale} items={page.faq} large openFirst>
+          <Fragment slot="aside">
+            {t.home.faq.aside}{' '}
+            <a class="tlink" href={`mailto:${t.contact.email}`}>
+              {t.home.faq.write}
+            </a>
+            .
+          </Fragment>
+        </Faq>
+      </div>
+    </section>
+  )
+}
+{
   siblings.length > 0 && (
-    <Section title={siblingsTitle}>
+    <RailSection title={siblingsTitle}>
       <LinkList links={siblings} />
-    </Section>
+    </RailSection>
   )
 }
 <ContactCta locale={page.locale} />

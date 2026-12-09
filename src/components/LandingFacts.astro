@@ -1,14 +1,50 @@
 ---
-import BlockSection from '@/src/components/BlockSection.astro'
-import type { Locale } from '@/lib/i18n'
-import { landingFacts } from '@/lib/landing'
+import Button from '@/src/components/Button.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { landingBrief } from '@/lib/landing'
+import { path } from '@/lib/routes'
 
-/** The facts block of a landing page: who, what, how much, who owns the code. */
+/**
+ * The facts of a landing page, on the paper rather than on a card: the
+ * subscription's price set like the home page's, the call beside it, and
+ * the other formulas, the code and who we are as short entries. The
+ * heading is for the outline and for readers of the source; the price
+ * says what the block is.
+ */
 interface Props {
   locale: Locale
 }
+
+const { locale } = Astro.props
+const brief = landingBrief(locale)
+const cta = getMessages(locale).home.offer.cta
 ---
 
-<div class="landing-facts">
-  <BlockSection section={landingFacts(Astro.props.locale)} />
-</div>
+<section class="brief" aria-labelledby="brief-title">
+  <div class="wrap">
+    <div class="brief__grid">
+      <h2 class="visually-hidden" id="brief-title">{brief.title}</h2>
+      <div class="brief__main">
+        <h3 class="brief__name">{brief.subscription.label}</h3>
+        <p class="price">
+          <span class="price__amount">{brief.subscription.price}</span>
+          <span class="price__per">{brief.subscription.per}</span>
+        </p>
+        <p class="brief__terms">{brief.subscription.terms}</p>
+        <div class="actions">
+          <Button href={path('contact', locale)}>{cta}</Button>
+        </div>
+      </div>
+      <dl class="brief__list">
+        {
+          brief.entries.map((entry) => (
+            <div>
+              <dt>{entry.label}</dt>
+              <dd>{entry.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

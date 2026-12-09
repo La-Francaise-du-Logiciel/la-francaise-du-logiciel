@@ -52,6 +52,39 @@ export function landingFacts(locale: Locale): Section {
   }
 }
 
+/**
+ * The same facts, shaped for the page rather than for a list: the
+ * subscription's price set apart, the rest as short entries. The words are
+ * the catalogue's, the ones the markdown prints: the subscription's
+ * sentence is split after its first full stop, `{price} HT par mois` on
+ * one side, its terms on the other.
+ */
+export function landingBrief(locale: Locale) {
+  const t = getMessages(locale).landing
+  const f = t.facts
+  const price = (amount: number) => formatPrice(amount, locale)
+  const [lead, ...terms] = f.subscription.value.split('. ')
+
+  return {
+    title: t.factsTitle,
+    subscription: {
+      label: f.subscription.label,
+      price: price(OFFER.subscriptionMonthly),
+      per: lead.replace('{price}', '').trim(),
+      terms: terms.join('. '),
+    },
+    entries: [
+      { label: f.project.label, value: format(f.project.value, { price: price(OFFER.projectFrom) }) },
+      { label: f.audit.label, value: format(f.audit.value, { price: price(OFFER.auditFrom) }) },
+      { label: f.code.label, value: f.code.value },
+      {
+        label: f.who.label,
+        value: format(f.who.value, { company: COMPANY.tradingName, city: COMPANY.address.city }),
+      },
+    ],
+  }
+}
+
 /** The questions, one subsection each; null when the page has none. */
 export function landingFaq(page: Pick<LandingPage, 'locale' | 'faq'>): Section | null {
   if (!page.faq.length) return null

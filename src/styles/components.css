@@ -423,46 +423,143 @@
   margin-top: 24px;
 }
 
-/* ---------- A landing page's facts: a white card, like the price card ---------- */
+/* ---------- A landing page's facts, on the paper: the price set like the
+   home page's, the other entries beside it, between two ink rules. ---------- */
 
-.landing-facts {
-  max-width: 44rem;
-  padding: clamp(24px, 3vw, 34px) clamp(20px, 3vw, 34px);
-  margin-bottom: clamp(56px, 7vw, 96px);
-  background: var(--white);
-  border-radius: 6px;
-  box-shadow:
-    0 0 0 1px rgb(20 20 20 / 0.08),
-    0 40px 80px -46px rgb(20 20 20 / 0.45);
+.brief {
+  padding-top: clamp(56px, 7vw, 96px);
 }
 
-.landing-facts .block-section > h2 {
-  font-family: var(--text);
-  font-stretch: 100%;
+.brief__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 40px clamp(40px, 6vw, 96px);
+  padding: clamp(26px, 3vw, 36px) 0 clamp(30px, 3.4vw, 44px);
+  border-top: 1px solid var(--ink);
+}
+
+.brief__name {
   font-size: 1.05rem;
   font-weight: 550;
   letter-spacing: -0.01em;
-  margin-bottom: 14px;
 }
 
-.landing-facts .definition-list {
-  margin-top: 0;
-  border-bottom: 0;
+.brief .price {
+  margin-top: 14px;
 }
 
-.landing-facts .definition-list > div {
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+.brief .price__amount {
+  font-size: clamp(3.2rem, 5vw, 4.4rem);
 }
 
-.landing-facts .definition-list dd {
-  font-size: var(--fs-body);
+.brief__terms {
+  max-width: 24rem;
+  margin-top: 14px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.brief .actions {
+  margin-top: 26px;
+}
+
+.brief__list > div {
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+.brief__list > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.brief__list dt {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.brief__list dd {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .brief__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brief__list > div:first-child {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* A landing page's own sections take the argument pages' rail: an ink
+   rule, the heading on the left, the text on the right. */
+.landing .block-sections {
+  max-width: none;
+}
+
+.landing .block-sections > .block-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: clamp(40px, 6vw, 96px);
+  align-content: start;
+  padding-top: clamp(22px, 2.6vw, 30px);
+  border-top: 1px solid var(--ink);
+}
+
+.landing .block-sections > .block-section + .block-section {
+  margin-top: var(--sec-s);
+}
+
+.landing .block-sections > .block-section > * {
+  grid-column: 2;
+  max-width: var(--measure);
+}
+
+.landing .block-sections > .block-section > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 40;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  margin: 0;
+}
+
+/* The opening, before any heading, is the page's standfirst: no rail,
+   set larger, on the right-hand column's axis. */
+.landing .block-sections > .block-section:not(:has(> h2)) {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.landing .block-sections > .block-section:not(:has(> h2)) > p:first-of-type {
+  font-family: var(--text-narrow);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  font-stretch: 88%;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+}
+
+@media (max-width: 860px) {
+  .landing .block-sections > .block-section {
+    grid-template-columns: 1fr;
+  }
+
+  .landing .block-sections > .block-section > *,
+  .landing .block-sections > .block-section > h2 {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+  }
+
+  .landing .block-sections > .block-section > h2 {
+    margin-bottom: 20px;
+  }
 }
 
 /* ---------- Questions: one per line, the answer opens underneath ---------- */
-
-.landing .faq {
-  margin-top: var(--sec-s);
-}
 
 .faq__head {
   display: grid;
@@ -558,52 +655,83 @@
   }
 }
 
-/* ---------- Entries: the articles, the landing indexes ---------- */
+/* ---------- Entries: the articles, the landing indexes. A contents page
+   rather than cards: each title large, its sentence under it, the whole
+   entry the link. ---------- */
 
 .entry-list {
-  max-width: 52rem;
   border-bottom: 1px solid var(--line);
 }
 
 .entry-list article {
-  padding: clamp(24px, 3vw, 36px) 0;
+  position: relative;
+  padding: clamp(26px, 3.2vw, 40px) 0 clamp(28px, 3.4vw, 44px);
   border-top: 1px solid var(--line);
 }
 
-.entry-list time,
-.entry-list__meta {
+.entry-list article:first-child {
+  border-top-color: var(--ink);
+}
+
+.entry-list h2 {
+  max-width: 24ch;
+  font-family: var(--text-narrow);
+  font-size: clamp(1.6rem, 2.9vw, 2.6rem);
+  font-weight: 380;
+  font-stretch: 88%;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.entry-list h2 a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 0.4s var(--ease-out);
+}
+
+.entry-list h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.entry-list article:hover h2 a,
+.entry-list h2 a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.entry-list p {
+  max-width: 40rem;
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: var(--fs-prose);
+  line-height: 1.55;
+}
+
+.entry-list .entry-list__meta {
+  margin-top: 18px;
   color: var(--ink-2);
   font-size: var(--fs-small);
 }
 
-.entry-list h2 {
-  margin-top: 6px;
-  font-family: var(--text-narrow);
-  font-size: clamp(1.45rem, 2.3vw, 2rem);
-  font-weight: 400;
-  font-stretch: 88%;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-}
-
-.entry-list h2 a {
-  text-decoration: none;
-}
-
-.entry-list h2 a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-
-.entry-list p {
-  margin-top: 10px;
-  max-width: 40rem;
-  color: var(--ink-2);
-}
-
 .entry-list .more-link {
-  margin-top: 14px;
+  position: relative;
+  margin-top: 10px;
+}
+
+/* The articles: fewer entries, so each title carries the page. */
+.entry-list--articles h2 {
+  max-width: 20ch;
+  font-size: var(--fs-title);
+  line-height: 1.03;
+}
+
+.entry-list--articles p:not(.entry-list__meta) {
+  margin-top: clamp(18px, 2vw, 26px);
+  font-size: var(--fs-lede);
+  line-height: 1.42;
 }
 
 /* ---------- Painting band: the painting is the ground a card sits on.

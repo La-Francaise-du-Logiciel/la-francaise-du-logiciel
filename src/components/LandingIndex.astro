@@ -1,12 +1,16 @@
 ---
 /**
  * The index of a family of landing pages — the places, or the métiers —
- * laid out like the article index: the page's title as the link, its
- * description under it.
+ * laid out like the article index: a contents page, each title large and
+ * the whole entry its link, its description under it.
  */
 interface Props {
   items: readonly { href: string; title: string; description: string }[]
 }
+
+/* The titles are written for search results, with plain spaces; on the
+   page, French punctuation keeps its space unbreakable. */
+const tie = (text: string) => text.replace(/ ([:;?!])/g, '\u00a0$1')
 ---
 
 <div class="entry-list">
@@ -14,7 +18,7 @@ interface Props {
     Astro.props.items.map((item) => (
       <article>
         <h2>
-          <a href={item.href}>{item.title}</a>
+          <a href={item.href}>{tie(item.title)}</a>
         </h2>
         <p>{item.description}</p>
       </article>
