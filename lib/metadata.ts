@@ -6,7 +6,7 @@ import {
   lastModifiedOf,
   type Article,
 } from '@/lib/articles'
-import { getIntlTag, getMessages, locales, type Locale } from '@/lib/i18n'
+import { getIntlTag, getMessages, locales, rootLocale, type Locale } from '@/lib/i18n'
 import { locationPath, locationsIndexPath, type Location } from '@/lib/locations'
 import { sectorPath, sectorsIndexPath, type Sector } from '@/lib/sectors'
 import { alternateLanguages, PAGES, type CataloguePageId, type PublicPageId } from '@/lib/routes'
@@ -111,6 +111,16 @@ function sharedMetadata(
   }
 }
 
+/**
+ * The hreflang set of a page that exists in one language only: itself,
+ * and itself again as x-default. No other language is claimed, since none
+ * exists, but the pair still tells a search engine which language the page
+ * is in and that it is the version to show by default.
+ */
+function soleLanguage(locale: Locale, canonical: string): Record<string, string> {
+  return { [locale]: canonical, 'x-default': canonical }
+}
+
 /** The home page is `/index.md`, since `/.md` reads as a hidden file. */
 function markdownPath(canonical: string): string {
   const base = canonical === '/' ? '/index' : canonical
@@ -155,13 +165,25 @@ export function homeMetadata(locale: Locale): Metadata {
   return sharedMetadata('home', locale, t.metadata.title, t.metadata.description)
 }
 
+/**
+ * The head of the 404: a title, so a tab and a history entry say what the
+ * page is, and noindex, so no engine keeps a missed address. Nothing else:
+ * no canonical, no hreflang, no card, since there is no page to point at.
+ */
+export type NotFoundHead = { title: string; robots: 'noindex' }
+
+export function notFoundHead(locale: Locale): NotFoundHead {
+  const t = getMessages(locale)
+  return { title: t.markdown.notFoundTitle + t.metadata.titleSuffix, robots: 'noindex' }
+}
+
 /** The RSS feed, announced wherever the articles are. */
 const FEED_PATH = '/feed.xml'
 
 /**
  * The article index. Not a catalogue page, so it does not go through
- * sharedMetadata: it has no hreflang set — only the locales with articles
- * have an index — and it announces the feed.
+ * sharedMetadata: only the locales with articles have an index, so its
+ * hreflang names itself alone, and it announces the feed.
  */
 export function articlesIndexMetadata(locale: Locale): Metadata {
   const t = getMessages(locale)
@@ -174,6 +196,7 @@ export function articlesIndexMetadata(locale: Locale): Metadata {
     description,
     alternates: {
       canonical,
+      languages: soleLanguage(locale, canonical),
       types: {
         'text/markdown': `${canonical}.md`,
         'application/rss+xml': FEED_PATH,
@@ -199,8 +222,8 @@ export function articlesIndexMetadata(locale: Locale): Metadata {
 
 /**
  * A landing page — a place or a métier: canonical, unique description,
- * the `.md` variant, and no hreflang, since the page exists only in the
- * language of what it names.
+ * the `.md` variant, and an hreflang set that names the page alone, since
+ * it exists only in the language of what it names.
  *
  * The title goes out without the brand suffix. These pages exist to be
  * found on a search term, the suffix would push that term past the ~60
@@ -239,6 +262,7 @@ function landingMetadata(
     description,
     alternates: {
       canonical,
+      languages: soleLanguage(locale, canonical),
       types: { 'text/markdown': `${canonical}.md` },
     },
     openGraph: {
@@ -260,18 +284,22 @@ function landingMetadata(
 }
 
 /**
- * One article. hreflang appears only once a translation exists in the
- * article's own `alternates`; a page that exists in one language should
- * not claim otherwise.
+ * One article. Its hreflang set names the article itself, plus the
+ * translations listed in its own `alternates`; a page that exists in one
+ * language claims no other. x-default is the version in the root
+ * language when there is one, the article itself otherwise.
  */
 export function articleMetadata(article: Article): Metadata {
   const t = getMessages(article.locale)
   const title = article.title + t.metadata.titleSuffix
   const canonical = articlePath(article)
 
-  const alternates = Object.entries(article.alternates ?? {}).map(
-    ([code, slug]) => [code, `${ARTICLES_BASE[code as Locale]}/${slug}`] as const,
+  const translations: Record<string, string> = Object.fromEntries(
+    Object.entries(article.alternates ?? {}).map(
+      ([code, slug]) => [code, `${ARTICLES_BASE[code as Locale]}/${slug}`] as const,
+    ),
   )
+  const languages = { [article.locale]: canonical, ...translations }
 
   return {
     title,
@@ -279,7 +307,7 @@ export function articleMetadata(article: Article): Metadata {
     authors: [{ name: authorOf(article) }],
     alternates: {
       canonical,
-      ...(alternates.length ? { languages: Object.fromEntries(alternates) } : {}),
+      languages: { ...languages, 'x-default': languages[rootLocale] ?? canonical },
       types: {
         'text/markdown': `${canonical}.md`,
         'application/rss+xml': FEED_PATH,
