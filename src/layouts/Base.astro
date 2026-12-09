@@ -4,7 +4,7 @@ import JsonLd from '@/src/components/JsonLd.astro'
 import SiteFooter from '@/src/components/SiteFooter.astro'
 import SiteHeader from '@/src/components/SiteHeader.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
-import type { Metadata } from '@/lib/metadata'
+import { notFoundHead, type Metadata } from '@/lib/metadata'
 import { siteGraph, type JsonLdNode } from '@/lib/schema'
 import '@/src/styles/global.css'
 
@@ -20,7 +20,7 @@ import '@/src/styles/global.css'
  */
 interface Props {
   locale: Locale
-  /** Absent on the 404, whose head names no page. */
+  /** Absent on the 404, whose head names no page: a title and noindex. */
   metadata?: Metadata
   graph?: JsonLdNode[]
 }
@@ -32,7 +32,7 @@ const t = getMessages(locale)
 <!doctype html>
 <html lang={locale}>
   <head>
-    <Head metadata={metadata} />
+    <Head metadata={metadata} notFound={metadata ? undefined : notFoundHead(locale)} />
     {/* Marks the page as scripted before it paints, so the motion code can
         set its first frame without a flash. Nothing is hidden by it alone. */}
     <script is:inline>document.documentElement.classList.add('js')</script>

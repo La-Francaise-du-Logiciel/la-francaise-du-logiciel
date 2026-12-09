@@ -5,8 +5,8 @@ import { localeOf } from '@/lib/i18n'
 
 /**
  * The 404, in the language of the URL that missed: `/en/...` answers in
- * English, anything else in French. The head names no page, as it never
- * has; the status says what the page is.
+ * English, anything else in French. The head carries a title and noindex
+ * and names no page; the status says what the page is.
  */
 const locale = localeOf(Astro.url.pathname)
 ---

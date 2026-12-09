@@ -1,5 +1,5 @@
 ---
-import { ICONS, VIEWPORT, type Metadata } from '@/lib/metadata'
+import { ICONS, VIEWPORT, type Metadata, type NotFoundHead } from '@/lib/metadata'
 import { absoluteUrl } from '@/lib/site'
 
 /**
@@ -7,20 +7,29 @@ import { absoluteUrl } from '@/lib/site'
  * tags, in the same order, that the site has always served. Paths in the
  * metadata are made absolute here.
  *
- * Without metadata this is the head of the 404: charset, viewport and the
- * icons, nothing that would describe a page.
+ * Without metadata this is the head of the 404: charset, viewport, a
+ * title and noindex, and the icons, nothing that would describe a page.
  */
 interface Props {
   metadata?: Metadata
+  notFound?: NotFoundHead
 }
 
-const { metadata } = Astro.props
+const { metadata, notFound } = Astro.props
 const alternates = metadata?.alternates
 const og = metadata?.openGraph
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+{
+  !metadata && notFound && (
+    <>
+      <title>{notFound.title}</title>
+      <meta name="robots" content={notFound.robots} />
+    </>
+  )
+}
 {
   metadata && (
     <>
