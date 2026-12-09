@@ -4,7 +4,10 @@ import { articlesFor } from '@/content/articles'
 import { articlePath, formatDate } from '@/lib/articles'
 import { format, getMessages, type Locale } from '@/lib/i18n'
 
-/** Every article in the locale, newest first. */
+/**
+ * Every article in the locale, newest first: the title large, its
+ * standfirst, then the date, so nothing sits above the title.
+ */
 interface Props {
   locale: Locale
 }
@@ -13,17 +16,17 @@ const { locale } = Astro.props
 const t = getMessages(locale).articles
 ---
 
-<div class="entry-list">
+<div class="entry-list entry-list--articles">
   {
     articlesFor(locale).map((article) => (
       <article>
-        <p>
-          <time datetime={article.published}>{format(t.published, { date: formatDate(article.published, locale) })}</time>
-        </p>
         <h2>
           <a href={articlePath(article)}>{article.title}</a>
         </h2>
         <p>{article.description}</p>
+        <p class="entry-list__meta">
+          <time datetime={article.published}>{format(t.published, { date: formatDate(article.published, locale) })}</time>
+        </p>
         <ArrowLink href={articlePath(article)}>{t.read}</ArrowLink>
       </article>
     ))

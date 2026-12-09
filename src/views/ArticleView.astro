@@ -7,8 +7,9 @@ import { articlesIndexPath, type Article } from '@/lib/articles'
 import { getMessages } from '@/lib/i18n'
 
 /**
- * One article. The body is written in the same section vocabulary as its
- * markdown form, so the two are the same document.
+ * One article, in a single reading column. The body is written in the
+ * same section vocabulary as its markdown form, so the two are the same
+ * document.
  */
 interface Props {
   article: Article
@@ -21,10 +22,12 @@ const t = getMessages(article.locale).articles
 <article class="article">
   <ArticleHeader article={article} />
   <div class="article__body wrap">
-    <BlockSections sections={article.sections} />
+    <div class="article__col">
+      <BlockSections sections={article.sections} />
+      <p class="article__all">
+        <ArrowLink href={articlesIndexPath(article.locale)}>{t.all}</ArrowLink>
+      </p>
+    </div>
   </div>
 </article>
-<p class="article__all wrap">
-  <ArrowLink href={articlesIndexPath(article.locale)}>{t.all}</ArrowLink>
-</p>
 <ContactCta locale={article.locale} />

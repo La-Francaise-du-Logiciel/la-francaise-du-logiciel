@@ -2,7 +2,11 @@
 import { authorOf, formatDate, type Article } from '@/lib/articles'
 import { format, getMessages } from '@/lib/i18n'
 
-/** Date, byline and standfirst around the title, mirroring PageHeader. */
+/**
+ * The head of an article, in the reading column: the title, the
+ * standfirst, then the byline and the dates under a hairline, so nothing
+ * sits above the title.
+ */
 interface Props {
   article: Article
 }
@@ -11,24 +15,26 @@ const { article } = Astro.props
 const t = getMessages(article.locale).articles
 ---
 
-<section class="page-header article-header">
+<header class="article-header">
   <div class="wrap">
-    <p class="page-header__meta">
-      <time datetime={article.published}>{format(t.published, { date: formatDate(article.published, article.locale) })}</time>
-      {
-        article.updated && (
-          <>
-            {', '}
-            <time datetime={article.updated}>
-              {format(t.updated, { date: formatDate(article.updated, article.locale) }).toLowerCase()}
-            </time>
-          </>
-        )
-      }
-      <br />
-      {format(t.by, { name: authorOf(article) })}
-    </p>
-    <h1>{article.title}</h1>
-    <p class="page-header__intro">{article.description}</p>
+    <div class="article__col">
+      <h1>{article.title}</h1>
+      <p class="article-header__intro">{article.description}</p>
+      <p class="article-header__meta">
+        {format(t.by, { name: authorOf(article) })}
+        <br />
+        <time datetime={article.published}>{format(t.published, { date: formatDate(article.published, article.locale) })}</time>
+        {
+          article.updated && (
+            <>
+              {', '}
+              <time datetime={article.updated}>
+                {format(t.updated, { date: formatDate(article.updated, article.locale) }).toLowerCase()}
+              </time>
+            </>
+          )
+        }
+      </p>
+    </div>
   </div>
-</section>
+</header>
