@@ -1,0 +1,54 @@
+---
+import CardGrid from '@/src/components/CardGrid.astro'
+import DefinitionList from '@/src/components/DefinitionList.astro'
+import RichText from '@/src/components/RichText.astro'
+import type { Section } from '@/lib/markdown/render'
+
+/**
+ * One section of a page written in the Section/Block vocabulary of
+ * lib/markdown/render — an article, a landing page. The same vocabulary
+ * renders the markdown form, so the two stay one document. Sections nest,
+ * and the heading level follows the depth.
+ */
+interface Props {
+  section: Section
+  depth?: 2 | 3
+}
+
+const { section, depth = 2 } = Astro.props
+const Heading = depth === 2 ? 'h2' : 'h3'
+---
+
+<section class="block-section">
+  {section.title && <Heading>{section.title}</Heading>}
+  {section.intro && <p class="block-section__intro"><RichText text={section.intro} /></p>}
+  {
+    section.blocks?.map((block) => {
+      switch (block.kind) {
+        case 'prose':
+          return block.paragraphs.map((paragraph) => (
+            <p>
+              <RichText text={paragraph} />
+            </p>
+          ))
+        case 'bullets':
+          return (
+            <ul>
+              {block.items.map((item) => (
+                <li>
+                  <RichText text={item} />
+                </li>
+              ))}
+            </ul>
+          )
+        case 'cards':
+          return <CardGrid items={block.items} columns={2} />
+        case 'entries':
+          return <DefinitionList entries={block.entries} />
+        case 'quote':
+          return <blockquote>{block.lines.join(' ')}</blockquote>
+      }
+    })
+  }
+  {section.sections?.map((child) => <Astro.self section={child} depth={3} />)}
+</section>

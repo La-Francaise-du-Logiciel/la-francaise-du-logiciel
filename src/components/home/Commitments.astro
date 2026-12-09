@@ -1,0 +1,33 @@
+---
+import { COMMITMENT_FIGURES } from '@/lib/commitments'
+import { getIntlTag, getMessages, type Locale } from '@/lib/i18n'
+import { ANCHORS } from '@/lib/routes'
+
+/** What a client can hold us to, as four figures. */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).commitments
+/* Locale-aware: decimal separator and grouping follow the active locale. */
+const number = new Intl.NumberFormat(getIntlTag(locale), { maximumFractionDigits: 0 })
+---
+
+<section class="commitments" id={ANCHORS.commitments}>
+  <h2>{t.title}</h2>
+  <p>{t.intro}</p>
+  <div class="commitments__stats">
+    {
+      t.stats.map((stat, i) => (
+        <div>
+          <span class="commitments__figure">
+            {number.format(COMMITMENT_FIGURES[i])}
+            {stat.suffix}
+          </span>
+          <p>{stat.label}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

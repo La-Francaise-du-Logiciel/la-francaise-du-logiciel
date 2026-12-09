@@ -1,0 +1,14 @@
+---
+import BlockSection from '@/src/components/BlockSection.astro'
+import type { Locale } from '@/lib/i18n'
+import { landingFacts } from '@/lib/landing'
+
+/** The facts block of a landing page: who, what, how much, who owns the code. */
+interface Props {
+  locale: Locale
+}
+---
+
+<div class="landing-facts">
+  <BlockSection section={landingFacts(Astro.props.locale)} />
+</div>

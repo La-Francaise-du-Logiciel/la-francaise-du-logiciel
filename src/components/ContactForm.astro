@@ -1,0 +1,115 @@
+---
+import { getMessages, type Locale } from '@/lib/i18n'
+
+/**
+ * Posts to /api/contact, which relays the message through the configured
+ * mail provider (lib/email). The direct address sits underneath, both as
+ * the fallback when the relay fails and for people who prefer their inbox.
+ */
+interface Props {
+  locale: Locale
+}
+
+const t = getMessages(Astro.props.locale)
+const contact = t.contact
+const f = t.pages.contact.form
+---
+
+<div class="contact-form">
+  <form data-contact-form data-submit={f.submit} data-sending={f.sending}>
+    <div class="field">
+      <label for="contact-name">{f.nameLabel}</label>
+      <input id="contact-name" name="name" type="text" placeholder={f.namePlaceholder} autocomplete="organization" />
+    </div>
+
+    <div class="field">
+      <label for="contact-email">{f.emailLabel}</label>
+      <input id="contact-email" name="email" type="email" required placeholder={f.emailPlaceholder} autocomplete="email" />
+    </div>
+
+    <div class="field">
+      <label for="contact-message">{f.messageLabel}</label>
+      <textarea id="contact-message" name="message" required placeholder={f.messagePlaceholder} rows="7"></textarea>
+    </div>
+
+    <!-- Honeypot: hidden from people, filled by bots. -->
+    <div hidden aria-hidden="true">
+      <label for="contact-website">Website</label>
+      <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="contact-form__submit">
+      <button type="submit" class="button">{f.submit}</button>
+      <p>{f.hint}</p>
+    </div>
+
+    <p role="status" data-status="sent" hidden>{f.success}</p>
+    <p role="status" data-status="error" hidden>{f.error}</p>
+  </form>
+
+  <div class="contact-form__direct">
+    <p>{f.directLabel}</p>
+    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    <button type="button" data-copy={contact.email} data-copy-label={f.copy} data-copied-label={f.copied}>
+      {f.copy}
+    </button>
+  </div>
+</div>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-form]')) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!
+    const sent = form.querySelector<HTMLElement>('[data-status="sent"]')!
+    const failed = form.querySelector<HTMLElement>('[data-status="error"]')!
+    let sending = false
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      if (sending) return
+      sending = true
+      button.disabled = true
+      button.textContent = form.dataset.sending ?? ''
+      sent.hidden = true
+      failed.hidden = true
+
+      const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: field('name'),
+            email: field('email'),
+            message: field('message'),
+            website: field('website'),
+          }),
+        })
+        if (!response.ok) throw new Error(String(response.status))
+        form.reset()
+        sent.hidden = false
+      } catch {
+        failed.hidden = false
+      } finally {
+        sending = false
+        button.disabled = false
+        button.textContent = form.dataset.submit ?? ''
+      }
+    })
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    let timer = 0
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '')
+        button.textContent = button.dataset.copiedLabel ?? ''
+        window.clearTimeout(timer)
+        timer = window.setTimeout(() => {
+          button.textContent = button.dataset.copyLabel ?? ''
+        }, 2000)
+      } catch {
+        /* Clipboard unavailable: the address is selectable text anyway. */
+      }
+    })
+  }
+</script>

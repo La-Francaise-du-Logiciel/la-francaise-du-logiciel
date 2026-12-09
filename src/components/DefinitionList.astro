@@ -1,0 +1,19 @@
+---
+/** Label/value pairs: the legal notice, a landing page's facts. */
+interface Props {
+  entries: readonly { readonly label: string; readonly value: string }[]
+}
+
+const { entries } = Astro.props
+---
+
+<dl class="definition-list">
+  {
+    entries.map((entry) => (
+      <div>
+        <dt>{entry.label}</dt>
+        <dd>{entry.value}</dd>
+      </div>
+    ))
+  }
+</dl>

@@ -1,0 +1,24 @@
+---
+import DefinitionList from '@/src/components/DefinitionList.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import Prose from '@/src/components/Prose.astro'
+import Section from '@/src/components/Section.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const t = getMessages(Astro.props.locale).pages.mentionsLegales
+---
+
+<PageHeader title={t.title} intro={t.intro} />
+<Section title={t.publisher.title}>
+  <DefinitionList entries={t.publisher.entries} />
+</Section>
+<Section title={t.host.title}>
+  <DefinitionList entries={t.host.entries} />
+</Section>
+<Section title={t.ip.title}>
+  <Prose paragraphs={t.ip.paragraphs} />
+</Section>

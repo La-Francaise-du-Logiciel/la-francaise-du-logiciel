@@ -1,0 +1,31 @@
+---
+import ArrowLink from '@/src/components/ArrowLink.astro'
+import { articlesFor } from '@/content/articles'
+import { articlePath, formatDate } from '@/lib/articles'
+import { format, getMessages, type Locale } from '@/lib/i18n'
+
+/** Every article in the locale, newest first. */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).articles
+---
+
+<div class="entry-list">
+  {
+    articlesFor(locale).map((article) => (
+      <article>
+        <p>
+          <time datetime={article.published}>{format(t.published, { date: formatDate(article.published, locale) })}</time>
+        </p>
+        <h2>
+          <a href={articlePath(article)}>{article.title}</a>
+        </h2>
+        <p>{article.description}</p>
+        <ArrowLink href={articlePath(article)}>{t.read}</ArrowLink>
+      </article>
+    ))
+  }
+</div>

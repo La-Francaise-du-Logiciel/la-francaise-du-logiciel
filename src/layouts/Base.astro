@@ -1,0 +1,41 @@
+---
+import Head from '@/src/components/Head.astro'
+import JsonLd from '@/src/components/JsonLd.astro'
+import SiteFooter from '@/src/components/SiteFooter.astro'
+import SiteHeader from '@/src/components/SiteHeader.astro'
+import type { Locale } from '@/lib/i18n'
+import type { Metadata } from '@/lib/metadata'
+import { siteGraph, type JsonLdNode } from '@/lib/schema'
+import '@/src/styles/global.css'
+
+/**
+ * The document every page shares: <html lang>, the head, the header and
+ * footer, and the two JSON-LD graphs — the page's own at the top of
+ * <main>, the site's (who publishes it, in what language) after the
+ * footer. The two are stitched together by their @id references.
+ */
+interface Props {
+  locale: Locale
+  /** Absent on the 404, whose head names no page. */
+  metadata?: Metadata
+  graph?: JsonLdNode[]
+}
+
+const { locale, metadata, graph } = Astro.props
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <Head metadata={metadata} />
+  </head>
+  <body>
+    <SiteHeader locale={locale} />
+    <main>
+      {graph && <JsonLd graph={graph} />}
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+    <JsonLd graph={siteGraph(locale)} />
+  </body>
+</html>

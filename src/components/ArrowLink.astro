@@ -1,0 +1,8 @@
+---
+/** The way through to a related page. */
+interface Props {
+  href: string
+}
+---
+
+<a class="arrow-link" href={Astro.props.href}><slot /></a>

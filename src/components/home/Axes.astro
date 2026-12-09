@@ -1,0 +1,39 @@
+---
+import ArrowLink from '@/src/components/ArrowLink.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { ANCHORS } from '@/lib/routes'
+
+/** The two lines of work, side by side: building (blue), auditing (red). */
+interface Props {
+  locale: Locale
+}
+
+const t = getMessages(Astro.props.locale).axes
+const cards = [
+  { id: ANCHORS.consulting, accent: 'blue', content: t.conseil },
+  { id: ANCHORS.audit, accent: 'red', content: t.audit },
+]
+---
+
+<section class="axes" id={ANCHORS.services}>
+  <h2>{t.title}</h2>
+  <div class="axes__cards">
+    {
+      cards.map(({ id, accent, content }) => (
+        <article class="axes__card" id={id} data-accent={accent}>
+          <h3>{content.title}</h3>
+          <p>{content.body}</p>
+          <ul>
+            {content.items.map((item) => (
+              <li>
+                <p class="axes__item-title">{item.title}</p>
+                <p>{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+          <ArrowLink href={content.href}>{content.link}</ArrowLink>
+        </article>
+      ))
+    }
+  </div>
+</section>

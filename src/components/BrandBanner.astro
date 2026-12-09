@@ -1,0 +1,11 @@
+---
+import { getMessages, type Locale } from '@/lib/i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const { brand } = getMessages(Astro.props.locale)
+---
+
+<img class="brand-banner" src="/brand/lfl-banner-light.svg" alt={brand.name} width="1200" height="360" />

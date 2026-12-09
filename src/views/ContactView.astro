@@ -1,0 +1,30 @@
+---
+import ContactForm from '@/src/components/ContactForm.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import Section from '@/src/components/Section.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const messages = getMessages(locale)
+const t = messages.pages.contact
+const contact = messages.contact
+---
+
+<PageHeader title={contact.title} intro={contact.intro} />
+<Section>
+  <div class="contact">
+    <ContactForm locale={locale} />
+    <aside>
+      <h2>{t.helpTitle}</h2>
+      <ul>
+        {t.helpItems.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>{t.helpNote}</p>
+      <p class="contact__response">{contact.responseTime}</p>
+    </aside>
+  </div>
+</Section>

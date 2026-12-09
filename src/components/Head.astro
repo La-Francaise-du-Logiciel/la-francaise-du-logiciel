@@ -1,0 +1,66 @@
+---
+import { ICONS, VIEWPORT, type Metadata } from '@/lib/metadata'
+import { absoluteUrl } from '@/lib/site'
+
+/**
+ * Everything in <head> that is not a stylesheet or a script: the same
+ * tags, in the same order, that the site has always served. Paths in the
+ * metadata are made absolute here.
+ *
+ * Without metadata this is the head of the 404: charset, viewport and the
+ * icons, nothing that would describe a page.
+ */
+interface Props {
+  metadata?: Metadata
+}
+
+const { metadata } = Astro.props
+const alternates = metadata?.alternates
+const og = metadata?.openGraph
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+{
+  metadata && (
+    <>
+      <meta name="theme-color" content={VIEWPORT.themeColor} />
+      <meta name="color-scheme" content={VIEWPORT.colorScheme} />
+      <title>{metadata.title}</title>
+      <meta name="description" content={metadata.description} />
+      {metadata.authors?.map((author) => <meta name="author" content={author.name} />)}
+      <link rel="canonical" href={absoluteUrl(alternates!.canonical)} />
+      {Object.entries(alternates!.languages ?? {}).map(([language, href]) => (
+        <link rel="alternate" hreflang={language} href={absoluteUrl(href)} />
+      ))}
+      {Object.entries(alternates!.types ?? {}).map(([type, href]) => (
+        <link rel="alternate" type={type} href={absoluteUrl(href)} />
+      ))}
+      <meta property="og:title" content={og!.title} />
+      <meta property="og:description" content={og!.description} />
+      <meta property="og:url" content={absoluteUrl(og!.url)} />
+      <meta property="og:site_name" content={og!.siteName} />
+      <meta property="og:locale" content={og!.locale} />
+      {og!.images.map((image) => (
+        <>
+          <meta property="og:image" content={absoluteUrl(image.url)} />
+          <meta property="og:image:type" content={image.type} />
+          <meta property="og:image:width" content={String(image.width)} />
+          <meta property="og:image:height" content={String(image.height)} />
+        </>
+      ))}
+      {og!.alternateLocale?.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
+      <meta property="og:type" content={og!.type} />
+      {og!.publishedTime && <meta property="article:published_time" content={og!.publishedTime} />}
+      {og!.modifiedTime && <meta property="article:modified_time" content={og!.modifiedTime} />}
+      {og!.authors?.map((author) => <meta property="article:author" content={author} />)}
+      <meta name="twitter:card" content={metadata.twitter.card} />
+      <meta name="twitter:title" content={metadata.twitter.title} />
+      <meta name="twitter:description" content={metadata.twitter.description} />
+      {metadata.twitter.images.map((image) => <meta name="twitter:image" content={absoluteUrl(image)} />)}
+    </>
+  )
+}
+<link rel="shortcut icon" href={ICONS.shortcut} />
+{ICONS.icon.map((icon) => <link rel="icon" href={icon.url} type={icon.type} sizes={icon.sizes} />)}
+{ICONS.apple.map((icon) => <link rel="apple-touch-icon" href={icon.url} type={icon.type} sizes={icon.sizes} />)}

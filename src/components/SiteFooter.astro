@@ -1,0 +1,79 @@
+---
+import BrandBanner from '@/src/components/BrandBanner.astro'
+import { locationsFor } from '@/content/locations'
+import { sectorsFor } from '@/content/sectors'
+import { format, getMessages, type Locale } from '@/lib/i18n'
+import { locationPath, locationsIndexPath } from '@/lib/locations'
+import { path } from '@/lib/routes'
+import { sectorPath, sectorsIndexPath } from '@/lib/sectors'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).footer
+
+/* The landing pages, as two quiet rows rather than more columns: short
+   anchors, site-wide reach, and no city-links wall. Each row's label links
+   to the index of its pages. */
+const rows = [
+  {
+    label: t.byRegion,
+    href: locationsIndexPath(locale),
+    links: locationsFor(locale).map((location) => ({ label: location.name, href: locationPath(location) })),
+  },
+  {
+    label: t.byTrade,
+    href: sectorsIndexPath(locale),
+    links: sectorsFor(locale).map((sector) => ({ label: sector.name, href: sectorPath(sector) })),
+  },
+].filter((row) => row.links.length > 0)
+---
+
+<footer class="site-footer">
+  <div class="site-footer__brand">
+    <BrandBanner locale={locale} />
+    <p>{t.tagline}</p>
+    <p class="site-footer__made-in">{t.madeIn}</p>
+  </div>
+
+  {
+    t.columns.map((column) => (
+      <div class="site-footer__column">
+        <h3>{column.title}</h3>
+        <ul>
+          {column.links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+
+  {
+    rows.length > 0 && (
+      <div class="site-footer__landings">
+        {rows.map((row) => (
+          <p>
+            <a href={row.href}>{row.label}</a>{' '}
+            {row.links.map((link, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <a href={link.href}>{link.label}</a>
+              </>
+            ))}
+          </p>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="site-footer__legal">
+    <p>{format(t.copyright, { year: new Date().getFullYear() })}</p>
+    <a href={path('mentionsLegales', locale)}>{t.legal}</a>
+    <a href={path('confidentialite', locale)}>{t.privacy}</a>
+  </div>
+</footer>

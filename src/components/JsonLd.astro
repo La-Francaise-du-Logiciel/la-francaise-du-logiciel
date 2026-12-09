@@ -1,0 +1,16 @@
+---
+import { serializeGraph, type JsonLdNode } from '@/lib/schema'
+
+/**
+ * A schema.org graph, as a script tag. serializeGraph does the one escape
+ * that matters inside an HTML element. A script with a type attribute is
+ * left as written by Astro, not bundled.
+ */
+interface Props {
+  graph: JsonLdNode[]
+}
+
+const { graph } = Astro.props
+---
+
+<script type="application/ld+json" set:html={serializeGraph(graph)} />

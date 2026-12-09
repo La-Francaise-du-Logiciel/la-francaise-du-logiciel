@@ -1,0 +1,65 @@
+---
+import CardGrid from '@/src/components/CardGrid.astro'
+import ContactCta from '@/src/components/ContactCta.astro'
+import LinkList from '@/src/components/LinkList.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import RailSection from '@/src/components/RailSection.astro'
+import RowList from '@/src/components/RowList.astro'
+import StepList from '@/src/components/StepList.astro'
+import { locationsFor } from '@/content/locations'
+import { sectorsFor } from '@/content/sectors'
+import { format, getMessages, type Locale } from '@/lib/i18n'
+import { locationPath } from '@/lib/locations'
+import { sectorPath } from '@/lib/sectors'
+
+/* Custom development is the blue axis, as on the home page's pair of cards. */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const messages = getMessages(locale)
+const t = messages.pages.conseil
+const trades = sectorsFor(locale).map((sector) => ({
+  href: sectorPath(sector),
+  label: format(messages.sectors.link, { sector: sector.forSector }),
+}))
+const areas = locationsFor(locale).map((location) => ({
+  href: locationPath(location),
+  label: format(messages.locations.link, { place: location.inPlace }),
+}))
+---
+
+<PageHeader title={t.title} intro={t.intro} />
+<RailSection num="01" accent="blue" title={t.build.title}>
+  <CardGrid items={t.build.items} columns={2} />
+</RailSection>
+<RailSection num="02" accent="blue" title={t.how.title} tint>
+  <StepList items={t.how.items} />
+</RailSection>
+<RailSection num="03" accent="blue" title={t.deliver.title} intro={t.deliver.intro}>
+  <RowList items={t.deliver.items} />
+</RailSection>
+{/* The landing pages exist for search; this is their one contextual home
+    on the site, so a locale without any skips the section. */}
+{
+  trades.length > 0 && (
+    <RailSection num="04" accent="blue" title={t.sectors.title} intro={t.sectors.intro} tint>
+      <LinkList links={trades} />
+    </RailSection>
+  )
+}
+{
+  areas.length > 0 && (
+    <RailSection
+      num={trades.length > 0 ? '05' : '04'}
+      accent="blue"
+      title={t.areas.title}
+      intro={t.areas.intro}
+      tint={trades.length === 0}
+    >
+      <LinkList links={areas} />
+    </RailSection>
+  )
+}
+<ContactCta locale={locale} />

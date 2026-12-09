@@ -1,0 +1,22 @@
+---
+import ContactCta from '@/src/components/ContactCta.astro'
+import Axes from '@/src/components/home/Axes.astro'
+import Commitments from '@/src/components/home/Commitments.astro'
+import Hero from '@/src/components/home/Hero.astro'
+import ManifestoTeaser from '@/src/components/home/ManifestoTeaser.astro'
+import Projects from '@/src/components/home/Projects.astro'
+import type { Locale } from '@/lib/i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+---
+
+<Hero locale={locale} />
+<Axes locale={locale} />
+<Commitments locale={locale} />
+<Projects locale={locale} />
+<ManifestoTeaser locale={locale} />
+<ContactCta locale={locale} />

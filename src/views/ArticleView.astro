@@ -1,0 +1,30 @@
+---
+import ArrowLink from '@/src/components/ArrowLink.astro'
+import ArticleHeader from '@/src/components/ArticleHeader.astro'
+import BlockSections from '@/src/components/BlockSections.astro'
+import ContactCta from '@/src/components/ContactCta.astro'
+import { articlesIndexPath, type Article } from '@/lib/articles'
+import { getMessages } from '@/lib/i18n'
+
+/**
+ * One article. The body is written in the same section vocabulary as its
+ * markdown form, so the two are the same document.
+ */
+interface Props {
+  article: Article
+}
+
+const { article } = Astro.props
+const t = getMessages(article.locale).articles
+---
+
+<article class="article">
+  <ArticleHeader article={article} />
+  <div class="article__body">
+    <BlockSections sections={article.sections} />
+  </div>
+</article>
+<p class="article__all">
+  <ArrowLink href={articlesIndexPath(article.locale)}>{t.all}</ArrowLink>
+</p>
+<ContactCta locale={article.locale} />

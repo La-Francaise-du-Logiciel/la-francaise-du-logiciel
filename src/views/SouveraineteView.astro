@@ -1,0 +1,34 @@
+---
+import ArrowLink from '@/src/components/ArrowLink.astro'
+import CardGrid from '@/src/components/CardGrid.astro'
+import ContactCta from '@/src/components/ContactCta.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import Prose from '@/src/components/Prose.astro'
+import RowList from '@/src/components/RowList.astro'
+import Section from '@/src/components/Section.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { ANCHORS, anchorPath } from '@/lib/routes'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).pages.souverainete
+---
+
+<PageHeader title={t.title} intro={t.intro} />
+<Section>
+  <Prose paragraphs={t.definition.paragraphs} lead />
+</Section>
+<Section title={t.practice.title} tint>
+  <CardGrid items={t.practice.items} columns={2} />
+</Section>
+<Section title={t.europe.title}>
+  <Prose paragraphs={t.europe.paragraphs} />
+  <ArrowLink href={anchorPath('home', locale, ANCHORS.projects)}>{t.europe.link}</ArrowLink>
+</Section>
+<Section title={t.faq.title} tint>
+  <RowList items={t.faq.items} />
+</Section>
+<ContactCta locale={locale} />

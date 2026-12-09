@@ -1,0 +1,18 @@
+---
+import { getMessages, type Locale } from '@/lib/i18n'
+
+/** The logo mark beside the name, set on two lines. One image, one name. */
+interface Props {
+  locale: Locale
+}
+
+const { brand } = getMessages(Astro.props.locale)
+---
+
+<span class="wordmark" role="img" aria-label={brand.name}>
+  <img class="wordmark__mark" src="/brand/lfl-logo-light.svg" alt="" width="360" height="460" />
+  <span class="wordmark__name">
+    <span class="wordmark__top">{brand.wordmark.top}</span>
+    <span class="wordmark__bottom">{brand.wordmark.bottom}</span>
+  </span>
+</span>

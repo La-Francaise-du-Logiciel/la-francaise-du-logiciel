@@ -1,0 +1,29 @@
+---
+/**
+ * The inline subset article prose may carry: `[label](href)` links and
+ * `**bold**`. The strings are already valid markdown, so the markdown
+ * rendering passes them through verbatim; this component is the HTML side
+ * of the same convention. Anything else in the string stays literal.
+ */
+interface Props {
+  text: string
+}
+
+type Run = { kind: 'text'; text: string } | { kind: 'strong'; text: string } | { kind: 'link'; text: string; href: string }
+
+const INLINE = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g
+const { text } = Astro.props
+const runs: Run[] = []
+let cursor = 0
+
+for (const match of text.matchAll(INLINE)) {
+  if (match.index > cursor) runs.push({ kind: 'text', text: text.slice(cursor, match.index) })
+  const [whole, label, href, bold] = match
+  if (bold !== undefined) runs.push({ kind: 'strong', text: bold })
+  else if (label !== undefined && href !== undefined) runs.push({ kind: 'link', text: label, href })
+  cursor = match.index + whole.length
+}
+if (cursor < text.length) runs.push({ kind: 'text', text: text.slice(cursor) })
+---
+
+{runs.map((run) => (run.kind === 'strong' ? <strong>{run.text}</strong> : run.kind === 'link' ? <a href={run.href}>{run.text}</a> : run.text))}

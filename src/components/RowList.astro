@@ -1,0 +1,24 @@
+---
+/**
+ * An inventory as ruled rows rather than boxes: what matters is that the
+ * list is complete, not that the entries compete for attention.
+ * `refusal` marks each row as something we decline to do.
+ */
+interface Props {
+  items: readonly { readonly title: string; readonly desc: string }[]
+  variant?: 'rows' | 'refusals'
+}
+
+const { items, variant = 'rows' } = Astro.props
+---
+
+<div class="row-list" data-variant={variant}>
+  {
+    items.map((item) => (
+      <div class="row-list__row">
+        <h3>{item.title}</h3>
+        <p>{item.desc}</p>
+      </div>
+    ))
+  }
+</div>

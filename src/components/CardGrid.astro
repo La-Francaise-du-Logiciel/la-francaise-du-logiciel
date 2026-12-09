@@ -1,0 +1,20 @@
+---
+/** Items as a grid of cards, each with its title as a heading. */
+interface Props {
+  items: readonly { readonly title: string; readonly desc: string }[]
+  columns?: 2 | 3 | 4
+}
+
+const { items, columns = 3 } = Astro.props
+---
+
+<div class="card-grid" data-columns={columns}>
+  {
+    items.map((item) => (
+      <div class="card">
+        <h3>{item.title}</h3>
+        <p>{item.desc}</p>
+      </div>
+    ))
+  }
+</div>

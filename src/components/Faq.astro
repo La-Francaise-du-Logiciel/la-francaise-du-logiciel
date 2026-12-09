@@ -1,0 +1,22 @@
+---
+import BlockSection from '@/src/components/BlockSection.astro'
+import type { Locale } from '@/lib/i18n'
+import { landingFaq } from '@/lib/landing'
+import type { FaqItem } from '@/lib/markdown/render'
+
+/** A landing page's questions, each one a subheading and its answer. */
+interface Props {
+  locale: Locale
+  items: readonly FaqItem[]
+}
+
+const faq = landingFaq({ locale: Astro.props.locale, faq: Astro.props.items })
+---
+
+{
+  faq && (
+    <div class="faq">
+      <BlockSection section={faq} />
+    </div>
+  )
+}

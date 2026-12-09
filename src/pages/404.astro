@@ -1,0 +1,16 @@
+---
+import Base from '@/src/layouts/Base.astro'
+import NotFoundView from '@/src/views/NotFoundView.astro'
+import { localeOf } from '@/lib/i18n'
+
+/**
+ * The 404, in the language of the URL that missed: `/en/...` answers in
+ * English, anything else in French. The head names no page, as it never
+ * has; the status says what the page is.
+ */
+const locale = localeOf(Astro.url.pathname)
+---
+
+<Base locale={locale}>
+  <NotFoundView locale={locale} />
+</Base>

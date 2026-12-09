@@ -1,0 +1,23 @@
+---
+import ArrowLink from '@/src/components/ArrowLink.astro'
+import ManifestoQuote from '@/src/components/ManifestoQuote.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { path } from '@/lib/routes'
+
+/**
+ * On the home page: the quote, then a way through to the full manifesto.
+ * The heading is for the document outline and screen readers, not the eye.
+ */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).manifesto
+---
+
+<section class="manifesto-teaser">
+  <h2 class="visually-hidden">{t.sectionTitle}</h2>
+  <ManifestoQuote locale={locale} />
+  <ArrowLink href={path('convictions', locale)}>{t.readMore}</ArrowLink>
+</section>

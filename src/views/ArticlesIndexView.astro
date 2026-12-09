@@ -1,0 +1,17 @@
+---
+import ArticleList from '@/src/components/ArticleList.astro'
+import ContactCta from '@/src/components/ContactCta.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).articles
+---
+
+<PageHeader title={t.title} intro={t.intro} />
+<ArticleList locale={locale} />
+<ContactCta locale={locale} />

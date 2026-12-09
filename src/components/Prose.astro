@@ -1,0 +1,14 @@
+---
+/** Body copy for the pages that argue rather than list. */
+interface Props {
+  paragraphs: readonly string[]
+  /** Sets the first paragraph as a standfirst: the thesis before the argument. */
+  lead?: boolean
+}
+
+const { paragraphs, lead } = Astro.props
+---
+
+<div class="prose" data-lead={lead ? '' : undefined}>
+  {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+</div>

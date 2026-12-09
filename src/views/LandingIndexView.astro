@@ -1,0 +1,20 @@
+---
+import ContactCta from '@/src/components/ContactCta.astro'
+import LandingIndex from '@/src/components/LandingIndex.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import type { Locale } from '@/lib/i18n'
+
+/** The index of a family of landing pages: the places, or the métiers. */
+interface Props {
+  locale: Locale
+  title: string
+  intro: string
+  items: readonly { href: string; title: string; description: string }[]
+}
+
+const { locale, title, intro, items } = Astro.props
+---
+
+<PageHeader title={title} intro={intro} />
+<LandingIndex items={items} />
+<ContactCta locale={locale} />

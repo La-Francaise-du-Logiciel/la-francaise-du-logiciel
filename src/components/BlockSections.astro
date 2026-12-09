@@ -1,0 +1,13 @@
+---
+import BlockSection from '@/src/components/BlockSection.astro'
+import type { Section } from '@/lib/markdown/render'
+
+/** A body written in sections: the caller owns the container and its measure. */
+interface Props {
+  sections: readonly Section[]
+}
+---
+
+<div class="block-sections">
+  {Astro.props.sections.map((section) => <BlockSection section={section} />)}
+</div>

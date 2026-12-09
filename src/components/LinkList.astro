@@ -1,0 +1,12 @@
+---
+/** A column of ArrowLinks: the landing pages from a page that mentions them. */
+import ArrowLink from '@/src/components/ArrowLink.astro'
+
+interface Props {
+  links: readonly { href: string; label: string }[]
+}
+---
+
+<div class="link-list">
+  {Astro.props.links.map((link) => <ArrowLink href={link.href}>{link.label}</ArrowLink>)}
+</div>

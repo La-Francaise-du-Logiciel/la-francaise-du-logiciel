@@ -1,0 +1,19 @@
+---
+import { getMessages, type Locale } from '@/lib/i18n'
+import { ANCHORS, path } from '@/lib/routes'
+
+/** The invitation at the foot of most pages. */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).contact
+---
+
+<section class="contact-cta" id={ANCHORS.contact}>
+  <h2>{t.title}</h2>
+  <p>{t.intro}</p>
+  <a class="button" href={path('contact', locale)}>{t.write}</a>
+  <p class="contact-cta__response">{t.responseTime}</p>
+</section>

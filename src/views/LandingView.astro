@@ -1,0 +1,43 @@
+---
+import BlockSections from '@/src/components/BlockSections.astro'
+import ContactCta from '@/src/components/ContactCta.astro'
+import Faq from '@/src/components/Faq.astro'
+import LandingFacts from '@/src/components/LandingFacts.astro'
+import LinkList from '@/src/components/LinkList.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import Section from '@/src/components/Section.astro'
+import type { Locale } from '@/lib/i18n'
+import type { FaqItem, Section as Body } from '@/lib/markdown/render'
+
+/**
+ * A landing page — a place or a métier. Deliberately absent from the
+ * navbar: these are for the visitor who searched for the work in their own
+ * place or trade, and they link to each other and to the service pages.
+ *
+ * Facts first, so a reader or an engine gets who, what and how much before
+ * the argument; then the page's own sections; then its questions. The
+ * markdown form follows the same order (lib/landing).
+ */
+interface Props {
+  page: { locale: Locale; title: string; description: string; sections: readonly Body[]; faq: readonly FaqItem[] }
+  siblingsTitle: string
+  siblings: readonly { href: string; label: string }[]
+}
+
+const { page, siblingsTitle, siblings } = Astro.props
+---
+
+<PageHeader title={page.title} intro={page.description} />
+<div class="landing">
+  <LandingFacts locale={page.locale} />
+  <BlockSections sections={page.sections} />
+  <Faq locale={page.locale} items={page.faq} />
+</div>
+{
+  siblings.length > 0 && (
+    <Section title={siblingsTitle}>
+      <LinkList links={siblings} />
+    </Section>
+  )
+}
+<ContactCta locale={page.locale} />

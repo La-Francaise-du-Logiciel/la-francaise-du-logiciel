@@ -1,0 +1,38 @@
+---
+import CardGrid from '@/src/components/CardGrid.astro'
+import ContactCta from '@/src/components/ContactCta.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import Prose from '@/src/components/Prose.astro'
+import PullQuote from '@/src/components/PullQuote.astro'
+import RailSection from '@/src/components/RailSection.astro'
+import RowList from '@/src/components/RowList.astro'
+import StepList from '@/src/components/StepList.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+
+/* The audit is the red axis, as on the home page's pair of cards. */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).pages.audit
+---
+
+<PageHeader title={t.title} intro={t.intro} />
+<RailSection num="01" accent="red" title={t.scope.title}>
+  <CardGrid items={t.scope.items} columns={2} />
+</RailSection>
+<RailSection num="02" accent="red" title={t.perimeter.title} tint>
+  <Prose paragraphs={t.perimeter.paragraphs} />
+</RailSection>
+<RailSection num="03" accent="red" title={t.deliver.title} intro={t.deliver.intro}>
+  <RowList items={t.deliver.items} />
+</RailSection>
+<RailSection num="04" accent="red" title={t.process.title} tint>
+  <StepList items={t.process.items} />
+</RailSection>
+<RailSection num="05" accent="red" title={t.decision.title}>
+  <Prose paragraphs={t.decision.paragraphs} />
+  <PullQuote text={t.decision.pull} />
+</RailSection>
+<ContactCta locale={locale} />

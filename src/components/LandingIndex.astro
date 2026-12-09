@@ -1,0 +1,23 @@
+---
+/**
+ * The index of a family of landing pages — the places, or the métiers —
+ * laid out like the article index: the page's title as the link, its
+ * description under it.
+ */
+interface Props {
+  items: readonly { href: string; title: string; description: string }[]
+}
+---
+
+<div class="entry-list">
+  {
+    Astro.props.items.map((item) => (
+      <article>
+        <h2>
+          <a href={item.href}>{item.title}</a>
+        </h2>
+        <p>{item.description}</p>
+      </article>
+    ))
+  }
+</div>

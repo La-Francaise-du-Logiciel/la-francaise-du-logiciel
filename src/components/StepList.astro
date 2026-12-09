@@ -1,0 +1,20 @@
+---
+/** An ordered sequence, each step numbered. */
+interface Props {
+  items: readonly { readonly num?: string; readonly title: string; readonly desc: string }[]
+}
+
+const { items } = Astro.props
+---
+
+<ol class="step-list">
+  {
+    items.map((step, i) => (
+      <li>
+        <span class="step-list__num">{step.num ?? String(i + 1).padStart(2, '0')}</span>
+        <h3>{step.title}</h3>
+        <p>{step.desc}</p>
+      </li>
+    ))
+  }
+</ol>

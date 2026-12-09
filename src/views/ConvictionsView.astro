@@ -1,0 +1,32 @@
+---
+import ArrowLink from '@/src/components/ArrowLink.astro'
+import CardGrid from '@/src/components/CardGrid.astro'
+import ContactCta from '@/src/components/ContactCta.astro'
+import ManifestoQuote from '@/src/components/ManifestoQuote.astro'
+import PageHeader from '@/src/components/PageHeader.astro'
+import Prose from '@/src/components/Prose.astro'
+import Section from '@/src/components/Section.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { ANCHORS, path } from '@/lib/routes'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const messages = getMessages(locale)
+const t = messages.pages.convictions
+---
+
+<PageHeader title={t.title} intro={t.intro} />
+<Section id={ANCHORS.independence}>
+  <ManifestoQuote locale={locale} />
+</Section>
+<Section>
+  <Prose paragraphs={t.paragraphs} lead />
+  <ArrowLink href={path('souverainete', locale)}>{t.sovereigntyLink}</ArrowLink>
+</Section>
+<Section title={t.valuesTitle} tint>
+  <CardGrid items={messages.manifesto.values} />
+</Section>
+<ContactCta locale={locale} />
