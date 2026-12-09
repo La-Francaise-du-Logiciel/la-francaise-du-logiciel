@@ -1,24 +1,27 @@
 ---
+import ContactCta from '@/src/components/ContactCta.astro'
 import DefinitionList from '@/src/components/DefinitionList.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
 import Prose from '@/src/components/Prose.astro'
-import Section from '@/src/components/Section.astro'
+import RailSection from '@/src/components/RailSection.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 
 interface Props {
   locale: Locale
 }
 
-const t = getMessages(Astro.props.locale).pages.mentionsLegales
+const { locale } = Astro.props
+const t = getMessages(locale).pages.mentionsLegales
 ---
 
 <PageHeader title={t.title} intro={t.intro} />
-<Section title={t.publisher.title}>
+<RailSection title={t.publisher.title}>
   <DefinitionList entries={t.publisher.entries} />
-</Section>
-<Section title={t.host.title}>
+</RailSection>
+<RailSection title={t.host.title}>
   <DefinitionList entries={t.host.entries} />
-</Section>
-<Section title={t.ip.title}>
+</RailSection>
+<RailSection title={t.ip.title}>
   <Prose paragraphs={t.ip.paragraphs} />
-</Section>
+</RailSection>
+<ContactCta locale={locale} />

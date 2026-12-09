@@ -1,9 +1,10 @@
 ---
 import ArrowLink from '@/src/components/ArrowLink.astro'
-import CardGrid from '@/src/components/CardGrid.astro'
 import ContactCta from '@/src/components/ContactCta.astro'
+import Faq from '@/src/components/Faq.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
 import Prose from '@/src/components/Prose.astro'
+import RailSection from '@/src/components/RailSection.astro'
 import RowList from '@/src/components/RowList.astro'
 import Section from '@/src/components/Section.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
@@ -21,14 +22,21 @@ const t = getMessages(locale).pages.souverainete
 <Section>
   <Prose paragraphs={t.definition.paragraphs} lead />
 </Section>
-<Section title={t.practice.title} tint>
-  <CardGrid items={t.practice.items} columns={2} />
-</Section>
-<Section title={t.europe.title}>
+<RailSection title={t.practice.title}>
+  <RowList items={t.practice.items} />
+</RailSection>
+<RailSection title={t.europe.title}>
   <Prose paragraphs={t.europe.paragraphs} />
   <ArrowLink href={TENSEL_URL}>{t.europe.link}</ArrowLink>
-</Section>
-<Section title={t.faq.title} tint>
-  <RowList items={t.faq.items} />
-</Section>
+</RailSection>
+<section class="section">
+  <div class="wrap">
+    <Faq
+      locale={locale}
+      title={t.faq.title}
+      items={t.faq.items.map((item) => ({ question: item.title, answer: item.desc }))}
+      large
+    />
+  </div>
+</section>
 <ContactCta locale={locale} />

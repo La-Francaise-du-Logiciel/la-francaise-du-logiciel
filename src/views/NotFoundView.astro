@@ -1,13 +1,15 @@
 ---
+import ContactCta from '@/src/components/ContactCta.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
-import Section from '@/src/components/Section.astro'
+import RailSection from '@/src/components/RailSection.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 import { CATALOGUE_PAGES, PAGES } from '@/lib/routes'
 
 /**
  * The 404 body. It lists every page rather than apologising, so a wrong
- * guess at an address is one click from the right one. An agent asking for
- * markdown gets the same list from the markdown 404.
+ * guess at an address is one click from the right one, and closes like
+ * every other page, on the call. An agent asking for markdown gets the
+ * same list from the markdown 404.
  */
 interface Props {
   locale: Locale
@@ -22,7 +24,7 @@ const pages = [
 ---
 
 <PageHeader title={t.markdown.notFoundTitle} intro={t.markdown.notFoundIntro} />
-<Section title={t.markdown.allPages}>
+<RailSection title={t.markdown.allPages}>
   <ul class="page-list">
     {
       pages.map((page) => (
@@ -32,4 +34,5 @@ const pages = [
       ))
     }
   </ul>
-</Section>
+</RailSection>
+<ContactCta locale={locale} />

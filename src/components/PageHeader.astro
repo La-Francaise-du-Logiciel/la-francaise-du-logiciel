@@ -2,30 +2,34 @@
 import Painting from '@/src/components/Painting.astro'
 
 /**
- * Title and standfirst at the top of every page other than the home page.
- * The title is set in the narrowed text face, not the display capitals:
- * page titles are sentences. A page that earns one can lay a painting
- * under its header, large.
+ * Title and standfirst at the top of every page other than the home page,
+ * laid out like the home page's section heads: the title large on the
+ * left, the standfirst beside it, bottom-aligned. Page titles are
+ * sentences, so they are set in the narrowed text face, not the capitals.
+ *
+ * A page that earns one lays a painting under its header, large, as a
+ * ground; `focus` says which part of it the crop keeps.
  */
 interface Props {
   title: string
   intro?: string
   painting?: 'bureau' | 'modiste' | 'peintres' | 'amateur'
+  focus?: string
 }
 
-const { title, intro, painting } = Astro.props
+const { title, intro, painting, focus } = Astro.props
 ---
 
-<section class="page-header">
-  <div class="wrap">
-    <slot name="before" />
+<section class:list={['page-header', { 'page-header--painted': painting }]}>
+  <div class="wrap page-header__grid">
     <h1>{title}</h1>
     {intro && <p class="page-header__intro">{intro}</p>}
+    <slot />
   </div>
   {
     painting && (
       <div class="band band--plain page-header__band has-duo" aria-hidden="true">
-        <Painting name={painting} sizes="100vw" />
+        <Painting name={painting} sizes="100vw" focus={focus} />
       </div>
     )
   }

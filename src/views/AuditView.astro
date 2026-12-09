@@ -17,7 +17,7 @@ const { locale } = Astro.props
 const t = getMessages(locale).pages.audit
 ---
 
-<PageHeader title={t.title} intro={t.intro} painting="amateur" />
+<PageHeader title={t.title} intro={t.intro} painting="amateur" focus="50% 6%" />
 <RailSection title={t.scope.title}>
   <CardGrid items={t.scope.items} columns={2} />
 </RailSection>

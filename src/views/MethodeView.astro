@@ -16,7 +16,7 @@ const messages = getMessages(locale)
 const t = messages.pages.methode
 ---
 
-<PageHeader title={t.title} intro={t.intro} />
+<PageHeader title={t.title} intro={t.intro} painting="bureau" focus="50% 40%" />
 {/* The anchor survives from when the steps were their own section. */}
 <RailSection title={t.stepsTitle} id={ANCHORS.approach}>
   <StepList items={messages.approach.steps} />

@@ -25,15 +25,25 @@ interface Props {
   /** The `sizes` of the colour image: how wide it is drawn. */
   sizes: string
   class?: string
+  /**
+   * Which part of the painting a crop keeps, as an object-position
+   * (`50% 10%`). The dots are drawn from the same window.
+   */
+  focus?: string
 }
 
-const { name, sizes, class: extra } = Astro.props
+const { name, sizes, class: extra, focus } = Astro.props
 const p = PAINTINGS[name]
 const largest = p.widths[p.widths.length - 1]
 const srcset = p.widths.map((w) => `/images/paintings/${name}-${w}.webp ${w}w`).join(', ')
 ---
 
-<div class:list={['duo', extra]} data-duo>
+<div
+  class:list={['duo', extra]}
+  data-duo
+  data-focus={focus}
+  style={focus ? `--focus: ${focus}` : undefined}
+>
   <img
     class="duo__dots"
     src={`/images/paintings/${name}-dots.png`}

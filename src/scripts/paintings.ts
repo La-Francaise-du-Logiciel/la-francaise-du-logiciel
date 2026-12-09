@@ -21,8 +21,15 @@ function loadImg(src: string) {
   })
 }
 
-/** Floyd–Steinberg to one ink on paper, object-fit: cover. */
-function dither(img: HTMLImageElement, cssW: number, cssH: number): string {
+/** `50% 10%` → [0.5, 0.1]: where an object-position puts the crop. */
+function focusOf(el: Element): [number, number] {
+  const parts = (el instanceof HTMLElement ? el.dataset.focus ?? '' : '').split(/\s+/).map(parseFloat)
+  const at = (v: number | undefined) => (v !== undefined && Number.isFinite(v) ? v / 100 : 0.5)
+  return [at(parts[0]), at(parts[1])]
+}
+
+/** Floyd–Steinberg to one ink on paper, object-fit: cover at `focus`. */
+function dither(img: HTMLImageElement, cssW: number, cssH: number, focus: [number, number]): string {
   const w = Math.max(8, Math.round(cssW / DOT))
   const h = Math.max(8, Math.round(cssH / DOT))
   const c = document.createElement('canvas')
@@ -34,7 +41,7 @@ function dither(img: HTMLImageElement, cssW: number, cssH: number): string {
   const sw = w / s
   const sh = h / s
   g.imageSmoothingQuality = 'high'
-  g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, w, h)
+  g.drawImage(img, (img.naturalWidth - sw) * focus[0], (img.naturalHeight - sh) * focus[1], sw, sh, 0, 0, w, h)
   const px = g.getImageData(0, 0, w, h)
   const D = px.data
   const n = w * h
@@ -137,7 +144,7 @@ async function run(job: Job) {
   try {
     if (!cache.has(src)) cache.set(src, loadImg(src))
     const img = await cache.get(src)!
-    job.set(dither(img, r.width, r.height))
+    job.set(dither(img, r.width, r.height, focusOf(job.el)))
   } catch {
     job.key = null
   }

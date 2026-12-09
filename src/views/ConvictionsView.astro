@@ -1,10 +1,11 @@
 ---
 import ArrowLink from '@/src/components/ArrowLink.astro'
-import CardGrid from '@/src/components/CardGrid.astro'
 import ContactCta from '@/src/components/ContactCta.astro'
 import ManifestoQuote from '@/src/components/ManifestoQuote.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
 import Prose from '@/src/components/Prose.astro'
+import RailSection from '@/src/components/RailSection.astro'
+import RowList from '@/src/components/RowList.astro'
 import Section from '@/src/components/Section.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 import { ANCHORS, path } from '@/lib/routes'
@@ -26,7 +27,7 @@ const t = messages.pages.convictions
   <Prose paragraphs={t.paragraphs} lead />
   <ArrowLink href={path('souverainete', locale)}>{t.sovereigntyLink}</ArrowLink>
 </Section>
-<Section title={t.valuesTitle} tint>
-  <CardGrid items={messages.manifesto.values} />
-</Section>
+<RailSection title={t.valuesTitle}>
+  <RowList items={messages.manifesto.values} />
+</RailSection>
 <ContactCta locale={locale} />

@@ -1,21 +1,24 @@
 ---
+import ContactCta from '@/src/components/ContactCta.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
 import Prose from '@/src/components/Prose.astro'
-import Section from '@/src/components/Section.astro'
+import RailSection from '@/src/components/RailSection.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 
 interface Props {
   locale: Locale
 }
 
-const t = getMessages(Astro.props.locale).pages.confidentialite
+const { locale } = Astro.props
+const t = getMessages(locale).pages.confidentialite
 ---
 
 <PageHeader title={t.title} intro={t.intro} />
 {
   t.sections.map((section) => (
-    <Section title={section.title}>
+    <RailSection title={section.title}>
       <Prose paragraphs={section.paragraphs} />
-    </Section>
+    </RailSection>
   ))
 }
+<ContactCta locale={locale} />
