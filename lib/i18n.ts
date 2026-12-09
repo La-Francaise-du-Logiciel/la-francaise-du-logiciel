@@ -8,13 +8,11 @@ export {
   isLocale,
   LOCALE_COOKIE,
   LOCALE_COOKIE_MAX_AGE,
-  LOCALE_HEADER,
   LOCALE_ENGLISH_NAMES,
   LOCALE_LABELS,
   locales,
   localeOf,
   negotiateLocale,
-  publicPath,
   rootLocale,
 } from '@/lib/locale'
 export type { Locale } from '@/lib/locale'

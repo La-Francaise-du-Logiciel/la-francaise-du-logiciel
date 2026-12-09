@@ -1,6 +1,6 @@
 /**
  * Content negotiation on the `Accept` header, kept beside lib/locale so the
- * proxy can use it without pulling anything heavier into the edge bundle.
+ * middleware can use it without pulling in anything heavier.
  */
 
 /** One media range from an Accept header, with its quality. */

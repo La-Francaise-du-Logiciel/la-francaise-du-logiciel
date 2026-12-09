@@ -12,7 +12,7 @@ import type { FaqItem, Section } from '@/lib/markdown/render'
  * visitor who searched « logiciel sur mesure à <ville> », and they are
  * linked from the conseil page and from each other.
  *
- * Like lib/articles.ts, this module imports no catalogues, so the proxy
+ * Like lib/articles.ts, this module imports no catalogues, so the middleware
  * can read LOCATIONS_BASE without dragging copy into the middleware.
  */
 

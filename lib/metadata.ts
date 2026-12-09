@@ -1,4 +1,3 @@
-import type { Metadata, Viewport } from 'next'
 import {
   ARTICLES_BASE,
   articlePath,
@@ -11,7 +10,45 @@ import { getIntlTag, getMessages, locales, type Locale } from '@/lib/i18n'
 import { locationPath, locationsIndexPath, type Location } from '@/lib/locations'
 import { sectorPath, sectorsIndexPath, type Sector } from '@/lib/sectors'
 import { alternateLanguages, PAGES, type CataloguePageId, type PublicPageId } from '@/lib/routes'
-import { absoluteUrl, SITE_URL } from '@/lib/site'
+
+/**
+ * What a page says about itself in its <head>: src/components/Head.astro
+ * turns one of these into tags. Paths are site-relative here; the head
+ * makes them absolute, so a canonical, an hreflang and og:url always name
+ * the configured origin.
+ */
+export type Metadata = {
+  title: string
+  description: string
+  /** The byline of an article, as `<meta name="author">`. */
+  authors?: { name: string }[]
+  alternates: {
+    canonical: string
+    /** hreflang → path, x-default included when the page has one. */
+    languages?: Record<string, string>
+    /** MIME type → path: the markdown form, the RSS feed. */
+    types?: Record<string, string>
+  }
+  openGraph: {
+    type: 'website' | 'article'
+    url: string
+    siteName: string
+    title: string
+    description: string
+    locale: string
+    alternateLocale?: string[]
+    publishedTime?: string
+    modifiedTime?: string
+    authors?: string[]
+    images: (typeof OG_IMAGE)[]
+  }
+  twitter: {
+    card: 'summary_large_image'
+    title: string
+    description: string
+    images: string[]
+  }
+}
 
 /**
  * The card a link to the site unfurls into: the brand banner on its own
@@ -23,7 +60,7 @@ const OG_IMAGE = {
   width: 1200,
   height: 630,
   type: 'image/png',
-}
+} as const
 
 /** Open Graph writes a locale as fr_FR; Intl writes the same tag fr-FR. */
 function openGraphLocale(locale: Locale): string {
@@ -57,7 +94,7 @@ function sharedMetadata(
     },
     openGraph: {
       type: 'website',
-      url: absoluteUrl(canonical),
+      url: canonical,
       siteName: t.brand.name,
       title,
       description,
@@ -80,31 +117,24 @@ function markdownPath(canonical: string): string {
   return `${base}.md`
 }
 
-/** Shared by both root layouts: everything that does not vary per page. */
-export const rootMetadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        type: 'image/png',
-        sizes: '32x32',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-        sizes: 'any',
-      },
-    ],
-    shortcut: '/icon.svg',
-    apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
-  },
-}
+/**
+ * Everything that does not vary per page, rendered in every <head>.
+ * The 404 has no theme colour: it never had one, and the head of the 404
+ * stays as it was.
+ */
+export const ICONS = {
+  shortcut: '/icon.svg',
+  icon: [
+    { url: '/icon-light-32x32.png', type: 'image/png', sizes: '32x32' },
+    { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+  ],
+  apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
+} as const
 
-export const rootViewport: Viewport = {
+export const VIEWPORT = {
   colorScheme: 'light',
   themeColor: '#f7f5f0',
-}
+} as const
 
 /**
  * Title, description and the hreflang set for a page. Every page declares
@@ -151,7 +181,7 @@ export function articlesIndexMetadata(locale: Locale): Metadata {
     },
     openGraph: {
       type: 'website',
-      url: absoluteUrl(canonical),
+      url: canonical,
       siteName: t.brand.name,
       title,
       description,
@@ -205,7 +235,7 @@ function landingMetadata(
   const title = metaTitle
 
   return {
-    title: { absolute: title },
+    title,
     description,
     alternates: {
       canonical,
@@ -213,7 +243,7 @@ function landingMetadata(
     },
     openGraph: {
       type: 'website',
-      url: absoluteUrl(canonical),
+      url: canonical,
       siteName: t.brand.name,
       title,
       description,
@@ -257,7 +287,7 @@ export function articleMetadata(article: Article): Metadata {
     },
     openGraph: {
       type: 'article',
-      url: absoluteUrl(canonical),
+      url: canonical,
       siteName: t.brand.name,
       title,
       description: article.description,

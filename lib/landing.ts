@@ -3,22 +3,33 @@ import { format, getMessages, type Locale } from '@/lib/i18n'
 import type { FaqItem, Section } from '@/lib/markdown/render'
 import { formatPrice, OFFER } from '@/lib/offer'
 
+type LandingPage = {
+  locale: Locale
+  sections: readonly Section[]
+  faq: readonly FaqItem[]
+}
+
 /**
  * The body of a landing page — place or métier — as both the HTML and the
  * markdown render it: the facts first, so a reader or an engine gets who,
  * what and how much before the argument, then the page's own sections,
  * then its FAQ.
+ *
+ * The facts and the FAQ are built by their own functions so the HTML can
+ * give each its own component; the markdown takes the three in one list.
  */
-export function landingSections(page: {
-  locale: Locale
-  sections: readonly Section[]
-  faq: readonly FaqItem[]
-}): Section[] {
-  const t = getMessages(page.locale).landing
-  const price = (amount: number) => formatPrice(amount, page.locale)
+export function landingSections(page: LandingPage): Section[] {
+  const faq = landingFaq(page)
+  return [landingFacts(page.locale), ...page.sections, ...(faq ? [faq] : [])]
+}
+
+/** Who, what and how much, as label/value pairs. */
+export function landingFacts(locale: Locale): Section {
+  const t = getMessages(locale).landing
+  const price = (amount: number) => formatPrice(amount, locale)
   const f = t.facts
 
-  const facts: Section = {
+  return {
     title: t.factsTitle,
     blocks: [
       {
@@ -39,18 +50,17 @@ export function landingSections(page: {
       },
     ],
   }
+}
 
-  const faq: Section[] = page.faq.length
-    ? [
-        {
-          title: t.faqTitle,
-          sections: page.faq.map((item) => ({
-            title: item.question,
-            blocks: [{ kind: 'prose', paragraphs: [item.answer] }],
-          })),
-        },
-      ]
-    : []
+/** The questions, one subsection each; null when the page has none. */
+export function landingFaq(page: Pick<LandingPage, 'locale' | 'faq'>): Section | null {
+  if (!page.faq.length) return null
 
-  return [facts, ...page.sections, ...faq]
+  return {
+    title: getMessages(page.locale).landing.faqTitle,
+    sections: page.faq.map((item) => ({
+      title: item.question,
+      blocks: [{ kind: 'prose', paragraphs: [item.answer] }],
+    })),
+  }
 }

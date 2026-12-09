@@ -1,7 +1,6 @@
 /**
  * Locale primitives, kept free of any catalogue import so the route map and
- * the middleware can use them without pulling the message files into the
- * edge bundle.
+ * the middleware can use them without pulling in the message files.
  */
 
 export const locales = ['fr', 'en'] as const
@@ -18,15 +17,6 @@ export const rootLocale: Locale = 'fr'
  * do not speak. A German browser gets English, not French.
  */
 export const fallbackLocale: Locale = 'en'
-
-/**
- * How the proxy tells the route tree which language it is about to render.
- *
- * A not-found boundary receives no route params, and a 404 that answers an
- * English URL in French is worse than no 404 page at all, so the locale
- * travels on the request instead.
- */
-export const LOCALE_HEADER = 'x-locale'
 
 /** Remembers a switch made from the navbar, so the choice survives a visit. */
 export const LOCALE_COOKIE = 'locale'
@@ -69,21 +59,6 @@ export function isLocale(value: string): value is Locale {
 export function localeOf(pathname: string): Locale {
   const segment = pathname.split('/')[1] ?? ''
   return isLocale(segment) && segment !== rootLocale ? segment : rootLocale
-}
-
-/**
- * The address the visitor sees, given a pathname that may still carry the
- * internal `/fr` prefix the proxy's rewrite adds.
- *
- * Server rendering sees the rewritten path while the browser shows the
- * unprefixed one, so anything comparing or transforming the current path
- * has to normalise it first or the two disagree.
- */
-export function publicPath(pathname: string): string {
-  const prefix = `/${rootLocale}`
-  if (pathname === prefix) return '/'
-  if (pathname.startsWith(`${prefix}/`)) return pathname.slice(prefix.length)
-  return pathname
 }
 
 /**

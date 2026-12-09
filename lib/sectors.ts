@@ -8,7 +8,7 @@ import type { FaqItem, Section } from '@/lib/markdown/render'
  * route, metadata, sitemap, llms.txt and markdown variant derive from
  * the registry.
  *
- * No catalogue imports here either, so the proxy can read SECTORS_BASE
+ * No catalogue imports here either, so the middleware can read SECTORS_BASE
  * without dragging copy into the middleware.
  */
 

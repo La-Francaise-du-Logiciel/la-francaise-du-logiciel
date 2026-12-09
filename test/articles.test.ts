@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { GET as feedRoute } from '@/app/feed.xml/route'
-import sitemap from '@/app/sitemap'
 import { ARTICLES, articleLocales, articlesFor } from '@/content/articles'
 import { articlePath, articlesIndexPath, authorOf, lastModifiedOf } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
 import { rootLocale } from '@/lib/i18n'
 import { articleDocument, articlesIndexDocument, renderDocument } from '@/lib/markdown'
 import { absoluteUrl } from '@/lib/site'
+import { feedXml } from '@/lib/feed'
+import { sitemapEntries } from '@/lib/sitemap'
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 
@@ -83,8 +83,8 @@ describe('the article markdown', () => {
 })
 
 describe('the feed', () => {
-  it('carries every article of the root locale', async () => {
-    const xml = await feedRoute().text()
+  it('carries every article of the root locale', () => {
+    const xml = feedXml()
 
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true)
     expect(xml.match(/<item>/g)).toHaveLength(articlesFor(rootLocale).length)
@@ -97,7 +97,7 @@ describe('the feed', () => {
 })
 
 describe('the sitemap', () => {
-  const entries = sitemap()
+  const entries = sitemapEntries()
 
   it('lists every article under its own date, not the build date', () => {
     for (const article of ARTICLES) {

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import sitemap from '@/app/sitemap'
 import { LOCATIONS, locationLocales, locationsFor } from '@/content/locations'
 import { lastModifiedOf } from '@/lib/articles'
 import { locationPath } from '@/lib/locations'
 import { locationDocument, renderDocument } from '@/lib/markdown'
 import type { Block, Section } from '@/lib/markdown/render'
 import { absoluteUrl } from '@/lib/site'
+import { sitemapEntries } from '@/lib/sitemap'
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 
@@ -94,7 +94,7 @@ describe('the location markdown', () => {
 
 describe('the sitemap', () => {
   it('lists every place under its own date', () => {
-    const entries = sitemap()
+    const entries = sitemapEntries()
     for (const location of LOCATIONS) {
       const entry = entries.find(
         (candidate) => candidate.url === absoluteUrl(locationPath(location)),

@@ -13,7 +13,7 @@ import type { Section } from '@/lib/markdown/render'
  * written in. Adding a language here is a column in ARTICLES_BASE plus
  * articles written in it — nothing structural.
  *
- * This module stays free of catalogue imports so the proxy can read
+ * This module stays free of catalogue imports so the middleware can read
  * ARTICLES_BASE without dragging the site's copy into the middleware.
  */
 

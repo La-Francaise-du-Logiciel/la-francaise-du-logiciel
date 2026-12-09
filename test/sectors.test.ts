@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import sitemap from '@/app/sitemap'
 import { LOCATIONS } from '@/content/locations'
 import { SECTORS, sectorLocales, sectorsFor } from '@/content/sectors'
 import { lastModifiedOf } from '@/lib/articles'
@@ -7,6 +6,7 @@ import { renderDocument, sectorDocument } from '@/lib/markdown'
 import type { Block, Section } from '@/lib/markdown/render'
 import { sectorPath } from '@/lib/sectors'
 import { absoluteUrl } from '@/lib/site'
+import { sitemapEntries } from '@/lib/sitemap'
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 
@@ -93,7 +93,7 @@ describe('the sector markdown', () => {
 
 describe('the sitemap', () => {
   it('lists every métier under its own date', () => {
-    const entries = sitemap()
+    const entries = sitemapEntries()
     for (const sector of SECTORS) {
       const entry = entries.find((candidate) => candidate.url === absoluteUrl(sectorPath(sector)))
       expect(entry).toBeDefined()

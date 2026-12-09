@@ -4,8 +4,8 @@
  * The markdown form is a second address for the same page, so it names
  * the HTML as canonical (RFC 6596, in a Link header since there is no
  * <head>): a crawler that finds `/audit.md` indexes `/audit`. The header
- * also repeats the llms.txt pointer that next.config sets on everything
- * else, since a route handler's own Link would otherwise stand alone.
+ * also repeats the llms.txt pointer that the middleware sets on everything
+ * else, since the middleware leaves a markdown response's Link alone.
  */
 export function markdownResponse(body: string, status: number, canonical?: string): Response {
   const link = [
