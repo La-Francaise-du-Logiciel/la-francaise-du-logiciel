@@ -532,7 +532,6 @@ function textKind(contentType) {
 /* ------------------------------------------------------------------ */
 
 const isEnglish = (p) => p === '/en' || p.startsWith('/en/')
-const isFilePath = (p) => /\.[a-z0-9]+$/i.test(p.split('?')[0])
 const markdownAddress = (p) => (p === '/' ? '/index.md' : `${p.replace(/\/$/, '')}.md`)
 
 function requestFor(mode, p, sources) {
@@ -926,7 +925,7 @@ function compareJsonLd(b, c, report) {
       const structural = isBreadcrumb || STRUCTURAL_JSONLD.test(key) || /(^|\.)breadcrumb(\.|$)/.test(key)
       changed.push({ key, structural })
     }
-    for (const { key, structural } of changed.filter((x) => x.structural)) {
+    for (const { key } of changed.filter((x) => x.structural)) {
       report('BLOCKER', `JSON-LD ${id} ${key}: ${short(fb[key], 100)} -> ${short(fc[key], 100)}`)
     }
     const values = changed.filter((x) => !x.structural)
