@@ -9,7 +9,6 @@ import RowList from '@/src/components/RowList.astro'
 import StepList from '@/src/components/StepList.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 
-/* The audit is the red axis, as on the home page's pair of cards. */
 interface Props {
   locale: Locale
 }
@@ -18,20 +17,20 @@ const { locale } = Astro.props
 const t = getMessages(locale).pages.audit
 ---
 
-<PageHeader title={t.title} intro={t.intro} />
-<RailSection num="01" accent="red" title={t.scope.title}>
+<PageHeader title={t.title} intro={t.intro} painting="amateur" />
+<RailSection title={t.scope.title}>
   <CardGrid items={t.scope.items} columns={2} />
 </RailSection>
-<RailSection num="02" accent="red" title={t.perimeter.title} tint>
+<RailSection title={t.perimeter.title} tint>
   <Prose paragraphs={t.perimeter.paragraphs} />
 </RailSection>
-<RailSection num="03" accent="red" title={t.deliver.title} intro={t.deliver.intro}>
+<RailSection title={t.deliver.title} intro={t.deliver.intro}>
   <RowList items={t.deliver.items} />
 </RailSection>
-<RailSection num="04" accent="red" title={t.process.title} tint>
+<RailSection title={t.process.title} tint>
   <StepList items={t.process.items} />
 </RailSection>
-<RailSection num="05" accent="red" title={t.decision.title}>
+<RailSection title={t.decision.title}>
   <Prose paragraphs={t.decision.paragraphs} />
   <PullQuote text={t.decision.pull} />
 </RailSection>

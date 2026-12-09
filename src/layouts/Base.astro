@@ -3,16 +3,20 @@ import Head from '@/src/components/Head.astro'
 import JsonLd from '@/src/components/JsonLd.astro'
 import SiteFooter from '@/src/components/SiteFooter.astro'
 import SiteHeader from '@/src/components/SiteHeader.astro'
-import type { Locale } from '@/lib/i18n'
+import { getMessages, type Locale } from '@/lib/i18n'
 import type { Metadata } from '@/lib/metadata'
 import { siteGraph, type JsonLdNode } from '@/lib/schema'
 import '@/src/styles/global.css'
 
 /**
- * The document every page shares: <html lang>, the head, the header and
- * footer, and the two JSON-LD graphs — the page's own at the top of
- * <main>, the site's (who publishes it, in what language) after the
+ * The document every page shares: <html lang>, the head, the ink frame,
+ * the header and footer, and the two JSON-LD graphs — the page's own at the
+ * top of <main>, the site's (who publishes it, in what language) after the
  * footer. The two are stitched together by their @id references.
+ *
+ * The page sits in .page so it can lift off the footer like a curtain;
+ * the frame is fixed above everything. A page adds to the head (an image
+ * to preload) through the `head` slot.
  */
 interface Props {
   locale: Locale
@@ -22,20 +26,41 @@ interface Props {
 }
 
 const { locale, metadata, graph } = Astro.props
+const t = getMessages(locale)
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
     <Head metadata={metadata} />
+    {/* Marks the page as scripted before it paints, so the motion code can
+        set its first frame without a flash. Nothing is hidden by it alone. */}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
   </head>
   <body>
-    <SiteHeader locale={locale} />
-    <main>
-      {graph && <JsonLd graph={graph} />}
-      <slot />
-    </main>
+    <a class="skip" href="#content">{t.nav.skip}</a>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="frame-fx" aria-hidden="true">
+      <div class="fx-amb"><i></i></div>
+      <div class="fx-cue fx-cue--l"></div>
+      <div class="fx-cue fx-cue--r"></div>
+      <div class="fx-click"></div>
+    </div>
+    <div class="page">
+      <div class="grain-top" aria-hidden="true"></div>
+      <SiteHeader locale={locale} />
+      <main id="content" tabindex="-1">
+        {graph && <JsonLd graph={graph} />}
+        <slot />
+      </main>
+    </div>
     <SiteFooter locale={locale} />
     <JsonLd graph={siteGraph(locale)} />
+    <script>
+      import '@/src/scripts/site'
+    </script>
   </body>
 </html>

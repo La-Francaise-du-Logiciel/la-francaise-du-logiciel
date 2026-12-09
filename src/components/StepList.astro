@@ -1,5 +1,9 @@
 ---
-/** An ordered sequence, each step numbered. */
+/**
+ * A sequence. The order lives in the markup, an ordered list; there are no
+ * numerals on the page. `num` is accepted and ignored, for the catalogues
+ * that still carry one.
+ */
 interface Props {
   items: readonly { readonly num?: string; readonly title: string; readonly desc: string }[]
 }
@@ -9,9 +13,8 @@ const { items } = Astro.props
 
 <ol class="step-list">
   {
-    items.map((step, i) => (
+    items.map((step) => (
       <li>
-        <span class="step-list__num">{step.num ?? String(i + 1).padStart(2, '0')}</span>
         <h3>{step.title}</h3>
         <p>{step.desc}</p>
       </li>

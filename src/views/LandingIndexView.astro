@@ -1,6 +1,7 @@
 ---
 import ContactCta from '@/src/components/ContactCta.astro'
 import LandingIndex from '@/src/components/LandingIndex.astro'
+import Section from '@/src/components/Section.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
 import type { Locale } from '@/lib/i18n'
 
@@ -16,5 +17,7 @@ const { locale, title, intro, items } = Astro.props
 ---
 
 <PageHeader title={title} intro={intro} />
-<LandingIndex items={items} />
+<Section>
+  <LandingIndex items={items} />
+</Section>
 <ContactCta locale={locale} />

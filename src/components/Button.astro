@@ -1,0 +1,37 @@
+---
+/**
+ * The site's button: a flat rectangle in the thin capitals. On hover an arc
+ * of light turns round its edge; the ring that carries it is part of the
+ * markup, so nothing is injected at runtime. A link unless `type` is given.
+ */
+interface Props {
+  href?: string
+  type?: 'submit' | 'button'
+  variant?: 'ink' | 'quiet'
+  class?: string
+  [attribute: `data-${string}`]: string | undefined
+}
+
+const { href, type, variant = 'ink', class: extra, ...rest } = Astro.props
+const className = ['btn', `btn--${variant}`, extra].filter(Boolean).join(' ')
+---
+
+{
+  type ? (
+    <button type={type} class={className} {...rest}>
+      <span class="btn__ring" aria-hidden="true">
+        <i />
+      </span>
+      <span class="btn__label">
+        <slot />
+      </span>
+    </button>
+  ) : (
+    <a href={href} class={className} {...rest}>
+      <span class="btn__ring" aria-hidden="true">
+        <i />
+      </span>
+      <slot />
+    </a>
+  )
+}

@@ -1,0 +1,61 @@
+---
+/**
+ * A painting, large: ink dots on paper until it sits in view, then its
+ * colour develops. Public-domain 19th-century French paintings, built by
+ * scripts/build-images.mjs from design/v5/img (provenance in SOURCES.md).
+ * Decorative: `alt` is empty, and nothing is captioned.
+ *
+ * Without JavaScript the dots stay, and the colour shows on hover.
+ */
+const PAINTINGS = {
+  /* Degas, Le Bureau de coton à La Nouvelle-Orléans, 1873. */
+  bureau: { widths: [960, 1600], ratio: 9 / 16, dots: [720, 405] },
+  /* Degas, Chez la modiste, c. 1879–1886. */
+  modiste: { widths: [960, 1600], ratio: 9 / 16, dots: [720, 405] },
+  /* Caillebotte, sketch for Les Peintres en bâtiment, 1877. */
+  peintres: { widths: [700, 1400], ratio: 3 / 4, dots: [290, 218] },
+  /* Degas, L’Amateur d’estampes, 1866. */
+  amateur: { widths: [700, 1400], ratio: 3 / 4, dots: [290, 218] },
+} as const
+
+type PaintingName = keyof typeof PAINTINGS
+
+interface Props {
+  name: PaintingName
+  /** The `sizes` of the colour image: how wide it is drawn. */
+  sizes: string
+  class?: string
+}
+
+const { name, sizes, class: extra } = Astro.props
+const p = PAINTINGS[name]
+const largest = p.widths[p.widths.length - 1]
+const srcset = p.widths.map((w) => `/images/paintings/${name}-${w}.webp ${w}w`).join(', ')
+---
+
+<div class:list={['duo', extra]} data-duo>
+  <img
+    class="duo__dots"
+    src={`/images/paintings/${name}-dots.png`}
+    width={p.dots[0]}
+    height={p.dots[1]}
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+  <img
+    class="duo__col"
+    src={`/images/paintings/${name}-${largest}.webp`}
+    srcset={srcset}
+    sizes={sizes}
+    width={largest}
+    height={Math.round(largest * p.ratio)}
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
+<script>
+  import '@/src/scripts/paintings'
+</script>

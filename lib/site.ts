@@ -29,3 +29,7 @@ export const SITE_HOST = new URL(SITE_URL).host
 export function absoluteUrl(path: string): string {
   return path === '/' ? SITE_URL : `${SITE_URL}${path}`
 }
+
+/** Tensel, our own application hosting, which the footer and the
+ * sovereignty page point at. */
+export const TENSEL_URL = 'https://tensel.eu'

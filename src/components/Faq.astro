@@ -1,22 +1,53 @@
 ---
-import BlockSection from '@/src/components/BlockSection.astro'
-import type { Locale } from '@/lib/i18n'
-import { landingFaq } from '@/lib/landing'
+import RichText from '@/src/components/RichText.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
 import type { FaqItem } from '@/lib/markdown/render'
 
-/** A landing page's questions, each one a subheading and its answer. */
+/**
+ * Questions, one per ruled line; the answer opens underneath. The same on
+ * the home page and on the landing pages. Answers stay in the document
+ * when closed, so a reader of the source and a crawler get all of them.
+ */
 interface Props {
   locale: Locale
   items: readonly FaqItem[]
+  /** Defaults to the landing pages' heading. */
+  title?: string
+  /** `title` sets the heading in the large section style. */
+  large?: boolean
+  /** Opens the first question. */
+  openFirst?: boolean
 }
 
-const faq = landingFaq({ locale: Astro.props.locale, faq: Astro.props.items })
+const { locale, items, title, large, openFirst } = Astro.props
+const heading = title ?? getMessages(locale).landing.faqTitle
 ---
 
 {
-  faq && (
+  items.length > 0 && (
     <div class="faq">
-      <BlockSection section={faq} />
+      <div class="faq__head" data-reveal>
+        <h2 class={large ? 't' : 't-s'}>{heading}</h2>
+        {Astro.slots.has('aside') && (
+          <p class="faq__aside">
+            <slot name="aside" />
+          </p>
+        )}
+      </div>
+      <div class="faq__list">
+        {items.map((item, i) => (
+          <details open={openFirst && i === 0 ? true : undefined}>
+            <summary>
+              <h3 class="faq__question">{item.question}</h3>
+            </summary>
+            <div class="faq__answer">
+              <p>
+                <RichText text={item.answer} />
+              </p>
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   )
 }

@@ -1,9 +1,15 @@
 ---
+import Button from '@/src/components/Button.astro'
 import LanguageSwitcher from '@/src/components/LanguageSwitcher.astro'
 import Wordmark from '@/src/components/Wordmark.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 import { path } from '@/lib/routes'
 
+/**
+ * The header: the stamp in the middle as the way home, three links to its
+ * left, the language and the one call to action to its right. On narrow
+ * screens the links fold into a menu (opened by src/scripts/site.ts).
+ */
 interface Props {
   locale: Locale
 }
@@ -11,62 +17,58 @@ interface Props {
 const { locale } = Astro.props
 const t = getMessages(locale)
 const pathname = Astro.url.pathname
+const contact = path('contact', locale)
 ---
 
 <header class="site-header">
-  <a class="site-header__home" href={path('home', locale)} aria-label={t.brand.homeLabel}>
-    <Wordmark locale={locale} />
-  </a>
+  <div class="nav wrap">
+    <a class="stamp" href={path('home', locale)} aria-label={t.brand.homeLabel}>
+      <Wordmark />
+    </a>
 
-  <nav class="site-header__nav" aria-label={t.nav.primaryLabel}>
-    {
-      t.nav.items.map((item) => (
-        <a href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
-          {item.label}
-        </a>
-      ))
-    }
-  </nav>
+    <nav class="nav__links" aria-label={t.nav.primaryLabel}>
+      {
+        t.nav.items.map((item) => (
+          <a class="nav__link" href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
 
-  <div class="site-header__actions">
-    <LanguageSwitcher locale={locale} />
-    <a class="button site-header__cta" href={path('contact', locale)}>{t.nav.cta}</a>
-    <button
-      type="button"
-      class="site-header__toggle"
-      aria-label={t.nav.openMenu}
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      data-menu-toggle
-      data-open-label={t.nav.openMenu}
-      data-close-label={t.nav.closeMenu}
-    >
-      <span aria-hidden="true">☰</span>
-    </button>
+    <div class="nav__actions">
+      <LanguageSwitcher locale={locale} />
+      <Button href={contact}>{t.nav.cta}</Button>
+      <button
+        type="button"
+        class="nav__toggle"
+        aria-label={t.nav.openMenu}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+        data-open-label={t.nav.openMenu}
+        data-close-label={t.nav.closeMenu}
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 
-  <div class="site-header__menu" id="mobile-menu" hidden>
+  <div class="menu" id="mobile-menu" hidden>
     <nav aria-label={t.nav.mobileLabel}>
-      {t.nav.items.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a class="button" href={path('contact', locale)}>{t.nav.cta}</a>
-      <div class="site-header__menu-language">
+      {
+        t.nav.items.map((item) => (
+          <a class="menu__link" href={item.href}>
+            {item.label}
+          </a>
+        ))
+      }
+      <Button href={contact}>{t.nav.cta}</Button>
+      <div class="menu__language">
         <span>{t.nav.language.label}</span>
         <LanguageSwitcher locale={locale} variant="full" />
       </div>
     </nav>
   </div>
 </header>
-
-<script>
-  /* The menu button on narrow screens: opens and closes the panel, and says
-     which it will do next. */
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]')) {
-    const panel = document.getElementById(button.getAttribute('aria-controls') ?? '')
-    button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') !== 'true'
-      button.setAttribute('aria-expanded', String(open))
-      button.setAttribute('aria-label', (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? '')
-      if (panel) panel.hidden = !open
-    })
-  }
-</script>

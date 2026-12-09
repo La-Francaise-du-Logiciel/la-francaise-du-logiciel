@@ -1,27 +1,14 @@
 ---
 import { getMessages, type Locale } from '@/lib/i18n'
 
-/** The manifesto, with its key phrases marked by the catalogue's accent. */
+/** The manifesto, set as one sentence, large, in one colour. */
 interface Props {
   locale: Locale
 }
 
 const t = getMessages(Astro.props.locale).manifesto
-const segments = t.quote.map((segment) => ({
-  text: segment.text,
-  accent: 'accent' in segment ? (segment.accent as string) : undefined,
-}))
 ---
 
 <blockquote class="manifesto-quote">
-  <p>
-    {
-      segments.map((segment, i) => (
-        <>
-          {i > 0 && ' '}
-          {segment.accent ? <span data-accent={segment.accent}>{segment.text}</span> : segment.text}
-        </>
-      ))
-    }
-  </p>
+  <p>{t.quote.map((segment) => segment.text).join(' ')}</p>
 </blockquote>

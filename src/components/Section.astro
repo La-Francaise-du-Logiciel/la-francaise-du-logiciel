@@ -4,17 +4,19 @@ interface Props {
   title?: string
   intro?: string
   id?: string
-  /** Tinted sections alternate with plain ones to pace the scroll. */
+  /** Kept for the views that pass it; the pacing now comes from the rules. */
   tint?: boolean
 }
 
-const { title, intro, id, tint } = Astro.props
+const { title, intro, id } = Astro.props
 ---
 
-<section class="section" id={id} data-tint={tint ? '' : undefined}>
-  {title && <h2>{title}</h2>}
-  {intro && <p class="section__intro">{intro}</p>}
-  <div class="section__body">
-    <slot />
+<section class:list={['section', { 'section--headless': !title && !intro }]} id={id}>
+  <div class="wrap">
+    {title && <h2 class="t-s" data-reveal>{title}</h2>}
+    {intro && <p class="section__intro">{intro}</p>}
+    <div class="section__body">
+      <slot />
+    </div>
   </div>
 </section>

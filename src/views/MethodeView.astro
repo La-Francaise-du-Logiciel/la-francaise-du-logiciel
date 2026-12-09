@@ -18,10 +18,10 @@ const t = messages.pages.methode
 
 <PageHeader title={t.title} intro={t.intro} />
 {/* The anchor survives from when the steps were their own section. */}
-<RailSection num="01" accent="blue" title={t.stepsTitle} id={ANCHORS.approach}>
+<RailSection title={t.stepsTitle} id={ANCHORS.approach}>
   <StepList items={messages.approach.steps} />
 </RailSection>
-<RailSection num="02" accent="blue" title={t.refusals.title} tint>
+<RailSection title={t.refusals.title} tint>
   <RowList items={t.refusals.items} variant="refusals" />
 </RailSection>
 <ContactCta locale={locale} />

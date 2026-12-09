@@ -1,0 +1,12 @@
+---
+/** The tiny tricolore: the only colour the interface itself carries. */
+interface Props {
+  label: string
+}
+---
+
+<svg class="flag" viewBox="0 0 3 2" role="img" aria-label={Astro.props.label}>
+  <rect width="1" height="2" fill="#000091"></rect>
+  <rect x="1" width="1" height="2" fill="#fff"></rect>
+  <rect x="2" width="1" height="2" fill="#E1000F"></rect>
+</svg>

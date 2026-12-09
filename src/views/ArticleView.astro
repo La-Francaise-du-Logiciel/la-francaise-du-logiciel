@@ -20,11 +20,11 @@ const t = getMessages(article.locale).articles
 
 <article class="article">
   <ArticleHeader article={article} />
-  <div class="article__body">
+  <div class="article__body wrap">
     <BlockSections sections={article.sections} />
   </div>
 </article>
-<p class="article__all">
+<p class="article__all wrap">
   <ArrowLink href={articlesIndexPath(article.locale)}>{t.all}</ArrowLink>
 </p>
 <ContactCta locale={article.locale} />

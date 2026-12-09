@@ -12,18 +12,23 @@ const t = getMessages(article.locale).articles
 ---
 
 <section class="page-header article-header">
-  <p class="article-header__meta">
-    <time datetime={article.published}>{format(t.published, { date: formatDate(article.published, article.locale) })}</time>
-    {
-      article.updated && (
-        <>
-          {' · '}
-          <time datetime={article.updated}>{format(t.updated, { date: formatDate(article.updated, article.locale) })}</time>
-        </>
-      )
-    }
-    {' · '}{format(t.by, { name: authorOf(article) })}
-  </p>
-  <h1>{article.title}</h1>
-  <p class="page-header__intro">{article.description}</p>
+  <div class="wrap">
+    <p class="page-header__meta">
+      <time datetime={article.published}>{format(t.published, { date: formatDate(article.published, article.locale) })}</time>
+      {
+        article.updated && (
+          <>
+            {', '}
+            <time datetime={article.updated}>
+              {format(t.updated, { date: formatDate(article.updated, article.locale) }).toLowerCase()}
+            </time>
+          </>
+        )
+      }
+      <br />
+      {format(t.by, { name: authorOf(article) })}
+    </p>
+    <h1>{article.title}</h1>
+    <p class="page-header__intro">{article.description}</p>
+  </div>
 </section>

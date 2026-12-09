@@ -1,8 +1,13 @@
 ---
+import Button from '@/src/components/Button.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 import { ANCHORS, path } from '@/lib/routes'
 
-/** The invitation at the foot of most pages. */
+/**
+ * The close of most pages, and of the home page: the thin capitals fill
+ * the column (src/scripts/site.ts fits them; without it they are sized by
+ * the viewport), one sentence, the call, and the address.
+ */
 interface Props {
   locale: Locale
 }
@@ -11,9 +16,13 @@ const { locale } = Astro.props
 const t = getMessages(locale).contact
 ---
 
-<section class="contact-cta" id={ANCHORS.contact}>
-  <h2>{t.title}</h2>
-  <p>{t.intro}</p>
-  <a class="button" href={path('contact', locale)}>{t.write}</a>
-  <p class="contact-cta__response">{t.responseTime}</p>
+<section class="closing grain" id={ANCHORS.contact} aria-labelledby="closing-title">
+  <div class="wrap">
+    <h2 class="fit" id="closing-title" data-fit data-reveal><span>{t.closing.title}</span></h2>
+    <p class="closing__lead" data-reveal>{t.closing.lead}</p>
+    <div class="actions" data-reveal>
+      <Button href={path('contact', locale)}>{t.closing.cta}</Button>
+      <a class="tlink" href={`mailto:${t.email}`}>{t.email}</a>
+    </div>
+  </div>
 </section>

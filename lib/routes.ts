@@ -87,12 +87,10 @@ export function publicPaths(): { id: PublicPageId; locale: Locale; path: string 
  * the one it owns.
  */
 export const ANCHORS = {
-  top: 'top',
-  services: 'services',
-  consulting: 'consulting',
-  audit: 'audit',
-  commitments: 'commitments',
-  projects: 'projects',
+  offer: 'offer',
+  questions: 'questions',
+  ownership: 'ownership',
+  founders: 'founders',
   approach: 'approach',
   contact: 'contact',
   independence: 'independence',
@@ -102,7 +100,7 @@ export function path(id: PageId, locale: Locale): string {
   return PAGES[id][locale]
 }
 
-/** `/#projects` in French, `/en#projects` in English. */
+/** `/#offer` in French, `/en#offer` in English. */
 export function anchorPath(id: PageId, locale: Locale, anchor: string): string {
   return `${path(id, locale)}#${anchor}`
 }

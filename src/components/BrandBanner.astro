@@ -1,11 +1,17 @@
 ---
+import Wordmark from '@/src/components/Wordmark.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
+import { path } from '@/lib/routes'
 
+/** The footer's stamp, in paper on ink, as the way home. */
 interface Props {
   locale: Locale
 }
 
-const { brand } = getMessages(Astro.props.locale)
+const { locale } = Astro.props
+const { brand } = getMessages(locale)
 ---
 
-<img class="brand-banner" src="/brand/lfl-banner-light.svg" alt={brand.name} width="1200" height="360" />
+<a class="stamp brand-banner" href={path('home', locale)} aria-label={brand.homeLabel}>
+  <Wordmark tone="paper" />
+</a>

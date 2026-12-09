@@ -7,7 +7,7 @@ import Prose from '@/src/components/Prose.astro'
 import RowList from '@/src/components/RowList.astro'
 import Section from '@/src/components/Section.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
-import { ANCHORS, anchorPath } from '@/lib/routes'
+import { TENSEL_URL } from '@/lib/site'
 
 interface Props {
   locale: Locale
@@ -26,7 +26,7 @@ const t = getMessages(locale).pages.souverainete
 </Section>
 <Section title={t.europe.title}>
   <Prose paragraphs={t.europe.paragraphs} />
-  <ArrowLink href={anchorPath('home', locale, ANCHORS.projects)}>{t.europe.link}</ArrowLink>
+  <ArrowLink href={TENSEL_URL}>{t.europe.link}</ArrowLink>
 </Section>
 <Section title={t.faq.title} tint>
   <RowList items={t.faq.items} />

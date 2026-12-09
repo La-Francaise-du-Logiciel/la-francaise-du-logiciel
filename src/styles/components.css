@@ -1,0 +1,923 @@
+/*
+ * The shared pieces every page is built from, in the v5 language: real
+ * sentences, rules rather than boxes, the narrow text face for headings,
+ * the thin capitals used once or twice a page at most. No numerals, no
+ * badges, no coloured text.
+ */
+
+/* ---------- Page header ---------- */
+
+.page-header {
+  padding: clamp(28px, 5vw, 72px) 0 0;
+}
+
+.page-header h1 {
+  max-width: 22ch;
+  font-family: var(--text-narrow);
+  font-size: var(--fs-page-title);
+  font-weight: 380;
+  font-stretch: 88%;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+
+.page-header__intro {
+  max-width: 36rem;
+  margin-top: clamp(22px, 2.6vw, 32px);
+  padding-top: clamp(18px, 2vw, 24px);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-lede);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.page-header__meta {
+  margin-bottom: clamp(18px, 2vw, 26px);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.page-header .page-header__band {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-top: var(--sec-s);
+}
+
+.section > .wrap > h2 {
+  max-width: 24ch;
+}
+
+.section__intro {
+  max-width: 34rem;
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: var(--fs-prose);
+  line-height: 1.55;
+}
+
+.section__body {
+  margin-top: clamp(28px, 3.4vw, 44px);
+}
+
+.section--headless .section__body {
+  margin-top: 0;
+}
+
+/* The argument pages: the title holds the left column while the body
+   scrolls past on the right. */
+.rail-section {
+  padding-top: var(--sec-s);
+}
+
+.rail-section__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 28px clamp(40px, 6vw, 96px);
+  padding-top: clamp(22px, 2.6vw, 30px);
+  border-top: 1px solid var(--ink);
+}
+
+.rail-section__rail {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+
+.rail-section__intro {
+  margin-top: 16px;
+  max-width: 26rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .rail-section__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rail-section__rail {
+    position: static;
+  }
+}
+
+/* ---------- Prose ---------- */
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p {
+  font-size: var(--fs-prose);
+  line-height: 1.6;
+}
+
+.prose p + p {
+  margin-top: 1.05em;
+}
+
+.prose[data-lead] p:first-child {
+  font-family: var(--text-narrow);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  font-stretch: 88%;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.4em;
+}
+
+.prose a,
+.block-section a,
+.faq__answer a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.4s var(--ease-out);
+}
+
+.prose a:hover,
+.block-section a:hover,
+.faq__answer a:hover {
+  text-decoration-color: currentColor;
+}
+
+.pull-quote {
+  max-width: 30ch;
+  margin-top: clamp(36px, 4vw, 56px);
+  font-family: var(--text-narrow);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 380;
+  font-stretch: 88%;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* ---------- Lists of things: rules, not boxes ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 40px) clamp(24px, 3.4vw, 56px);
+}
+
+.card-grid[data-columns='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card-grid .card {
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+}
+
+.card-grid h3 {
+  font-size: var(--fs-subheading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.card-grid p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  max-width: 30rem;
+}
+
+@media (max-width: 860px) {
+  .card-grid[data-columns='3'] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-grid,
+  .card-grid[data-columns='3'] {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* An inventory: each entry stacked, title over text, ruled. */
+.row-list {
+  max-width: 46rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.row-list__row {
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--line);
+}
+
+.row-list h3 {
+  font-size: var(--fs-subheading);
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.row-list p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+/* A sequence: the order is in the markup (an ordered list), not in
+   numerals. Each step is a line of thin capitals and its sentence. */
+.step-list {
+  list-style: none;
+  padding: 0;
+  max-width: 46rem;
+}
+
+.step-list li {
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.step-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.step-list h3 {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+.step-list p {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+/* Label and value: the legal notice, a landing page's facts. */
+.definition-list {
+  max-width: 52rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.definition-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 4px 2rem;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.definition-list dt {
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .definition-list > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The way through to a related page: an underlined phrase. */
+.more-link {
+  display: inline-block;
+  margin-top: clamp(24px, 3vw, 36px);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.4s var(--ease-out);
+}
+
+.more-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 3.4vw, 56px);
+  max-width: 52rem;
+}
+
+.link-list li {
+  border-top: 1px solid var(--line);
+}
+
+.link-list a {
+  display: block;
+  padding: 14px 0;
+  text-decoration: none;
+  transition: color 0.4s var(--ease-out);
+}
+
+.link-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 640px) {
+  .link-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- The manifesto ---------- */
+
+.manifesto-quote p {
+  max-width: 28ch;
+  font-family: var(--text-narrow);
+  font-size: clamp(1.9rem, 3.8vw, 3.3rem);
+  font-weight: 360;
+  font-stretch: 88%;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* ---------- Bodies written in sections: articles, landing pages ---------- */
+
+.block-sections {
+  max-width: 44rem;
+}
+
+.block-section + .block-section {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.block-section > h2 {
+  font-family: var(--text-narrow);
+  font-size: var(--fs-heading);
+  font-weight: 400;
+  font-stretch: 88%;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  margin-bottom: 20px;
+}
+
+.block-section > h3 {
+  font-size: var(--fs-subheading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin: 32px 0 12px;
+}
+
+.block-section p,
+.block-section li {
+  font-size: var(--fs-prose);
+  line-height: 1.6;
+}
+
+.block-section p + p,
+.block-section p + ul,
+.block-section ul + p {
+  margin-top: 1em;
+}
+
+.block-section__intro {
+  color: var(--ink-2);
+}
+
+.block-section ul {
+  padding-left: 1.1em;
+}
+
+.block-section li::marker {
+  color: var(--ink-2);
+}
+
+.block-section li + li {
+  margin-top: 0.4em;
+}
+
+.block-section blockquote {
+  margin: 1.4em 0;
+  font-family: var(--text-narrow);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-stretch: 88%;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.block-section .card-grid,
+.block-section .definition-list {
+  margin-top: 24px;
+}
+
+/* ---------- A landing page's facts: a white card, like the price card ---------- */
+
+.landing-facts {
+  max-width: 44rem;
+  padding: clamp(24px, 3vw, 34px) clamp(20px, 3vw, 34px);
+  margin-bottom: clamp(56px, 7vw, 96px);
+  background: var(--white);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgb(20 20 20 / 0.08),
+    0 40px 80px -46px rgb(20 20 20 / 0.45);
+}
+
+.landing-facts .block-section > h2 {
+  font-family: var(--text);
+  font-stretch: 100%;
+  font-size: 1.05rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.landing-facts .definition-list {
+  margin-top: 0;
+  border-bottom: 0;
+}
+
+.landing-facts .definition-list > div {
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+}
+
+.landing-facts .definition-list dd {
+  font-size: var(--fs-body);
+}
+
+/* ---------- Questions: one per line, the answer opens underneath ---------- */
+
+.landing .faq {
+  margin-top: var(--sec-s);
+}
+
+.faq__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px 40px;
+}
+
+.faq__aside {
+  max-width: 22rem;
+  color: var(--ink-2);
+}
+
+.faq__list {
+  margin-top: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__list details {
+  border-top: 1px solid var(--line);
+}
+
+.faq__list summary {
+  position: relative;
+  padding: 22px 48px 22px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__list summary::before,
+.faq__list summary::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 13px;
+  height: 1px;
+  background: var(--ink-2);
+  transition: transform 0.5s var(--ease);
+}
+
+.faq__list summary::after {
+  transform: rotate(90deg);
+}
+
+.faq__list details[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.faq__question {
+  font-size: clamp(1.12rem, 1.6vw, 1.38rem);
+  font-weight: 420;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.faq__answer {
+  max-width: 46rem;
+  padding: 0 48px 28px 0;
+  color: var(--ink-2);
+}
+
+.faq__answer p + p {
+  margin-top: 0.7em;
+}
+
+.faq__list details[open] .faq__answer {
+  animation: answer-in 0.6s var(--ease) both;
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .faq__head {
+    grid-template-columns: 1fr;
+  }
+
+  .faq__list summary {
+    padding-right: 36px;
+  }
+
+  .faq__answer {
+    padding-right: 0;
+  }
+}
+
+/* ---------- Entries: the articles, the landing indexes ---------- */
+
+.entry-list {
+  max-width: 52rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry-list article {
+  padding: clamp(24px, 3vw, 36px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry-list time,
+.entry-list__meta {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.entry-list h2 {
+  margin-top: 6px;
+  font-family: var(--text-narrow);
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-weight: 400;
+  font-stretch: 88%;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.entry-list h2 a {
+  text-decoration: none;
+}
+
+.entry-list h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.entry-list p {
+  margin-top: 10px;
+  max-width: 40rem;
+  color: var(--ink-2);
+}
+
+.entry-list .more-link {
+  margin-top: 14px;
+}
+
+/* ---------- Painting band: the painting is the ground a card sits on.
+   Ink dots until it is well in view, then the colour develops. ---------- */
+
+.duo {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 3px;
+}
+
+.duo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.duo .duo__dots {
+  image-rendering: pixelated;
+}
+
+.duo .duo__col {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.duo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+
+.has-duo:hover .duo .duo__col,
+.duo.colour .duo__col {
+  opacity: 1;
+  transition-duration: 0.45s;
+}
+
+.band {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(520px, 52vw, 760px);
+  margin: 0 clamp(10px, 2.4vw, 36px);
+  padding: clamp(40px, 6vw, 96px) clamp(16px, 5vw, 80px);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.band > .duo {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+
+.band > .duo::after {
+  box-shadow: none;
+}
+
+.band > :not(.duo) {
+  position: relative;
+  z-index: 1;
+}
+
+.band .duo__col {
+  transform: scale(1.015);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 1.4s var(--ease);
+}
+
+.band .duo.colour .duo__col {
+  transform: none;
+}
+
+/* A band with nothing on it, under a page header. */
+.band--plain {
+  min-height: clamp(260px, 30vw, 440px);
+}
+
+@media (max-width: 640px) {
+  .band {
+    min-height: 0;
+    padding: 120px 14px 14px;
+  }
+
+  .band--plain {
+    min-height: 220px;
+    padding: 0;
+  }
+}
+
+/* ---------- The closing: the thin capitals fill the column ---------- */
+
+.closing {
+  padding: var(--sec) 0 clamp(96px, 12vw, 170px);
+  text-align: center;
+}
+
+.fit {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-weight: 200;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.005em;
+}
+
+.fit > span {
+  display: inline-block;
+}
+
+.closing h2 {
+  max-width: 1040px;
+  margin: 0 auto;
+  font-size: clamp(5rem, 20vw, 17rem);
+  text-box: trim-both cap alphabetic;
+}
+
+.closing__lead {
+  max-width: 34rem;
+  margin: clamp(32px, 3.6vw, 48px) auto 0;
+  color: var(--ink-2);
+  font-size: clamp(1.08rem, 1.4vw, 1.22rem);
+  text-wrap: balance;
+}
+
+.closing .actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* ---------- Contact form ---------- */
+
+.contact-form form {
+  display: grid;
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper-hi);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  transition:
+    border-color 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 11rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgb(20 20 20 / 0.42);
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: rgb(20 20 20 / 0.28);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--white);
+}
+
+.contact-form__submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+
+.contact-form__submit p {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.contact-form [role='status'] {
+  padding: 14px 16px;
+  border-left: 2px solid var(--ink);
+  background: var(--paper-hi);
+}
+
+.contact-form__direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-form__direct p {
+  width: 100%;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.contact-form__direct a {
+  font-size: var(--fs-lede);
+  letter-spacing: -0.01em;
+}
+
+.contact-form__direct button {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition:
+    color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out);
+}
+
+.contact-form__direct button:hover {
+  color: var(--ink);
+  border-color: rgb(20 20 20 / 0.3);
+}
+
+/* ---------- Page-level layouts the views share ---------- */
+
+/* The contact page: the form, and what is worth telling us beside it. */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 48px clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.contact aside {
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+}
+
+.contact aside h2 {
+  font-size: var(--fs-subheading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.contact aside ul {
+  margin-top: 14px;
+  padding-left: 1.1em;
+  color: var(--ink-2);
+}
+
+.contact aside li + li {
+  margin-top: 0.5em;
+}
+
+.contact aside p {
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+
+.contact aside .contact__response {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The 404's list of every page. */
+.page-list {
+  list-style: none;
+  padding: 0;
+  max-width: 40rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-list li {
+  border-top: 1px solid var(--line);
+}
+
+.page-list a {
+  display: block;
+  padding: 14px 0;
+  text-decoration: none;
+  font-size: var(--fs-prose);
+}
+
+.page-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+/* An article and the landing pages read in one column. */
+.article__body,
+.landing {
+  padding-top: var(--sec-s);
+}
+
+.article__all {
+  padding-top: clamp(48px, 6vw, 72px);
+}

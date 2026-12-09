@@ -28,7 +28,7 @@ const { page, siblingsTitle, siblings } = Astro.props
 ---
 
 <PageHeader title={page.title} intro={page.description} />
-<div class="landing">
+<div class="landing wrap">
   <LandingFacts locale={page.locale} />
   <BlockSections sections={page.sections} />
   <Faq locale={page.locale} items={page.faq} />

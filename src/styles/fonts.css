@@ -1,0 +1,73 @@
+/*
+ * The three faces, served from our own domain: no request leaves for a font
+ * CDN. Each file is the Latin subset of the Fontsource build, narrowed to
+ * the axis ranges the site uses (public/fonts, SIL Open Font License 1.1).
+ *
+ * Each face has a fallback tuned to its metrics, so the swap from the
+ * system font to the web font moves nothing on the page. The overrides were
+ * measured against Arial (Liberation Sans on Linux shares its metrics) on
+ * the site's own French copy.
+ */
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/mona-sans.woff2') format('woff2');
+  font-weight: 300 700;
+  font-stretch: 85% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('/fonts/oswald.woff2') format('woff2');
+  font-weight: 200 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Mona Sans at its normal width. */
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 103.85%;
+  ascent-override: 104.96%;
+  descent-override: 30.81%;
+  line-gap-override: 0%;
+}
+
+/* Mona Sans narrowed to 88 % for the large headings. */
+@font-face {
+  font-family: 'Mona Sans Narrow Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 86.23%;
+  ascent-override: 126.41%;
+  descent-override: 37.11%;
+  line-gap-override: 0%;
+}
+
+/* Oswald, measured on capitals since it is only ever set in capitals. */
+@font-face {
+  font-family: 'Oswald Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 68.5%;
+  ascent-override: 174%;
+  descent-override: 42%;
+  line-gap-override: 0%;
+}

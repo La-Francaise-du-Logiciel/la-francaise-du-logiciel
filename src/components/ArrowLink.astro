@@ -1,8 +1,8 @@
 ---
-/** The way through to a related page. */
+/** The way through to a related page: an underlined phrase, nothing else. */
 interface Props {
   href: string
 }
 ---
 
-<a class="arrow-link" href={Astro.props.href}><slot /></a>
+<a class="more-link" href={Astro.props.href}><slot /></a>

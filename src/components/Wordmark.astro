@@ -1,18 +1,22 @@
 ---
-import { getMessages, type Locale } from '@/lib/i18n'
-
-/** The logo mark beside the name, set on two lines. One image, one name. */
+/**
+ * The stamp: the name set like a printer's mark, in ink or in paper for the
+ * footer. Decorative SVG; the link around it carries the name.
+ */
 interface Props {
-  locale: Locale
+  tone?: 'ink' | 'paper'
 }
 
-const { brand } = getMessages(Astro.props.locale)
+const colour = Astro.props.tone === 'paper' ? '#F1EFEA' : '#141414'
+const font = "Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
 ---
 
-<span class="wordmark" role="img" aria-label={brand.name}>
-  <img class="wordmark__mark" src="/brand/lfl-logo-light.svg" alt="" width="360" height="460" />
-  <span class="wordmark__name">
-    <span class="wordmark__top">{brand.wordmark.top}</span>
-    <span class="wordmark__bottom">{brand.wordmark.bottom}</span>
-  </span>
-</span>
+<svg class="wordmark" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+  <rect x="1.5" y="1.5" width="61" height="77" rx="5" fill="none" stroke={colour} stroke-width="3"></rect>
+  <rect x="6.5" y="6.5" width="51" height="67" rx="2" fill="none" stroke={colour} stroke-width="1"></rect>
+  <text x="32" y="19.5" text-anchor="middle" font-family={font} font-weight="400" font-size="7.2" letter-spacing=".4" fill={colour}>LA FRANÇAISE</text>
+  <line x1="12" y1="24" x2="52" y2="24" stroke={colour} stroke-width="1"></line>
+  <text x="32" y="54" text-anchor="middle" font-family={font} font-weight="200" font-size="29" fill={colour}>LFL</text>
+  <line x1="12" y1="59.5" x2="52" y2="59.5" stroke={colour} stroke-width="1"></line>
+  <text x="32" y="68.5" text-anchor="middle" font-family={font} font-weight="400" font-size="7.2" letter-spacing=".4" fill={colour}>DU LOGICIEL</text>
+</svg>

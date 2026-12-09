@@ -1,32 +1,30 @@
 ---
 /**
  * The editorial layout of the argument pages (audit, conseil, méthode):
- * each section carries a two-digit numeral beside its title, so a long
- * page reads as a numbered table of contents. The numeral is decoration;
- * the heading is the structure.
+ * an ink rule, the title holding the left column while the body scrolls
+ * past on the right.
  */
 interface Props {
-  /** Two digits, '01'…. */
-  num: string
-  /** The page's colour: blue for building, red for the audit. */
-  accent: 'blue' | 'red'
   title: string
   intro?: string
-  /** Tinted sections alternate with plain ones to pace the scroll. */
+  /** Kept for the views that pass it; the pacing now comes from the rules. */
   tint?: boolean
   id?: string
 }
 
-const { num, accent, title, intro, tint, id } = Astro.props
+const { title, intro, id } = Astro.props
 ---
 
-<section class="rail-section" id={id} data-accent={accent} data-tint={tint ? '' : undefined}>
-  <div class="rail-section__rail">
-    <p class="rail-section__num" aria-hidden="true">{num}</p>
-    <h2>{title}</h2>
-    {intro && <p class="rail-section__intro">{intro}</p>}
-  </div>
-  <div class="rail-section__body">
-    <slot />
+<section class="rail-section" id={id}>
+  <div class="wrap">
+    <div class="rail-section__grid">
+      <div class="rail-section__rail">
+        <h2 class="t-s">{title}</h2>
+        {intro && <p class="rail-section__intro">{intro}</p>}
+      </div>
+      <div class="rail-section__body">
+        <slot />
+      </div>
+    </div>
   </div>
 </section>
