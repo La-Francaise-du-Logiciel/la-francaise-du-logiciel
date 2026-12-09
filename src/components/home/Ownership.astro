@@ -1,0 +1,69 @@
+---
+import { getMessages, type Locale } from '@/lib/i18n'
+import { ANCHORS } from '@/lib/routes'
+
+/**
+ * Ownership, the core promise: four sentences, and beside them the
+ * client's repository, whose history types out and whose owner passes to
+ * the client (src/scripts/home/repo.ts). The markup is the finished state.
+ */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).home.ownership
+const r = t.repo
+---
+
+<section class="home-sec own" id={ANCHORS.ownership} aria-labelledby="own-title">
+  <div class="wrap own__grid">
+    <div>
+      <h2 class="t" id="own-title" data-reveal>{t.title}</h2>
+      <div class="keys" data-reveal>
+        {t.keys.map((k) => <p data-key={k.key}>{k.text}</p>)}
+      </div>
+    </div>
+
+    <div data-reveal>
+      <div class="repo" id="repo" role="img" aria-label={r.description}>
+        <div class="repo__bar" aria-hidden="true">
+          <span><b>{r.owner}</b> / {r.name}</span>
+        </div>
+        <div class="repo__body" aria-hidden="true">
+          <ul class="tree">
+            {
+              r.tree.map((item) => (
+                <li class={item.dir ? 'dir' : undefined} data-t={item.group}>
+                  <span>{item.line}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="term">
+            <span class="ln" data-cmd="git log --oneline --reverse"><span class="p">$</span> git log --oneline --reverse</span>
+            {
+              r.log.map((c) => (
+                <span class="ln" data-commit>
+                  <span class="h">{c.hash}</span> {c.message}
+                </span>
+              ))
+            }
+            <span class="ln" data-cmd="git remote -v"><span class="p">$</span> git remote -v</span>
+            <span class="ln" data-remote>{r.remote}</span>
+          </div>
+        </div>
+        <div class="repo__own" aria-hidden="true">
+          <span class="k">{r.ownerLabel}</span>
+          <span class="owner"><span class="away" data-o="from">{r.from}</span><span data-o="to">{r.to}</span></span>
+          <span class="done">{r.done}</span>
+        </div>
+      </div>
+      <button class="replay" type="button" data-replay hidden>{t.replay}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/src/scripts/home/repo'
+</script>

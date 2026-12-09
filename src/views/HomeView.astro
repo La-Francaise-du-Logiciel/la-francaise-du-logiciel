@@ -1,22 +1,42 @@
 ---
 import ContactCta from '@/src/components/ContactCta.astro'
-import Axes from '@/src/components/home/Axes.astro'
-import Commitments from '@/src/components/home/Commitments.astro'
+import Faq from '@/src/components/Faq.astro'
+import Founders from '@/src/components/home/Founders.astro'
 import Hero from '@/src/components/home/Hero.astro'
-import ManifestoTeaser from '@/src/components/home/ManifestoTeaser.astro'
-import Projects from '@/src/components/home/Projects.astro'
-import type { Locale } from '@/lib/i18n'
+import Offer from '@/src/components/home/Offer.astro'
+import Ownership from '@/src/components/home/Ownership.astro'
+import Seal from '@/src/components/home/Seal.astro'
+import Stage from '@/src/components/home/Stage.astro'
+import { homeFaq } from '@/lib/home'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { ANCHORS } from '@/lib/routes'
 
+/**
+ * The home page, built around the subscription: what it is and its price,
+ * the product on a painting, the offer and its alternatives, ownership,
+ * the founders, the terms as questions, the seal, and the call.
+ */
 interface Props {
   locale: Locale
 }
 
 const { locale } = Astro.props
+const t = getMessages(locale)
 ---
 
 <Hero locale={locale} />
-<Axes locale={locale} />
-<Commitments locale={locale} />
-<Projects locale={locale} />
-<ManifestoTeaser locale={locale} />
+<Stage locale={locale} />
+<Offer locale={locale} />
+<Ownership locale={locale} />
+<Founders locale={locale} />
+<section class="home-sec" id={ANCHORS.questions}>
+  <div class="wrap">
+    <Faq locale={locale} items={homeFaq(locale)} title={t.home.faq.title} large openFirst>
+      <Fragment slot="aside">
+        {t.home.faq.aside}{' '}<a class="tlink" href={`mailto:${t.contact.email}`}>{t.home.faq.write}</a>.
+      </Fragment>
+    </Faq>
+  </div>
+</section>
+<Seal locale={locale} />
 <ContactCta locale={locale} />

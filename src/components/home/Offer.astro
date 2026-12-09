@@ -1,0 +1,74 @@
+---
+import Button from '@/src/components/Button.astro'
+import Painting from '@/src/components/Painting.astro'
+import { homeAlternatives } from '@/lib/home'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { formatPrice, OFFER } from '@/lib/offer'
+import { ANCHORS, path } from '@/lib/routes'
+
+/**
+ * The offer. The subscription's price card sits on a painting (Degas, Le
+ * Bureau de coton), its four terms below; the two other formulas follow as
+ * clearly secondary, each on its own painting and leading to its page.
+ */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).home
+const offer = t.offer
+const alternatives = homeAlternatives(locale)
+const paintings = ['peintres', 'amateur'] as const
+---
+
+<section class="home-sec" id={ANCHORS.offer} aria-labelledby="offer-title">
+  <div class="band has-duo">
+    <Painting name="bureau" sizes="100vw" />
+    <div class="plan" data-reveal>
+      <h2 class="plan__name" id="offer-title">{offer.name}</h2>
+      <p class="price">
+        <span class="price__amount">{formatPrice(OFFER.subscriptionMonthly, locale)}</span>
+        <span class="price__per">{t.hero.per}</span>
+      </p>
+      <p class="plan__scope">{offer.scope}</p>
+      <Button href={path('contact', locale)}>{offer.cta}</Button>
+      <p class="plan__foot">{offer.foot}</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="facts">
+      {
+        offer.facts.map((fact) => (
+          <div data-reveal>
+            <h3>{fact.title}</h3>
+            <p>{fact.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="alts">
+      <h2 class="t-s" data-reveal>{offer.alternatives.title}</h2>
+      <div class="alts__grid">
+        {
+          alternatives.map((alt, i) => (
+            <article class="alt has-duo" data-reveal>
+              <Painting name={paintings[i]} sizes="(max-width: 760px) 100vw, 50vw" />
+              <div class="alt__txt">
+                <h3>
+                  <a href={alt.href}>{alt.title}</a>
+                </h3>
+                <p class="alt__from">
+                  {alt.from} <span>{offer.alternatives.tax}</span>
+                </p>
+                <p>{alt.desc}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

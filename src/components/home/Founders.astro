@@ -1,0 +1,67 @@
+---
+import { format, getMessages, type Locale } from '@/lib/i18n'
+import { ANCHORS } from '@/lib/routes'
+import Painting from '@/src/components/Painting.astro'
+
+/**
+ * Who does the work. The two cards sit on a painting (Degas, Chez la
+ * modiste). A portrait, when the catalogue gives one, gets the paintings'
+ * treatment: ink dots at the card's size, the colour developing in view,
+ * so a small photograph reads as a print rather than a snapshot. Without
+ * one, the frame keeps its place with a field of dots.
+ */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).home.founders
+---
+
+<section class="home-sec" id={ANCHORS.founders} aria-labelledby="who-title">
+  <div class="wrap who">
+    <h2 class="t" id="who-title" data-reveal>{t.title}</h2>
+    <p class="who__lede" data-reveal>{t.lede}</p>
+  </div>
+  <div class="band band--who has-duo">
+    <Painting name="modiste" sizes="100vw" />
+    <div class="pair">
+      {
+        t.people.map((person) => (
+          <div class="founder" data-reveal>
+            {person.portrait ? (
+              <div class="portrait duo" data-duo>
+                <img
+                  class="duo__dots portrait__still"
+                  src={person.portrait}
+                  width="200"
+                  height="200"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="duo__col"
+                  src={person.portrait}
+                  width="200"
+                  height="200"
+                  alt={format(t.portraitAlt, { name: person.name })}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="portrait portrait--empty" />
+            )}
+            <h3>{person.name}</h3>
+            <p>{person.city}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/src/scripts/paintings'
+</script>

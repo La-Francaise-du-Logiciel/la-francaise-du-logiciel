@@ -25,7 +25,7 @@ import { resolvePage } from '@/lib/pages'
 import {
   articleGraph,
   articlesIndexGraph,
-  homePageSchema,
+  homeGraph,
   locationGraph,
   locationsIndexGraph,
   pageGraph,
@@ -56,7 +56,7 @@ const messages = getMessages(locale)
 const { metadata, graph }: { metadata: Metadata; graph: JsonLdNode[] } = (() => {
   switch (page.kind) {
     case 'home':
-      return { metadata: homeMetadata(locale), graph: [homePageSchema(locale)] }
+      return { metadata: homeMetadata(locale), graph: homeGraph(locale) }
     case 'catalogue':
       return { metadata: pageMetadata(page.id, locale), graph: pageGraph(page.id, locale) }
     case 'articles':
@@ -78,6 +78,21 @@ const CatalogueView = page.kind === 'catalogue' ? CATALOGUE_VIEWS[page.id] : nul
 ---
 
 <Base locale={locale} metadata={metadata} graph={graph}>
+  {
+    /* The stage's painting is the home page's largest paint: fetch it with
+       the stylesheet rather than after it. */
+    page.kind === 'home' && (
+      <link
+        slot="head"
+        rel="preload"
+        as="image"
+        type="image/webp"
+        imagesrcset="/images/paintings/stage-800.webp 800w, /images/paintings/stage-1400.webp 1400w, /images/paintings/stage-2200.webp 2200w"
+        imagesizes="100vw"
+        fetchpriority="high"
+      />
+    )
+  }
   {page.kind === 'home' && <HomeView locale={locale} />}
   {CatalogueView && <CatalogueView locale={locale} />}
   {page.kind === 'articles' && <ArticlesIndexView locale={locale} />}

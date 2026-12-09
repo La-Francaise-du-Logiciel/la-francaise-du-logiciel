@@ -1,0 +1,43 @@
+---
+import Button from '@/src/components/Button.astro'
+import Flag from '@/src/components/Flag.astro'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { formatPrice, OFFER } from '@/lib/offer'
+import { ANCHORS, path } from '@/lib/routes'
+
+/**
+ * The first viewport: what it is, the price, the main condition, one call.
+ * The headline is two display lines and one heading; the space between the
+ * spans keeps a tag-stripping reader from running the lines together.
+ */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).home.hero
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title" class="hero-in">
+      {t.headline.map((line, i) => <span>{i > 0 ? ' ' : ''}{line}</span>)}
+    </h1>
+    <div class="hero__row hero-in hero-in--2">
+      <p class="hero__lede">
+        {t.lede.before}<Flag label={t.flag} />{t.lede.after}
+      </p>
+      <div>
+        <p class="price">
+          <span class="price__amount">{formatPrice(OFFER.subscriptionMonthly, locale)}</span>
+          <span class="price__per">{t.per}</span>
+        </p>
+        <p class="price-terms">{t.terms}</p>
+        <div class="actions">
+          <Button href={path('contact', locale)}>{t.cta}</Button>
+          <a class="tlink" href={`#${ANCHORS.offer}`}>{t.more}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

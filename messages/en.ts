@@ -1,5 +1,6 @@
 import { COMPANY } from '@/lib/company'
 import { ANCHORS, anchorPath, path } from '@/lib/routes'
+import { TENSEL_URL } from '@/lib/site'
 
 /**
  * English message catalogue. Checked against the shape of messages/fr.ts in
@@ -32,8 +33,9 @@ export const en = {
     primaryLabel: 'Main navigation',
     mobileLabel: 'Mobile navigation',
     openMenu: 'Open menu',
+    skip: 'Skip to content',
     closeMenu: 'Close menu',
-    cta: 'Talk to us',
+    cta: 'Book a call',
     language: {
       /** Names the FR/EN control for screen readers. */
       label: 'Language',
@@ -41,76 +43,255 @@ export const en = {
       switchTo: 'Switch to {language}',
     },
     items: [
-      { key: 'conseil', label: 'Consulting', href: path('conseil', 'en') },
-      { key: 'audit', label: 'Audit', href: path('audit', 'en') },
+      { key: 'offer', label: 'The offer', href: anchorPath('home', 'en', ANCHORS.offer) },
       { key: 'methode', label: 'Method', href: path('methode', 'en') },
-      { key: 'convictions', label: 'Principles', href: path('convictions', 'en') },
+      { key: 'questions', label: 'Questions', href: anchorPath('home', 'en', ANCHORS.questions) },
     ],
   },
 
-  hero: {
-    /* `accent` italicises the line and sets it in blue. */
-    headline: [
-      { text: 'Most companies rent', accent: false },
-      { text: 'their software.', accent: false },
-      { text: 'We build the kind', accent: false },
-      { text: 'you own.', accent: true },
-    ],
-    intro:
-      'Custom software, web applications, automation and audits of the systems you already run. We hand over the code and the documentation. If you want us to, we will also administer the technical accounts, handle maintenance and look after your environment for the long term.',
-    ctaPrimary: 'Start a project',
-    ctaSecondary: 'What we do',
-  },
+  home: {
+    hero: {
+      headline: ['A development team.', 'Without hiring.'],
+      lede: {
+        before: 'Two French founders',
+        after: ' build your business tools, your automations and your integrations. The code is yours.',
+      },
+      flag: 'French flag',
+      per: 'a month, excl. VAT',
+      terms: 'Unlimited requests, delivered one at a time. No commitment.',
+      cta: 'Book a call',
+      more: 'See the offer',
+    },
 
-  axes: {
-    title: 'What we do.',
-    conseil: {
-      title: 'Custom development',
-      body: 'We start from how your team actually works, not from a specification written in the abstract. The aim is to replace the spreadsheets, the copy-pasting and the endless email threads with a tool that does the job. You leave with the code, the documentation, and the ability to take the whole thing over yourself.',
-      link: 'Read more',
-      href: path('conseil', 'en'),
+    /* The client is a French joinery and keeps its name; its software
+       speaks the reader's language. */
+    stage: {
+      label: 'Example: a joinery’s request queue',
+      description:
+        'Animated demonstration, fictional client. The request queue of Menuiserie Morel, a joinery: the client adds a request and moves another to the top of the queue; a finished request moves to “Delivered, to review” and the next one starts. Then the delivered feature opens in the joinery’s order tool: when a quote is created, the timber is checked and reserved in stock.',
+      bar: {
+        queueTitle: 'Menuiserie Morel',
+        queueUrl: 'francaisedulogiciel.fr/requests',
+        appTitle: 'Orders',
+        appUrl: 'orders.menuiserie-morel.fr',
+        client: 'Claire Morel',
+        clientInitials: 'CM',
+      },
+      queue: {
+        title: 'Your requests',
+        subtitle: 'One slot · one request in progress at a time',
+        meeting: 'Next check-in Thu 11 Dec',
+        founderInitials: 'VW',
+        todo: 'To do',
+        doing: 'In progress',
+        doingNote: '1 slot',
+        done: 'Delivered, to review',
+        add: '+ Add a request',
+        export: { title: 'Monthly accounting export', meta: 'Added 2 Dec' },
+        sms: { title: 'Text reminder the day before a fitting', meta: 'Added 3 Dec' },
+        planning: {
+          title: 'Fix the workshop schedule on tablets',
+          meta: 'Added yesterday',
+          next: 'Vincent · in progress',
+        },
+        stock: {
+          title: 'Link quotes to the timber stock',
+          meta: 'Vincent · in review',
+          next: 'Delivered today',
+          open: 'View',
+        },
+        delivered: [
+          { title: 'Delivery notes signed on a tablet', meta: 'Delivered 4 Dec' },
+          { title: 'Import customers from the old spreadsheet', meta: 'Delivered 28 Nov' },
+        ],
+        added: { title: 'Hours logged per job site', meta: 'Added just now' },
+      },
+      orders: {
+        brand: 'Menuiserie Morel',
+        brandInitials: 'MM',
+        nav: ['Dashboard', 'Orders', 'Quotes', 'Customers', 'Workshop schedule', 'Timber stock'],
+        hosted: 'Hosted in France',
+        owned: 'Code and data belong to the joinery',
+        title: 'Orders',
+        subtitle: 'Week 50 · 24 open',
+        filter: 'Filter',
+        create: '+ New order',
+        noticeTag: 'New',
+        notice: 'Every quote now checks and reserves the timber in stock.',
+        pipeline: { devis: 'Quotes', validee: 'Confirmed', fab: 'In the workshop', pose: 'Fitting', livree: 'Delivered' },
+        columns: ['No.', 'Customer', 'Job', 'Timber', 'Excl. VAT', 'Status'],
+        status: { devis: 'Quote', fab: 'In the workshop', pose: 'Fitting', livree: 'Delivered', sent: 'Quote sent' },
+        rows: [
+          { ref: 'CM-2412', client: 'Mrs Lefèvre', work: 'Quarter-turn staircase', wood: 'Oak', amount: 8940, status: 'fab' },
+          { ref: 'CM-2411', client: 'SCI Les Tilleuls', work: '12 tilt-and-turn windows', wood: 'Larch', amount: 21380, status: 'fab' },
+          { ref: 'CM-2410', client: 'Boulangerie Kessler', work: 'Shop counter fit-out', wood: 'Beech', amount: 6120, status: 'pose' },
+          { ref: 'CM-2409', client: 'Mr Haag', work: 'Built-in bookcase', wood: 'Walnut', amount: 4750, status: 'fab' },
+          { ref: 'CM-2408', client: 'Rosheim town hall', work: 'Village hall doors', wood: 'Oak', amount: 14200, status: 'devis' },
+          { ref: 'CM-2407', client: 'Mr and Mrs Roth', work: 'Chevron parquet floor', wood: 'Oak', amount: 5380, status: 'livree' },
+        ],
+        sheet: {
+          title: 'Order from a quote',
+          ref: 'Quote D-0412 · CM-2413',
+          clientLabel: 'Customer',
+          client: 'Mr and Mrs Schaller',
+          workLabel: 'Job',
+          work: 'Fitted kitchen, solid wood fronts',
+          woodLabel: 'Timber',
+          wood: 'Solid oak',
+          amountLabel: 'Excl. VAT',
+          amount: 12480,
+          stock: 'Solid oak: 3.4 m³ in stock',
+          reserved: '1.1 m³ reserved for this order',
+          cancel: 'Cancel',
+          submit: 'Create and send the quote',
+        },
+        toast: 'Quote sent, timber reserved',
+        toastNote: 'Mr and Mrs Schaller · CM-2413',
+        added: { ref: 'CM-2413', client: 'Mr and Mrs Schaller', work: 'Fitted kitchen', wood: 'Oak', amount: 12480 },
+      },
+    },
+
+    offer: {
+      name: 'The subscription',
+      scope:
+        'Development, interface design, automation and AI, integrations. Taking over the software you already have is included.',
+      cta: 'Book a call',
+      foot: 'Two things at once? A second slot, at the same price.',
+      facts: [
+        {
+          title: 'Unlimited',
+          desc: 'As many requests as you like. We deliver them one at a time, in your order.',
+        },
+        { title: 'No commitment', desc: 'Month by month. Stop whenever you like, with no notice and no fees.' },
+        {
+          title: 'The code is yours',
+          desc: 'Repository, documentation and access in your name, from the first delivery.',
+        },
+        { title: 'Reviewed by a founder', desc: 'AI speeds things up. A founder signs off every delivery.' },
+      ],
+      alternatives: {
+        title: 'A clearly bounded need?',
+        from: 'from {price}',
+        tax: 'excl. VAT',
+        project: {
+          title: 'Fixed-price project',
+          desc: 'A closed scope, and a firm price set once it is scoped.',
+          href: path('conseil', 'en'),
+        },
+        audit: {
+          title: 'Audit of what you run',
+          desc: 'We read your code and your data, then put a figure on it: take it over, or rebuild.',
+          href: path('audit', 'en'),
+        },
+      },
+    },
+
+    ownership: {
+      title: 'It all stays with you. Full stop.',
+      keys: [
+        { key: 'code', text: 'The code lives in a repository in your name.' },
+        { key: 'docs', text: 'The documentation explains every choice.' },
+        { key: 'access', text: 'Designs, data and access are yours.' },
+        { key: 'leave', text: 'You can leave whenever you like, with all of it.' },
+      ],
+      repo: {
+        description:
+          'The code repository of a fictional client, Menuiserie Morel: a file tree with a README, documentation and code, the history of changes, and the repository’s owner: Menuiserie Morel.',
+        owner: 'menuiserie-morel',
+        name: 'orders',
+        tree: [
+          { line: 'menuiserie-morel/', group: 'root', dir: true },
+          { line: '├─ README.md', group: 'readme', dir: false },
+          { line: '├─ docs/', group: 'docs', dir: true },
+          { line: '│  ├─ setup.md', group: 'docs', dir: false },
+          { line: '│  ├─ operations.md', group: 'docs', dir: false },
+          { line: '│  └─ decisions.md', group: 'docs', dir: false },
+          { line: '├─ src/', group: 'src', dir: true },
+          { line: '│  ├─ orders/', group: 'src', dir: false },
+          { line: '│  ├─ quotes/', group: 'src', dir: false },
+          { line: '│  └─ stock/', group: 'src', dir: false },
+          { line: '├─ infra/', group: 'infra', dir: true },
+          { line: '│  └─ backups.md', group: 'infra', dir: false },
+          { line: '└─ ACCESS.md', group: 'access', dir: false },
+        ],
+        log: [
+          { hash: 'a1f03c2', message: 'Orders and customers' },
+          { hash: '7be41d9', message: 'Quote PDFs in the joinery’s name' },
+          { hash: 'e44b8f1', message: 'Import customers from the old spreadsheet' },
+          { hash: 'c90e2aa', message: 'Delivery notes signed on a tablet' },
+          { hash: '5d21f7e', message: 'Quotes linked to the timber stock' },
+          { hash: '19d7a35', message: 'Docs: operations and backups' },
+        ],
+        remote: 'origin  forge.menuiserie-morel.fr/orders',
+        ownerLabel: 'Owner',
+        from: 'La Française du Logiciel',
+        to: 'Menuiserie Morel',
+        done: '✓ rights transferred',
+      },
+      replay: 'Play again',
+    },
+
+    founders: {
+      title: 'Two founders review everything.',
+      lede: 'AI speeds up the work. It never ships anything without us. You talk to the people who build.',
+      /** Alt text of a portrait; {name} is the founder's name. */
+      portraitAlt: 'Portrait of {name}',
+      people: [
+        { name: 'Vincent Wendling', city: 'Paris', portrait: '/images/founders/vincent-wendling.webp' },
+        { name: 'Filipe Augusto', city: 'Strasbourg', portrait: '/images/founders/filipe-augusto.webp' },
+      ],
+    },
+
+    faq: {
+      title: 'The terms.',
+      aside: 'Another question?',
+      write: 'Write to us',
       items: [
         {
-          title: 'Websites and web apps',
-          desc: 'Customer portals, back offices, internal tools. Fast to load, easy to build on.',
+          question: 'What does unlimited mean?',
+          answer:
+            'You add as many requests as you like. We work through them one at a time, in the order of your priorities. How much ships in a month depends on the size of each request.',
         },
         {
-          title: 'Business software',
-          desc: 'A tool that fits the way you work, instead of the other way round.',
+          question: 'Do I need a second slot?',
+          answer:
+            'Only if two things have to move forward at the same time. A second slot costs the same, {price} a month excl. VAT.',
         },
         {
-          title: 'Automation and AI',
-          desc: 'Scripts and models for the repetitive work, where they earn their place.',
+          question: 'How long does a request take?',
+          answer: 'That depends on its size. Before we start, we agree the scope and the steps with you.',
         },
         {
-          title: 'Inherited systems',
-          desc: 'A legacy tool, a supplier who moved on: we take it on, steady it, then build on it.',
+          question: 'What is not included?',
+          answer:
+            'Third-party costs (hosting, domains, licences, APIs), billed in your name. And on-call cover: we do not work nights or weekends.',
+        },
+        {
+          question: 'Can I pause?',
+          answer:
+            'With several slots, yes: one slot, for a month. With a single slot, you stop and start again whenever you like. A month once started is due.',
+        },
+        {
+          question: 'Can you take over existing software?',
+          answer:
+            'Yes, with no forced rewrite. On the first call we look at your repository and tell you whether we will take it on.',
+        },
+        {
+          question: 'There are two of you. What if you disappear?',
+          answer:
+            'Everything is with you from the start: widely used standards, and documentation written so that another team can pick it up.',
+        },
+        {
+          question: 'You are just starting out. Why trust you?',
+          answer:
+            'All you risk is a month. If the work does not suit you, you stop, and you keep everything that has been delivered.',
         },
       ],
     },
-    audit: {
-      title: 'Audits and inherited systems',
-      body: 'We look at the real state of the code, the environment around it and the data before recommending anything at all. You come away knowing what is about to break, what is expensive to maintain, and what is worth keeping.',
-      link: 'Read more',
-      href: path('audit', 'en'),
-      items: [
-        {
-          title: 'Code and architecture',
-          desc: 'Quality, security, dependencies, tests, and whether a new team could pick it up.',
-        },
-        {
-          title: 'Deployment and data',
-          desc: 'Deployment, backups, access, data flows, and the places things are fragile.',
-        },
-        {
-          title: 'The cost of putting it right',
-          desc: 'Priced by priority, so the decision rests on more than a hunch.',
-        },
-        {
-          title: 'Keep it or rebuild it',
-          desc: 'Both routes costed side by side, with the risks and the timelines.',
-        },
-      ],
+
+    seal: {
+      motto: 'THE CODE IS YOURS · MADE IN FRANCE · THE CODE IS YOURS · MADE IN FRANCE · ',
+      scale: 'SCALE 1:20',
     },
   },
 
@@ -143,18 +324,13 @@ export const en = {
   },
 
   manifesto: {
-    /* The home page sets this quote as a bare pull-quote, so the heading
-       is there for the document outline and for screen readers rather than
-       for the eye. */
-    sectionTitle: 'What we believe',
-    /* `accent` marks the phrases that ignite once the sentence settles. */
     quote: [
       {
         text: 'For twenty years, going with an American supplier was the sensible call: better, cheaper, more integrated.',
       },
-      { text: 'That is no longer true everywhere,', accent: 'blue' },
+      { text: 'That is no longer true everywhere,' },
       { text: 'while the legal risk' },
-      { text: 'has only grown.', accent: 'red' },
+      { text: 'has only grown.' },
     ],
     values: [
       {
@@ -170,44 +346,6 @@ export const en = {
         desc: 'You have to be able to walk away. The code, the data and the documentation are yours, and we sign over the technical accounts whenever you ask.',
       },
     ],
-    readMore: 'Why we do this',
-  },
-
-  commitments: {
-    title: 'What we commit to.',
-    intro:
-      'We are just starting out, so there are no client logos to parade and no figures to sell you. Instead, here is what you can hold us to from the first project onwards.',
-    /* The figures live in the component; only the unit is typography, and
-       English sets the percent sign tight against the number. */
-    stats: [
-      { key: 'contact', suffix: '', label: 'point of contact, from the first conversation to delivery' },
-      { key: 'response', suffix: '', label: 'working hours to a first reply' },
-      { key: 'ownership', suffix: '%', label: 'of the code and documentation handed over, nothing held back' },
-      { key: 'founders', suffix: '', label: 'founders, hands-on in every project' },
-    ],
-  },
-
-  projects: {
-    title: 'Our own projects.',
-    intro:
-      'Alongside client work, we build the products that make technological independence simpler. One is live, the other is still being built.',
-    tensel: {
-      status: 'Live',
-      /* A proper noun, and the lockup sets it in lower case, so it reads the
-         same in every language. */
-      wordmark: 'tensel',
-      desc: 'Application hosting in Europe. Connect a GitHub repository, push, and the rest is handled. Builds, HTTPS, domains, logs and rollback included, on infrastructure run from Paris.',
-      link: 'tensel.eu',
-      linkLabel: 'Open tensel.eu in a new tab',
-    },
-    forge: {
-      status: 'Exploring',
-      title: 'Code hosting',
-      desc: 'Repositories, code review and continuous integration, in a European alternative to GitHub built for small teams.',
-      unavailable: 'Not open yet',
-    },
-    note: 'Tensel is live and you can try it today. Code hosting is not accessible yet, and we will build it out alongside its first users.',
-    cta: 'Talk to us about these',
   },
 
   contact: {
@@ -217,6 +355,11 @@ export const en = {
     email: 'contact@francaisedulogiciel.fr',
     write: 'Write to us',
     responseTime: 'We reply within 24 working hours',
+    closing: {
+      title: 'Let’s talk.',
+      lead: 'A free hour with Vincent, by phone or video call.',
+      cta: 'Book a call',
+    },
   },
 
   pages: {
@@ -469,7 +612,7 @@ export const en = {
           'Hosting is the clearest case. This site runs on Scaleway in Paris, under European law, and we are building Tensel to make that choice as easy as deploying with an American giant.',
           'In other areas the gap is still real. We will never recommend a worse tool purely because it is European: the choice is compared, explained, and fitted to your situation.',
         ],
-        link: 'See our own projects',
+        link: 'Discover Tensel',
       },
       faq: {
         title: 'Frequently asked questions',
@@ -697,17 +840,19 @@ export const en = {
   },
 
   footer: {
-    tagline:
-      'Custom software, web applications, automation and audits of the systems you already run. Based in France.',
+    tagline: 'A development team, without hiring. The code is yours.',
     madeIn: 'Made in France',
+    flag: 'French flag',
     columns: [
       {
         key: 'offre',
         title: 'What we do',
         links: [
+          { label: 'The subscription', href: anchorPath('home', 'en', ANCHORS.offer) },
           { label: 'Custom development', href: path('conseil', 'en') },
           { label: 'Audits and inherited systems', href: path('audit', 'en') },
           { label: 'Method', href: path('methode', 'en') },
+          { label: 'Questions', href: anchorPath('home', 'en', ANCHORS.questions) },
         ],
       },
       {
@@ -716,25 +861,24 @@ export const en = {
         links: [
           { label: 'Principles', href: path('convictions', 'en') },
           { label: 'Digital sovereignty', href: path('souverainete', 'en') },
-          { label: 'Our own projects', href: anchorPath('home', 'en', ANCHORS.projects) },
-          { label: 'Commitments', href: anchorPath('home', 'en', ANCHORS.commitments) },
+          { label: 'Tensel, our hosting', href: TENSEL_URL },
         ],
       },
       {
         key: 'contact',
         title: 'Contact',
         links: [
-          { label: 'Write to us', href: 'mailto:contact@francaisedulogiciel.fr' },
-          { label: 'Start a project', href: path('contact', 'en') },
+          { label: 'Book a call', href: path('contact', 'en') },
+          { label: 'contact@francaisedulogiciel.fr', href: 'mailto:contact@francaisedulogiciel.fr' },
         ],
       },
     ],
-    /** Lead-ins of the landing-page rows; the links come from the registries. */
-    byRegion: 'By region:',
-    byTrade: 'By trade:',
+    byRegion: 'By region',
+    byTrade: 'By trade',
     /** {year} is replaced at render time. */
     copyright: '© {year} La Française du Logiciel. All rights reserved.',
     legal: 'Legal notice',
     privacy: 'Privacy',
+    legalLabel: 'Legal information',
   },
 } as const

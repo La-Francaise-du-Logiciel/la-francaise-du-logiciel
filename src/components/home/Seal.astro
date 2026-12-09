@@ -1,0 +1,120 @@
+---
+import { getMessages, type Locale } from '@/lib/i18n'
+
+/**
+ * The seal, on an architect's construction drawing: a grid, a golden
+ * spiral, registration marks, a scale, a protractor ring and a hexagonal
+ * rosette, each a layer that tilts toward the pointer by its depth
+ * (src/scripts/home/seal.ts). The ring text sits centred in its band and
+ * turns once in three minutes. The centre is a detail of the stage's
+ * painting, dithered at its displayed size. All of it is decoration.
+ */
+interface Props {
+  locale: Locale
+}
+
+const t = getMessages(Astro.props.locale).home.seal
+
+/* The fine grid every 20 units, the major one every 100. */
+const minor: string[] = []
+const major: string[] = []
+for (let v = -900; v <= 900; v += 20) {
+  const target = v % 100 === 0 ? major : minor
+  target.push(`<line x1="${v}" y1="-900" x2="${v}" y2="900"/><line x1="-900" y1="${v}" x2="900" y2="${v}"/>`)
+}
+
+/* The protractor: a tick a degree, longer every 5, 10 and 30 degrees. */
+const ticks: string[] = []
+for (let deg = 0; deg < 360; deg++) {
+  const len = deg % 30 === 0 ? 26 : deg % 10 === 0 ? 16 : deg % 5 === 0 ? 10 : 5
+  const a = (deg * Math.PI) / 180
+  const sx = Math.sin(a)
+  const cy = -Math.cos(a)
+  ticks.push(
+    `<line x1="${(sx * 420).toFixed(1)}" y1="${(cy * 420).toFixed(1)}" x2="${(sx * (420 + len)).toFixed(1)}" y2="${(cy * (420 + len)).toFixed(1)}"/>`,
+  )
+}
+
+const L1 = `<g stroke-opacity=".045">${minor.join('')}</g><g stroke-opacity=".085">${major.join('')}</g>
+<g stroke-opacity=".22" stroke-dasharray="28 5 3 5"><line x1="-900" y1="0" x2="900" y2="0"/><line x1="0" y1="-900" x2="0" y2="900"/></g>
+<g stroke-opacity=".08"><line x1="1013.2" y1="585" x2="-1013.2" y2="-585"/><line x1="585" y1="1013.2" x2="-585" y2="-1013.2"/><line x1="-585" y1="1013.2" x2="585" y2="-1013.2"/><line x1="-1013.2" y1="585" x2="1013.2" y2="-585"/></g>
+<g stroke-opacity=".1"><rect x="-800" y="-470" width="383.2" height="383.2"/><rect x="-416.8" y="-470" width="236.8" height="236.8"/><rect x="-326.4" y="-233.2" width="146.4" height="146.4"/><rect x="-416.8" y="-177.3" width="90.5" height="90.5"/><rect x="-416.8" y="-233.2" width="55.9" height="55.9"/><rect x="-360.9" y="-233.2" width="34.6" height="34.6"/><rect x="-347.7" y="-198.6" width="21.4" height="21.4"/><rect x="-360.9" y="-190.5" width="13.2" height="13.2"/><rect x="-360.9" y="-198.6" width="8.2" height="8.2"/></g><path stroke-opacity=".2" d="M-800 -86.8A383.2 383.2 0 0 1 -416.8 -470M-416.8 -470A236.8 236.8 0 0 1 -180 -233.2M-180 -233.2A146.4 146.4 0 0 1 -326.4 -86.8M-326.4 -86.8A90.5 90.5 0 0 1 -416.8 -177.3M-416.8 -177.3A55.9 55.9 0 0 1 -360.9 -233.2M-360.9 -233.2A34.6 34.6 0 0 1 -326.4 -198.6M-326.4 -198.6A21.4 21.4 0 0 1 -347.7 -177.3M-347.7 -177.3A13.2 13.2 0 0 1 -360.9 -190.5M-360.9 -190.5A8.2 8.2 0 0 1 -352.8 -198.6"/>
+<g transform="rotate(180)"><g stroke-opacity=".1"><rect x="-800" y="-470" width="383.2" height="383.2"/><rect x="-416.8" y="-470" width="236.8" height="236.8"/><rect x="-326.4" y="-233.2" width="146.4" height="146.4"/><rect x="-416.8" y="-177.3" width="90.5" height="90.5"/><rect x="-416.8" y="-233.2" width="55.9" height="55.9"/><rect x="-360.9" y="-233.2" width="34.6" height="34.6"/><rect x="-347.7" y="-198.6" width="21.4" height="21.4"/><rect x="-360.9" y="-190.5" width="13.2" height="13.2"/><rect x="-360.9" y="-198.6" width="8.2" height="8.2"/></g><path stroke-opacity=".2" d="M-800 -86.8A383.2 383.2 0 0 1 -416.8 -470M-416.8 -470A236.8 236.8 0 0 1 -180 -233.2M-180 -233.2A146.4 146.4 0 0 1 -326.4 -86.8M-326.4 -86.8A90.5 90.5 0 0 1 -416.8 -177.3M-416.8 -177.3A55.9 55.9 0 0 1 -360.9 -233.2M-360.9 -233.2A34.6 34.6 0 0 1 -326.4 -198.6M-326.4 -198.6A21.4 21.4 0 0 1 -347.7 -177.3M-347.7 -177.3A13.2 13.2 0 0 1 -360.9 -190.5M-360.9 -190.5A8.2 8.2 0 0 1 -352.8 -198.6"/></g>
+<g stroke-opacity=".3"><circle cx="-620" cy="-300" r="9"/><line x1="-636" y1="-300" x2="-604" y2="-300"/><line x1="-620" y1="-316" x2="-620" y2="-284"/></g>
+<g stroke-opacity=".3"><circle cx="-620" cy="300" r="9"/><line x1="-636" y1="300" x2="-604" y2="300"/><line x1="-620" y1="284" x2="-620" y2="316"/></g>
+<g stroke-opacity=".3"><circle cx="620" cy="-300" r="9"/><line x1="604" y1="-300" x2="636" y2="-300"/><line x1="620" y1="-316" x2="620" y2="-284"/></g>
+<g stroke-opacity=".3"><circle cx="620" cy="300" r="9"/><line x1="604" y1="300" x2="636" y2="300"/><line x1="620" y1="284" x2="620" y2="316"/></g>
+<g stroke-opacity=".35"><circle cx="-560" cy="230" r="18"/><line x1="-578" y1="230" x2="-542" y2="230"/></g>
+<g fill="#141414" fill-opacity=".45" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" text-anchor="middle"><text x="-560" y="226">A</text><text x="-560" y="245">01</text></g>
+<g stroke-opacity=".35"><rect x="400" y="250" width="40" height="6" fill="#141414" fill-opacity="0.35"/><rect x="440" y="250" width="40" height="6" fill="#141414" fill-opacity="0"/><rect x="480" y="250" width="40" height="6" fill="#141414" fill-opacity="0.35"/><rect x="520" y="250" width="40" height="6" fill="#141414" fill-opacity="0"/><rect x="560" y="250" width="40" height="6" fill="#141414" fill-opacity="0.35"/></g>
+<g fill="#141414" fill-opacity=".45" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10"><text x="400" y="272" text-anchor="middle">0</text><text x="440" y="272" text-anchor="middle">1</text><text x="480" y="272" text-anchor="middle">2</text><text x="520" y="272" text-anchor="middle">3</text><text x="560" y="272" text-anchor="middle">4</text><text x="600" y="272" text-anchor="middle">5</text><text x="400" y="240">${t.scale}</text></g>`
+const L2 = `<g stroke-opacity=".13"><circle r="560"/><path d="M396 396 L-396 396 L-396 -396 L396 -396Z"/><path d="M560 0 L0 560 L-560 0 L-0 -560Z"/><circle r="396"/></g>
+<g stroke-opacity=".11"><path d="M0 -470 L235 407 L-407 -235 L470 -0 L-407 235 L235 -407 L0 470 L-235 -407 L407 235 L-470 0 L407 -235 L-235 407Z"/><circle r="470"/></g>
+<g stroke-opacity=".09"><path d="M0 -470 L407 -235 L407 235 L0 470 L-407 235 L-407 -235Z"/><path d="M0 -470 L407 235 L-407 235Z"/><path d="M0 470 L-407 -235 L407 -235Z"/></g>
+<g stroke-opacity=".35"><line x1="-560" y1="600" x2="560" y2="600"/><line x1="-560" y1="586" x2="-560" y2="614"/><line x1="560" y1="586" x2="560" y2="614"/><path d="M-560 600l12 -4M-560 600l12 4M560 600l-12 -4M560 600l-12 4"/><line x1="-560" y1="0" x2="-560" y2="620" stroke-dasharray="2 6" stroke-opacity=".4"/><line x1="560" y1="0" x2="560" y2="620" stroke-dasharray="2 6" stroke-opacity=".4"/></g>
+<rect x="-46" y="591" width="92" height="18" fill="#F1EFEA" stroke="none"/>
+<text x="0" y="604" fill="#141414" fill-opacity=".5" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" text-anchor="middle">Ø 1 120</text>
+<g stroke-opacity=".3"><line x1="0" y1="0" x2="474.9" y2="-296.8"/><line x1="474.9" y1="-296.8" x2="544.9" y2="-296.8"/></g>
+<text x="482.9" y="-302.8" fill="#141414" fill-opacity=".5" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">R 560</text>`
+const L3 = `<g stroke-opacity=".22">${ticks.join('')}</g>
+<g stroke-opacity=".16"><circle r="420"/><circle r="396"/><circle r="372" stroke-dasharray="1 7"/></g>
+<g fill="#141414" fill-opacity=".42" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10"><text x="0" y="-456.5" text-anchor="middle">000</text><text x="230" y="-394.9" text-anchor="middle">030</text><text x="398.4" y="-226.5" text-anchor="middle">060</text><text x="460" y="3.5" text-anchor="middle">090</text><text x="398.4" y="233.5" text-anchor="middle">120</text><text x="230" y="401.9" text-anchor="middle">150</text><text x="0" y="463.5" text-anchor="middle">180</text><text x="-230" y="401.9" text-anchor="middle">210</text><text x="-398.4" y="233.5" text-anchor="middle">240</text><text x="-460" y="3.5" text-anchor="middle">270</text><text x="-398.4" y="-226.5" text-anchor="middle">300</text><text x="-230" y="-394.9" text-anchor="middle">330</text></g>`
+const L4 = `<g stroke-opacity=".12"><circle cx="0" cy="-150" r="150"/><circle cx="129.9" cy="-75" r="150"/><circle cx="129.9" cy="75" r="150"/><circle cx="0" cy="150" r="150"/><circle cx="-129.9" cy="75" r="150"/><circle cx="-129.9" cy="-75" r="150"/></g>
+<g stroke-opacity=".2"><circle r="300"/><circle r="250"/></g>
+<g stroke-opacity=".3"><circle cx="0" cy="-300" r="3.5" fill="#F1EFEA"/><circle cx="259.8" cy="-150" r="3.5" fill="#F1EFEA"/><circle cx="259.8" cy="150" r="3.5" fill="#F1EFEA"/><circle cx="0" cy="300" r="3.5" fill="#F1EFEA"/><circle cx="-259.8" cy="150" r="3.5" fill="#F1EFEA"/><circle cx="-259.8" cy="-150" r="3.5" fill="#F1EFEA"/></g>`
+---
+
+<div class="sigil" id="sigil" aria-hidden="true">
+  <div class="lyr" data-depth="0.2">
+    <svg width="1800" height="1800" viewBox="-900 -900 1800 1800" class="lines" set:html={L1} />
+  </div>
+  <div class="lyr" data-depth="0.45">
+    <svg width="1300" height="1300" viewBox="-650 -650 1300 1300" class="lines" set:html={L2} />
+  </div>
+  <div class="lyr" data-depth="0.75">
+    <svg width="940" height="940" viewBox="-470 -470 940 940" class="lines" set:html={L3} />
+  </div>
+  <div class="lyr" data-depth="1.05">
+    <svg width="640" height="640" viewBox="-320 -320 640 640" class="lines" set:html={L4} />
+  </div>
+  <div class="lyr seal-wrap" data-depth="1.4">
+    <svg viewBox="-200 -200 400 400" id="seal">
+      <defs>
+        <clipPath id="seal-clip"><circle r="132"></circle></clipPath>
+        {/* Baseline radius 153.5: Oswald capitals at 26 px are 21 px tall,
+            so they sit centred on r 164, midway between the 140 and 188
+            rings. textLength is that circle's circumference. */}
+        <path id="motto-path" d="M-153.5,0a153.5,153.5 0 1,1 307,0a153.5,153.5 0 1,1 -307,0"></path>
+      </defs>
+      <circle r="196" fill="#F8F7F3" stroke="#141414" stroke-width="2.5"></circle>
+      <circle r="188" fill="none" stroke="#141414" stroke-width=".8"></circle>
+      <circle r="140" fill="none" stroke="#141414" stroke-width="1.4"></circle>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="180s" repeatCount="indefinite"
+        ></animateTransform>
+        <text
+          font-family="Oswald, 'Oswald Fallback', 'Arial Narrow', sans-serif"
+          font-weight="400"
+          font-size="26"
+          letter-spacing="2.6"
+          fill="#141414"
+          ><textPath href="#motto-path" textLength="964.47" lengthAdjust="spacing">{t.motto}</textPath></text
+        >
+      </g>
+      <image
+        class="seal-img"
+        href="/images/paintings/seal-dots.png"
+        data-dither-src="/images/paintings/seal-640.webp"
+        x="-132"
+        y="-132"
+        width="264"
+        height="264"
+        clip-path="url(#seal-clip)"></image>
+    </svg>
+  </div>
+</div>
+
+<script>
+  import '@/src/scripts/home/seal'
+  import '@/src/scripts/paintings'
+</script>

@@ -7,6 +7,7 @@ import {
   type Article,
 } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
+import { homeFaq } from '@/lib/home'
 import { getIntlTag, getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
 import { locationsFor } from '@/content/locations'
 import { sectorsFor } from '@/content/sectors'
@@ -151,6 +152,29 @@ export function homePageSchema(locale: Locale): JsonLdNode {
     isPartOf: ref(WEBSITE_ID),
     about: ref(ORGANIZATION_ID),
   }
+}
+
+/**
+ * The home page and the terms of the subscription, as the page sets them
+ * out: the WebPage first, then its questions, in the pattern the landing
+ * pages use.
+ */
+export function homeGraph(locale: Locale): JsonLdNode[] {
+  const url = absoluteUrl(PAGES.home[locale])
+  return [
+    homePageSchema(locale),
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: getIntlTag(locale),
+      isPartOf: ref(url),
+      mainEntity: homeFaq(locale).map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ]
 }
 
 /** A service in the words of its own page, provided by the organisation. */

@@ -1,0 +1,242 @@
+---
+import { getMessages, type Locale } from '@/lib/i18n'
+import { formatPrice } from '@/lib/offer'
+
+/**
+ * The stage: a painting (Caillebotte, Les Raboteurs de parquet, 1875) as
+ * the ground, and on it the product. First the client's request queue,
+ * then the delivered feature inside the client's own tool. The markup is
+ * the still frame; src/scripts/home/queue.ts plays the loop and
+ * src/scripts/home/stage-gl.ts brings the painting to life.
+ *
+ * The window is one image to assistive technology: its description says
+ * what the animation shows.
+ */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).home.stage
+const q = t.queue
+const o = t.orders
+const money = (amount: number) => formatPrice(amount, locale)
+const pipeline = { devis: 6, validee: 5, fab: 8, pose: 3, livree: 2 } as const
+const total = Object.values(pipeline).reduce((a, b) => a + b, 0)
+const ICONS = [
+  '<rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/>',
+  '<path d="M3 4h10M3 8h10M3 12h6"/>',
+  '<path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/>',
+  '<circle cx="8" cy="6" r="2.6"/><path d="M3 14c.8-2.6 2.7-3.8 5-3.8s4.2 1.2 5 3.8"/>',
+  '<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/>',
+  '<path d="M2 5h12M2 8h12M2 11h12"/><path d="M2 3v10M14 3v10"/>',
+]
+const STAGE = [800, 1400, 2200]
+---
+
+<section class="stage-sec hero-in hero-in--3" aria-label={t.label}>
+  <div class="stage" id="stage">
+    <img
+      class="stage__img"
+      src="/images/paintings/stage-1400.webp"
+      srcset={STAGE.map((w) => `/images/paintings/stage-${w}.webp ${w}w`).join(', ')}
+      sizes="100vw"
+      width="2200"
+      height="1545"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+    <canvas class="stage__gl" id="stage-gl" aria-hidden="true"></canvas>
+
+    <div class="app" id="app" role="img" aria-label={t.description}>
+      <div class="app-bar" aria-hidden="true">
+        <span class="swap lead">
+          <span class="app-title on" data-scr="a">{t.bar.queueTitle}</span>
+          <span class="app-title" data-scr="b">{t.bar.appTitle}</span>
+        </span>
+        <span class="swap">
+          <span class="app-url on" data-scr="a">{t.bar.queueUrl}</span>
+          <span class="app-url" data-scr="b">{t.bar.appUrl}</span>
+        </span>
+        <span class="app-who">{t.bar.client} <span class="avatar">{t.bar.clientInitials}</span></span>
+      </div>
+
+      <div class="screens" aria-hidden="true">
+        <div class="scr board on" id="scr-a">
+          <div class="b-head">
+            <div>
+              <span class="ttl">{q.title}</span>
+              <p>{q.subtitle}</p>
+            </div>
+            <div class="b-meet">
+              <span class="avatar">{q.founderInitials}</span><span class="txt">{q.meeting}</span>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="bcol">
+              <div class="col-h">{q.todo} <span class="ct" id="ct-todo">3</span></div>
+              <div class="cards" data-col="todo" id="c-todo">
+                <div class="card" data-id="export"><b>{q.export.title}</b><span class="meta">{q.export.meta}</span></div>
+                <div class="card" data-id="sms"><b>{q.sms.title}</b><span class="meta">{q.sms.meta}</span></div>
+                <div class="card" data-id="planning">
+                  <b>{q.planning.title}</b>
+                  <span class="meta"
+                    ><span class="sw"
+                      ><span class="on">{q.planning.meta}</span><span
+                        ><span class="avatar">{q.founderInitials}</span>{q.planning.next}</span
+                      ></span
+                    ></span
+                  >
+                </div>
+                <div class="add" id="add">
+                  <span class="ph-t">{q.add}</span><span class="typed"><span id="add-text"></span><i class="tc"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="bcol">
+              <div class="col-h">{q.doing} <em>{q.doingNote}</em></div>
+              <div class="cards" data-col="doing" id="c-doing">
+                <div class="card" data-id="stock">
+                  <b>{q.stock.title}</b>
+                  <span class="meta"
+                    ><span class="sw"
+                      ><span class="on"><span class="avatar">{q.founderInitials}</span>{q.stock.meta}</span><span
+                        >{q.stock.next}</span
+                      ></span
+                    ><span class="ok hide" id="ok-stock">{q.stock.open}</span></span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="bcol">
+              <div class="col-h">{q.done} <span class="ct">{q.delivered.length}</span></div>
+              <div class="cards" data-col="done" id="c-done">
+                {
+                  q.delivered.map((card, i) => (
+                    <div class="card" data-id={i === 0 ? 'bon' : 'import'}>
+                      <b>{card.title}</b>
+                      <span class="meta">{card.meta}</span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+          <template id="tpl-card"><div class="card new" data-id="heures"><b>{q.added.title}</b><span class="meta">{q.added.meta}</span></div></template>
+        </div>
+
+        <div class="scr" id="scr-b">
+          <div class="app-body">
+            <div class="app-side">
+              <div class="brand"><span class="logo">{o.brandInitials}</span><span>{o.brand}</span></div>
+              <div class="side-nav">
+                {
+                  o.nav.map((label, i) => (
+                    <span class={i === 1 ? 'on' : undefined}>
+                      <svg viewBox="0 0 16 16" set:html={ICONS[i]} />
+                      <b>{label}</b>
+                    </span>
+                  ))
+                }
+              </div>
+              <div class="side-foot"><b>{o.hosted}</b><br />{o.owned}</div>
+            </div>
+            <div class="app-main">
+              <div class="app-head">
+                <div>
+                  <span class="ttl">{o.title}</span>
+                  <p>{o.subtitle}</p>
+                </div>
+                <div class="a-btns">
+                  <span class="a-btn">{o.filter}</span><span class="a-btn a-btn--ink" id="btn-new">{o.create}</span>
+                </div>
+              </div>
+              <div class="notice"><i>{o.noticeTag}</i><span>{o.notice}</span></div>
+              <div class="pipe" id="pipe">
+                {
+                  (Object.keys(pipeline) as (keyof typeof pipeline)[]).map((k) => (
+                    <div data-k={k}>
+                      <span>{o.pipeline[k]}</span>
+                      <b>{pipeline[k]}</b>
+                      <i style={`--w:${(pipeline[k] / total).toFixed(3)}`} />
+                    </div>
+                  ))
+                }
+              </div>
+              <div class="tbl">
+                <div class="tr th">
+                  {o.columns.map((label, i) => <span class={['', '', '', 'e', 'm', ''][i] || undefined}>{label}</span>)}
+                </div>
+                <div class="rows" id="rows">
+                  {
+                    o.rows.map((row) => (
+                      <div class="tr">
+                        <span class="n">{row.ref}</span>
+                        <span class="c">{row.client}</span>
+                        <span class="o">{row.work}</span>
+                        <span class="e">{row.wood}</span>
+                        <span class="m">{money(row.amount)}</span>
+                        <span class="s">
+                          <span class="st" data-s={row.status}>
+                            {o.status[row.status as keyof typeof o.status]}
+                          </span>
+                        </span>
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+              <template id="tpl-row"
+                ><div class="tr fresh">
+                  <span class="n">{o.added.ref}</span><span class="c">{o.added.client}</span><span class="o"
+                    >{o.added.work}</span
+                  ><span class="e">{o.added.wood}</span><span class="m">{money(o.added.amount)}</span><span class="s"
+                    ><span class="st" data-s="devis">{o.status.sent}</span></span
+                  >
+                </div></template
+              >
+              <div class="sheet" id="sheet">
+                <span class="sheet-t">{o.sheet.title} <small>{o.sheet.ref}</small></span>
+                <div class="fld"><span>{o.sheet.clientLabel}</span><div class="inp"><span>{o.sheet.client}</span></div></div>
+                <div class="fld"><span>{o.sheet.workLabel}</span><div class="inp"><span>{o.sheet.work}</span></div></div>
+                <div class="fld-row">
+                  <div class="fld">
+                    <span>{o.sheet.woodLabel}</span>
+                    <div class="inp" id="f-wood" data-type={o.sheet.wood}><span></span><i class="tc"></i></div>
+                  </div>
+                  <div class="fld">
+                    <span>{o.sheet.amountLabel}</span>
+                    <div class="inp"><span>{money(o.sheet.amount)}</span></div>
+                  </div>
+                </div>
+                <div class="stock" id="stock"><i>✓</i><span>{o.sheet.stock}<small>{o.sheet.reserved}</small></span></div>
+                <div class="sheet-actions">
+                  <span class="a-btn">{o.sheet.cancel}</span><span class="a-btn a-btn--ink" id="btn-create"
+                    >{o.sheet.submit}</span
+                  >
+                </div>
+              </div>
+              <div class="toast" id="toast"><i>✓</i><span>{o.toast} <small>{o.toastNote}</small></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cursor" aria-hidden="true">
+        <svg width="20" height="22" viewBox="0 0 20 22"
+          ><path
+            d="M2 1.5v16.2l4.3-4.1 2.9 6.6 3-1.3-2.9-6.5h6.1z"
+            fill="#141414"
+            stroke="#fff"
+            stroke-width="1.4"
+            stroke-linejoin="round"></path></svg
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/src/scripts/home/queue'
+  import '@/src/scripts/home/stage-gl'
+</script>

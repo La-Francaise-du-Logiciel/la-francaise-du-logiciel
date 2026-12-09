@@ -1,6 +1,7 @@
-import { COMMITMENT_FIGURES } from '@/lib/commitments'
 import { COMPANY } from '@/lib/company'
+import { homeAlternatives, homeFaq } from '@/lib/home'
 import { format, getMessages, LOCALE_LABELS, locales, type Locale } from '@/lib/i18n'
+import { formatPrice, OFFER } from '@/lib/offer'
 import { PAGES, type CataloguePageId, type PublicPageId } from '@/lib/routes'
 import { absoluteUrl } from '@/lib/site'
 import type { MarkdownDocument, Section } from '@/lib/markdown/render'
@@ -31,77 +32,69 @@ function links(id: PublicPageId, locale: Locale) {
   ]
 }
 
-/** The home page: hero, what we do, commitments, projects, manifesto. */
+/**
+ * The home page, in the order of the view: the offer and its price, the
+ * terms, the alternatives, ownership, the founders, the questions, the
+ * call. Prices come from lib/offer through lib/home.
+ */
 function home(locale: Locale): MarkdownDocument {
   const t = getMessages(locale)
-
-  const stats = t.commitments.stats.map(
-    (stat, i) => `**${COMMITMENT_FIGURES[i]}${stat.suffix}** ${stat.label}`,
-  )
+  const h = t.home
+  const price = formatPrice(OFFER.subscriptionMonthly, locale)
 
   return {
-    title: t.hero.headline.map((line) => line.text).join(' '),
+    title: h.hero.headline.join(' '),
     description: t.metadata.description,
     path: PAGES.home[locale],
     locale,
-    intro: t.hero.intro,
+    intro: `${h.hero.lede.before}${h.hero.lede.after}`,
     sections: [
       {
-        title: t.axes.title,
-        sections: [
-          {
-            title: t.axes.conseil.title,
-            intro: t.axes.conseil.body,
-            blocks: [{ kind: 'cards', items: t.axes.conseil.items }],
-          },
-          {
-            title: t.axes.audit.title,
-            intro: t.axes.audit.body,
-            blocks: [{ kind: 'cards', items: t.axes.audit.items }],
-          },
+        title: h.offer.name,
+        intro: `**${price} ${h.hero.per}.** ${h.hero.terms}`,
+        blocks: [
+          { kind: 'prose', paragraphs: [h.offer.scope, h.offer.foot] },
+          { kind: 'cards', items: h.offer.facts },
         ],
       },
       {
-        title: t.commitments.title,
-        intro: t.commitments.intro,
-        blocks: [{ kind: 'bullets', items: stats }],
-      },
-      {
-        title: t.projects.title,
-        intro: t.projects.intro,
+        title: h.offer.alternatives.title,
         blocks: [
           {
             kind: 'cards',
-            items: [
-              {
-                title: `${t.projects.tensel.wordmark} (${t.projects.tensel.status}), ${t.projects.tensel.link}`,
-                desc: t.projects.tensel.desc,
-              },
-              {
-                title: `${t.projects.forge.title} (${t.projects.forge.status})`,
-                desc: t.projects.forge.desc,
-              },
-            ],
+            items: homeAlternatives(locale).map((alt) => ({
+              title: alt.title,
+              desc: `${alt.from} ${h.offer.alternatives.tax}. ${alt.desc} ${absoluteUrl(alt.href)}`,
+            })),
           },
-          { kind: 'prose', paragraphs: [t.projects.note] },
         ],
       },
       {
-        blocks: [{ kind: 'quote', lines: t.manifesto.quote.map((line) => line.text) }],
+        title: h.ownership.title,
+        blocks: [{ kind: 'bullets', items: h.ownership.keys.map((key) => key.text) }],
       },
       {
-        title: t.contact.title,
-        intro: t.contact.intro,
+        title: h.founders.title,
+        intro: h.founders.lede,
+        blocks: [{ kind: 'bullets', items: h.founders.people.map((person) => `${person.name}, ${person.city}`) }],
+      },
+      {
+        title: h.faq.title,
+        sections: homeFaq(locale).map((item) => ({
+          title: item.question,
+          blocks: [{ kind: 'prose', paragraphs: [item.answer] }],
+        })),
+      },
+      {
+        title: t.contact.closing.title,
+        intro: t.contact.closing.lead,
         blocks: [
           { kind: 'prose', paragraphs: [t.contact.responseTime] },
           {
             kind: 'entries',
             entries: [
+              { label: t.contact.closing.cta, value: absoluteUrl(PAGES.contact[locale]) },
               { label: t.contact.write, value: t.contact.email },
-              {
-                label: t.pages.contact.metaTitle,
-                value: absoluteUrl(PAGES.contact[locale]),
-              },
             ],
           },
         ],
