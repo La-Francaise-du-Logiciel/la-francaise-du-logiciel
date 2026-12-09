@@ -1494,32 +1494,19 @@
   line-height: 1.45;
 }
 
+/* The terms, as sentences: one paragraph in the narrow face, pushed to
+   the right of the price card's axis so the block reads as a statement,
+   not a grid. */
 .facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px clamp(24px, 3vw, 48px);
-  margin-top: clamp(48px, 6vw, 80px);
-}
-
-.facts > div {
-  padding-top: 18px;
-  border-top: 1px solid var(--ink);
-}
-
-.facts h3 {
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: clamp(1.7rem, 2.4vw, 2.25rem);
-  line-height: 1;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
-}
-
-.facts p {
-  max-width: 17rem;
-  margin-top: 12px;
-  color: var(--ink-2);
-  line-height: 1.5;
+  max-width: 37rem;
+  margin: clamp(56px, 7vw, 104px) 0 0 auto;
+  font-family: var(--text-narrow);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 380;
+  font-stretch: 88%;
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
 }
 
 /* The other formulas: two large painting cards, clearly the alternative. */
@@ -1830,7 +1817,7 @@
 
 .pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 15rem));
+  grid-template-columns: repeat(2, minmax(0, 12.5rem));
   gap: clamp(14px, 2vw, 24px);
 }
 
@@ -1866,10 +1853,6 @@
     radial-gradient(17% 15% at 50% 37%, #000 60%, transparent 100%),
     radial-gradient(46% 30% at 50% 100%, #000 55%, transparent 100%);
   opacity: 0.26;
-}
-
-.portrait.duo {
-  border-radius: 3px;
 }
 
 .founder h3 {
@@ -1956,10 +1939,6 @@
     position: relative;
     top: 0;
   }
-
-  .facts {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media (max-width: 760px) {
@@ -1977,11 +1956,6 @@
     padding-top: 160px;
   }
 
-  .facts {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
   .repo {
     font-size: 11px;
   }
@@ -1991,13 +1965,13 @@
     height: auto;
   }
 
+  /* One column, as a file tree reads; it is short enough to show whole. */
   .repo .tree {
-    height: 166px;
     padding: 12px;
     border-right: 0;
     border-bottom: 1px solid #ecebe7;
-    columns: 2;
     font-size: 10.5px;
+    line-height: 1.6;
   }
 
   .repo .term {
@@ -2022,16 +1996,49 @@
   }
 }
 
-/* A portrait greyed until the script has dithered it; then the dots are
-   drawn at the card's size like the paintings'. */
-.portrait .duo__dots {
-  image-rendering: auto;
+/* A portrait printed in ink: greyscale multiplied onto the paper, so its
+   whites are the paper's and its blacks the ink's, under a fine grain that
+   hides how small the source is. The colour shows on hover. */
+.portrait--print {
+  background: var(--paper);
+  isolation: isolate;
 }
 
-.portrait:not(.dithered) .portrait__still {
-  filter: grayscale(1) contrast(1.15) brightness(1.05);
+.portrait--print img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 40%);
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--focus, 50% 40%);
 }
 
-.portrait.dithered .portrait__still {
-  image-rendering: pixelated;
+.portrait__ink {
+  filter: grayscale(1) contrast(1.12) brightness(1.06);
+  mix-blend-mode: multiply;
+}
+
+.portrait__colour {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.founder:hover .portrait__colour {
+  opacity: 1;
+  transition-duration: 0.45s;
+}
+
+.portrait--print::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.08 0 0 0 0 0.08 0.9 0 0 0 -0.32'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  mix-blend-mode: multiply;
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: inherit;
 }

@@ -8,8 +8,10 @@ import { ANCHORS, path } from '@/lib/routes'
 
 /**
  * The offer. The subscription's price card sits on a painting (Degas, Le
- * Bureau de coton), its four terms below; the two other formulas follow as
- * clearly secondary, each on its own painting and leading to its page.
+ * Bureau de coton); its four terms follow as one paragraph of short
+ * sentences, set to the right, rather than as four boxes. The two other
+ * formulas follow as clearly secondary, each on its own painting and
+ * leading to its page.
  */
 interface Props {
   locale: Locale
@@ -38,16 +40,9 @@ const paintings = ['peintres', 'amateur'] as const
   </div>
 
   <div class="wrap">
-    <div class="facts">
-      {
-        offer.facts.map((fact) => (
-          <div data-reveal>
-            <h3>{fact.title}</h3>
-            <p>{fact.desc}</p>
-          </div>
-        ))
-      }
-    </div>
+    <p class="facts" data-reveal>
+      {offer.facts.map((fact, i) => <span>{i > 0 ? ' ' : ''}{fact.title}. {fact.desc}</span>)}
+    </p>
 
     <div class="alts">
       <h2 class="t-s" data-reveal>{offer.alternatives.title}</h2>

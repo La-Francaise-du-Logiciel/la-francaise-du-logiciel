@@ -5,11 +5,19 @@ import Painting from '@/src/components/Painting.astro'
 
 /**
  * Who does the work. The two cards sit on a painting (Degas, Chez la
- * modiste). A portrait, when the catalogue gives one, gets the paintings'
- * treatment: ink dots at the card's size, the colour developing in view,
- * so a small photograph reads as a print rather than a snapshot. Without
- * one, the frame keeps its place with a field of dots.
+ * modiste). A portrait, when the catalogue gives one, is printed in ink on
+ * the paper: greyscale multiplied onto the paper tone, with a fine grain,
+ * so a small photograph reads as a print rather than a snapshot and keeps
+ * the face. Its colour shows on hover. Without a photograph, the frame
+ * keeps its place with a field of dots.
+ *
+ * The sources are small (200 px square), so a crop can move the face to
+ * the frame's centre and enlarge it a little.
  */
+const CROPS: Record<string, { focus: string; zoom: number }> = {
+  '/images/founders/vincent-wendling.webp': { focus: '52% 42%', zoom: 1 },
+  '/images/founders/filipe-augusto.webp': { focus: '46% 30%', zoom: 1.3 },
+}
 interface Props {
   locale: Locale
 }
@@ -30,22 +38,25 @@ const t = getMessages(locale).home.founders
         t.people.map((person) => (
           <div class="founder" data-reveal>
             {person.portrait ? (
-              <div class="portrait duo" data-duo>
+              <div
+                class="portrait portrait--print"
+                style={`--focus: ${CROPS[person.portrait]?.focus ?? '50% 40%'}; --zoom: ${CROPS[person.portrait]?.zoom ?? 1}`}
+              >
                 <img
-                  class="duo__dots portrait__still"
-                  src={person.portrait}
-                  width="200"
-                  height="200"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  class="duo__col"
+                  class="portrait__ink"
                   src={person.portrait}
                   width="200"
                   height="200"
                   alt={format(t.portraitAlt, { name: person.name })}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="portrait__colour"
+                  src={person.portrait}
+                  width="200"
+                  height="200"
+                  alt=""
                   loading="lazy"
                   decoding="async"
                 />
