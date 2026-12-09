@@ -8,7 +8,7 @@ import Painting from '@/src/components/Painting.astro'
  * modiste). A portrait, when the catalogue gives one, is printed in ink on
  * the paper: greyscale multiplied onto the paper tone, with a fine grain,
  * so a small photograph reads as a print rather than a snapshot and keeps
- * the face. Its colour shows on hover. Without a photograph, the frame
+ * the face. Its colour develops when it comes into view, or on hover. Without a photograph, the frame
  * keeps its place with a field of dots.
  *
  * The sources are small (200 px square), so a crop can move the face to
@@ -36,7 +36,7 @@ const t = getMessages(locale).home.founders
     <div class="pair">
       {
         t.people.map((person) => (
-          <div class="founder" data-reveal>
+          <div class="founder" data-reveal data-develop>
             {person.portrait ? (
               <div
                 class="portrait portrait--print"
@@ -48,15 +48,6 @@ const t = getMessages(locale).home.founders
                   width="200"
                   height="200"
                   alt={format(t.portraitAlt, { name: person.name })}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  class="portrait__colour"
-                  src={person.portrait}
-                  width="200"
-                  height="200"
-                  alt=""
                   loading="lazy"
                   decoding="async"
                 />

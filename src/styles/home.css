@@ -1998,7 +1998,7 @@
 
 /* A portrait printed in ink: greyscale multiplied onto the paper, so its
    whites are the paper's and its blacks the ink's, under a fine grain that
-   hides how small the source is. The colour shows on hover. */
+   hides how small the source is. The colour develops in view. */
 .portrait--print {
   background: var(--paper);
   isolation: isolate;
@@ -2015,19 +2015,27 @@
   transform-origin: var(--focus, 50% 40%);
 }
 
+/* One photograph, developed rather than swapped: the grey print's filter
+   eases to the photograph's own colour, and the grain lifts with it, so
+   there is never a moment where two images show through each other. */
 .portrait__ink {
   filter: grayscale(1) contrast(1.12) brightness(1.06);
   mix-blend-mode: multiply;
+  transition: filter 1.4s cubic-bezier(0.45, 0, 0.2, 1);
 }
 
-.portrait__colour {
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-out);
+.founder.colour .portrait__ink,
+.founder:hover .portrait__ink {
+  filter: grayscale(0) contrast(1) brightness(1);
 }
 
-.founder:hover .portrait__colour {
-  opacity: 1;
-  transition-duration: 0.45s;
+.portrait--print::after {
+  transition: opacity 1.4s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.founder.colour .portrait--print::after,
+.founder:hover .portrait--print::after {
+  opacity: 0.35;
 }
 
 .portrait--print::after {

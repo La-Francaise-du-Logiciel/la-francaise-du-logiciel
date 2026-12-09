@@ -762,6 +762,26 @@
   transition: opacity 0.3s var(--ease-out);
 }
 
+/* With JavaScript the dots are a canvas over the colour, and the colour
+   develops by the dots dissolving (src/scripts/paintings.ts): the colour
+   image itself no longer fades, and the static dots step aside. */
+.duo .duo__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.duo.dithered .duo__col {
+  opacity: 1;
+}
+
+.duo.dithered .duo__dots {
+  visibility: hidden;
+}
+
 .duo::after {
   content: '';
   position: absolute;
@@ -771,8 +791,8 @@
   pointer-events: none;
 }
 
-.has-duo:hover .duo .duo__col,
-.duo.colour .duo__col {
+/* Without JavaScript only: the colour on hover. */
+.has-duo:hover .duo:not(.dithered) .duo__col {
   opacity: 1;
   transition-duration: 0.45s;
 }
@@ -803,14 +823,16 @@
   z-index: 1;
 }
 
-.band .duo__col {
+.band .duo__col,
+.band .duo__ink {
   transform: scale(1.015);
   transition:
     opacity 0.3s var(--ease-out),
-    transform 1.4s var(--ease);
+    transform 1.6s var(--ease);
 }
 
-.band .duo.colour .duo__col {
+.band .duo.colour .duo__col,
+.band .duo.colour .duo__ink {
   transform: none;
 }
 
