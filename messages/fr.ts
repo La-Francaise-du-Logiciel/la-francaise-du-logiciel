@@ -16,8 +16,9 @@ import { TENSEL_URL } from '@/lib/site'
 export const fr = {
   metadata: {
     title: 'La Française du Logiciel · Logiciels métier, applications web et audit',
+    /** {price} is the monthly subscription, filled in from lib/offer. */
     description:
-      'Logiciels métier, applications web, automatisations et audit de l’existant. Nous livrons le code et la documentation, et pouvons assurer le suivi technique dans la durée.',
+      'Une équipe de développement sans recruter : {price} HT par mois, demandes illimitées livrées une à une, sans engagement. Le code est à vous.',
     /** Appended to every page title except the home page. */
     titleSuffix: ' · La Française du Logiciel',
   },

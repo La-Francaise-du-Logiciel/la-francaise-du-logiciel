@@ -1,3 +1,4 @@
+import { siteDescription } from '@/lib/home'
 import { articleLocales, articlesFor } from '@/content/articles'
 import { locationLocales, locationsFor } from '@/content/locations'
 import { sectorLocales, sectorsFor } from '@/content/sectors'
@@ -101,8 +102,7 @@ function link(id: CataloguePageId, locale: Locale): string {
 }
 
 function pageIndex(locale: Locale): string {
-  const t = getMessages(locale)
-  const home = `- [Home](${absoluteUrl(PAGES.home[locale])}): ${t.metadata.description}`
+  const home = `- [Home](${absoluteUrl(PAGES.home[locale])}): ${siteDescription(locale)}`
 
   return [
     `## Pages in ${LOCALE_ENGLISH_NAMES[locale]}`,
@@ -157,12 +157,10 @@ function articleIndex(): string[] {
 }
 
 export function llmsTxt(): string {
-  const t = getMessages('en')
-
   return [
     `# ${COMPANY.tradingName}`,
     '',
-    `> ${t.metadata.description}`,
+    `> ${siteDescription('en')}`,
     '',
     `A software company based in ${COMPANY.address.city}, France, working in`,
     'French and in English. The main pages exist in both languages, and the',

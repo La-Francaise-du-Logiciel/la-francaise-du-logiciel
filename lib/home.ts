@@ -7,6 +7,17 @@ import { formatPrice, OFFER } from '@/lib/offer'
  * the HTML, the markdown and the JSON-LD state the same figures.
  */
 
+/**
+ * The site's own description, which names the monthly price: the home
+ * page's meta description, the Organization, WebSite and home WebPage
+ * nodes, and llms.txt all read it from here.
+ */
+export function siteDescription(locale: Locale): string {
+  return format(getMessages(locale).metadata.description, {
+    price: formatPrice(OFFER.subscriptionMonthly, locale),
+  })
+}
+
 /** The terms of the subscription, as questions and answers. */
 export function homeFaq(locale: Locale): FaqItem[] {
   const price = formatPrice(OFFER.subscriptionMonthly, locale)

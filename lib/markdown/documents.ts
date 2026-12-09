@@ -44,7 +44,7 @@ function home(locale: Locale): MarkdownDocument {
 
   return {
     title: h.hero.headline.join(' '),
-    description: t.metadata.description,
+    description: format(t.metadata.description, { price }),
     path: PAGES.home[locale],
     locale,
     intro: `${h.hero.lede.before}${h.hero.lede.after}`,

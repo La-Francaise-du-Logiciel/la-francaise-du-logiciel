@@ -1,3 +1,4 @@
+import { siteDescription } from '@/lib/home'
 import {
   ARTICLES_BASE,
   articlePath,
@@ -162,7 +163,7 @@ export function pageMetadata(id: CataloguePageId, locale: Locale): Metadata {
 export function homeMetadata(locale: Locale): Metadata {
   const t = getMessages(locale)
 
-  return sharedMetadata('home', locale, t.metadata.title, t.metadata.description)
+  return sharedMetadata('home', locale, t.metadata.title, siteDescription(locale))
 }
 
 /**

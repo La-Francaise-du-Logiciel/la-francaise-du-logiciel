@@ -7,7 +7,7 @@ import {
   type Article,
 } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
-import { homeFaq } from '@/lib/home'
+import { homeFaq, siteDescription } from '@/lib/home'
 import { getIntlTag, getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
 import { locationsFor } from '@/content/locations'
 import { sectorsFor } from '@/content/sectors'
@@ -74,7 +74,7 @@ export function organizationSchema(locale: Locale): JsonLdNode {
     '@id': ORGANIZATION_ID,
     name: COMPANY.tradingName,
     legalName: COMPANY.legalName,
-    description: t.metadata.description,
+    description: siteDescription(locale),
     url: SITE_URL,
     email: COMPANY.email,
     logo: {
@@ -122,13 +122,12 @@ export function organizationSchema(locale: Locale): JsonLdNode {
 
 /** The site itself, in the language being served. */
 export function websiteSchema(locale: Locale): JsonLdNode {
-  const t = getMessages(locale)
 
   return {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: COMPANY.tradingName,
-    description: t.metadata.description,
+    description: siteDescription(locale),
     url: absoluteUrl(PAGES.home[locale]),
     inLanguage: getIntlTag(locale),
     publisher: ref(ORGANIZATION_ID),
@@ -150,7 +149,7 @@ export function homePageSchema(locale: Locale): JsonLdNode {
     '@id': url,
     url,
     name: t.metadata.title,
-    description: t.metadata.description,
+    description: siteDescription(locale),
     inLanguage: getIntlTag(locale),
     isPartOf: ref(WEBSITE_ID),
     about: ref(ORGANIZATION_ID),

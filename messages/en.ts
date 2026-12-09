@@ -15,8 +15,9 @@ import { TENSEL_URL } from '@/lib/site'
 export const en = {
   metadata: {
     title: 'La Française du Logiciel · Custom software, web applications and audits',
+    /** {price} is the monthly subscription, filled in from lib/offer. */
     description:
-      'Custom software, web applications, automation and audits of the systems you already run. We hand over the code and the documentation, and can look after the technical side for as long as you need.',
+      'A development team without hiring: {price} excl. VAT a month, unlimited requests delivered one at a time, no commitment. The code is yours.',
     /** Appended to every page title except the home page. */
     titleSuffix: ' · La Française du Logiciel',
   },
