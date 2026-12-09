@@ -3,8 +3,9 @@ import { locationLocales, locationsFor } from '@/content/locations'
 import { sectorLocales, sectorsFor } from '@/content/sectors'
 import { articlePath } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
-import { locationPath } from '@/lib/locations'
-import { sectorPath } from '@/lib/sectors'
+import { formatPrice, OFFER } from '@/lib/offer'
+import { locationPath, locationsIndexPath } from '@/lib/locations'
+import { sectorPath, sectorsIndexPath } from '@/lib/sectors'
 import { getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
 import { CATALOGUE_PAGES, PAGES, path, type CataloguePageId } from '@/lib/routes'
 import { absoluteUrl } from '@/lib/site'
@@ -58,6 +59,25 @@ than rent it. Hosting and data stay in Europe by default.
 This is not the right call for buying an off-the-shelf SaaS subscription,
 for standalone graphic design, or for staffing a body onto an existing team.
 
+## Pricing
+
+Prices in euros, before VAT (HT).
+
+- Subscription: ${formatPrice(OFFER.subscriptionMonthly, 'en')} per month per créneau.
+  Unlimited requests in a queue the client orders, delivered one at a time;
+  a second créneau, at the same price, runs a second request in parallel.
+  Monthly, no minimum term. Covers development, interface design,
+  automation and applied AI, integrations, and taking over an existing
+  codebase. Third-party costs (hosting, licences, APIs) are not included,
+  and there is no on-call.
+- Fixed-price project: from ${formatPrice(OFFER.projectFrom, 'en')}, for a closed scope, with a firm
+  price set after scoping.
+- Audit of an existing system: from ${formatPrice(OFFER.auditFrom, 'en')}.
+
+Whatever the offer, the code, the designs and the documentation belong to
+the client: rights transfer as each delivery is paid, and the code lives in
+a repository in the client's name.
+
 ## How to make contact
 
 Send a brief through the contact form, or write to ${COMPANY.email}.
@@ -100,6 +120,7 @@ function locationIndex(): string[] {
     [
       `## Service areas in ${LOCALE_ENGLISH_NAMES[locale]}`,
       '',
+      `- [${getMessages(locale).locations.index.metaTitle}](${absoluteUrl(locationsIndexPath(locale))}): ${getMessages(locale).locations.index.description}`,
       ...locationsFor(locale).map(
         (location) =>
           `- [${location.metaTitle}](${absoluteUrl(locationPath(location))}): ${location.description}`,
@@ -114,6 +135,7 @@ function sectorIndex(): string[] {
     [
       `## Industries in ${LOCALE_ENGLISH_NAMES[locale]}`,
       '',
+      `- [${getMessages(locale).sectors.index.metaTitle}](${absoluteUrl(sectorsIndexPath(locale))}): ${getMessages(locale).sectors.index.description}`,
       ...sectorsFor(locale).map(
         (sector) =>
           `- [${sector.metaTitle}](${absoluteUrl(sectorPath(sector))}): ${sector.description}`,
@@ -145,8 +167,9 @@ function llmsTxt(): string {
     `> ${t.metadata.description}`,
     '',
     `A software company based in ${COMPANY.address.city}, France, working in`,
-    'French and in English. Every page exists in both languages; the French',
-    'ones are served without a language prefix.',
+    'French and in English. The main pages exist in both languages, and the',
+    'French ones are served without a language prefix. The articles, the',
+    'service areas and the industry pages are in French only.',
     '',
     WHEN_TO_USE,
     '',
@@ -169,6 +192,9 @@ function llmsTxt(): string {
     `- RSS feed of the articles: ${absoluteUrl('/feed.xml')}`,
     '- Every page is server-rendered. No JavaScript is needed to read the content.',
     '- The site sets no analytics and loads nothing from third parties.',
+    '- Every page has a markdown form: append `.md` to its URL (`/index.md`',
+    '  for the home page), or send `Accept: text/markdown`. It names the HTML',
+    '  page as canonical; cite that one.',
     '- `/fr/...` is the internal form of a French URL and permanently',
     '  redirects to the unprefixed path. Link to the unprefixed one.',
     '',

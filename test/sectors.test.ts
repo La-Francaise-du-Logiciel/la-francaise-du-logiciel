@@ -34,6 +34,10 @@ describe('the sector registry', () => {
     expect(sector.description.length).toBeLessThanOrEqual(180)
     expect(sector.published).toMatch(ISO_DAY)
     expect(sector.sections.length).toBeGreaterThan(0)
+    /* The FAQ feeds FAQPage JSON-LD: enough questions to be worth it,
+       few enough to stay answers rather than a second page. */
+    expect(sector.faq.length).toBeGreaterThanOrEqual(4)
+    expect(sector.faq.length).toBeLessThanOrEqual(6)
   })
 
   it('keeps slugs unique within a locale', () => {

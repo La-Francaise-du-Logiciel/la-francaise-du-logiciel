@@ -1,6 +1,6 @@
 import { LOCATIONS, locationBySlug } from '@/content/locations'
 import { isLocale, rootLocale, type Locale } from '@/lib/i18n'
-import { locationDocument, notFoundDocument, renderDocument } from '@/lib/markdown'
+import { locationDocument, markdownResponse, notFoundDocument, renderDocument } from '@/lib/markdown'
 import { absoluteUrl } from '@/lib/site'
 
 /**
@@ -13,17 +13,6 @@ export function generateStaticParams() {
   return LOCATIONS.map((location) => ({ locale: location.locale, zone: location.slug }))
 }
 
-function markdown(body: string, status: number): Response {
-  return new Response(body, {
-    status,
-    headers: {
-      'content-type': 'text/markdown; charset=utf-8',
-      vary: 'Accept, Accept-Encoding',
-      'cache-control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800',
-    },
-  })
-}
-
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ locale: string; zone: string }> },
@@ -33,9 +22,10 @@ export async function GET(
 
   const location = locationBySlug(locale, zone)
   if (!location) {
-    return markdown(renderDocument(notFoundDocument(locale), absoluteUrl('/')), 404)
+    return markdownResponse(renderDocument(notFoundDocument(locale), absoluteUrl('/')), 404)
   }
 
   const document = locationDocument(location)
-  return markdown(renderDocument(document, absoluteUrl(document.path)), 200)
+  const url = absoluteUrl(document.path)
+  return markdownResponse(renderDocument(document, url), 200, url)
 }

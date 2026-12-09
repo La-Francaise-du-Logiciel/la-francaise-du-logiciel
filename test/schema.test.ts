@@ -5,14 +5,17 @@ import { SECTORS } from '@/content/sectors'
 import { authorOf, lastModifiedOf } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
 import { getMessages, locales } from '@/lib/i18n'
+import { OFFER } from '@/lib/offer'
 import { CATALOGUE_PAGES, PAGES } from '@/lib/routes'
 import {
   articleGraph,
   articlesIndexGraph,
   locationGraph,
+  locationsIndexGraph,
   organizationSchema,
   pageGraph,
   sectorGraph,
+  sectorsIndexGraph,
   serializeGraph,
   siteGraph,
 } from '@/lib/schema'
@@ -123,7 +126,7 @@ describe('the landing graphs', () => {
     ...SECTORS.map((sector) => ({ landing: sector, graph: sectorGraph(sector) })),
   ]
 
-  it.each(landings)('walks home, the service, then $landing.slug', ({ landing, graph }) => {
+  it.each(landings)('walks home, the index, then $landing.slug', ({ landing, graph }) => {
     const [page, breadcrumb, service] = graph as Record<string, unknown>[]
 
     expect(page['@type']).toBe('WebPage')
@@ -134,6 +137,49 @@ describe('the landing graphs', () => {
     const trail = breadcrumb.itemListElement as { position: number; name: string }[]
     expect(trail.map((step) => step.position)).toEqual([1, 2, 3])
     expect(trail[2].name).toBe(landing.name)
+  })
+
+  it.each(landings)('gives $landing.slug a service of its own, dated', ({ landing, graph }) => {
+    const [page, , service, generic] = graph as Record<string, unknown>[]
+
+    expect(service['@id']).toBe(`${page['@id']}#service`)
+    expect(service.isRelatedTo).toEqual({ '@id': generic['@id'] })
+    expect(service.audience ?? service.areaServed).toBeTruthy()
+    expect(page.datePublished).toBe(landing.published)
+    expect(page.dateModified).toBe(lastModifiedOf(landing))
+  })
+
+  it('prices the three offers from lib/offer.ts, before VAT', () => {
+    const [, , service] = sectorGraph(SECTORS[0]) as Record<string, unknown>[]
+    const offers = service.offers as { priceSpecification: Record<string, unknown> }[]
+
+    expect(offers.map((offer) => offer.priceSpecification.price ?? offer.priceSpecification.minPrice)).toEqual([
+      OFFER.subscriptionMonthly,
+      OFFER.projectFrom,
+      OFFER.auditFrom,
+    ])
+    expect(offers.every((offer) => offer.priceSpecification.valueAddedTaxIncluded === false)).toBe(true)
+    expect(offers[0].priceSpecification.unitCode).toBe('MON')
+  })
+
+  it('narrows a place by area and a métier by audience', () => {
+    const [, , place] = locationGraph(LOCATIONS[0]) as Record<string, unknown>[]
+    const [, , trade] = sectorGraph(SECTORS[0]) as Record<string, unknown>[]
+
+    expect(place.areaServed).toEqual({ '@type': LOCATIONS[0].areaType, name: LOCATIONS[0].name })
+    expect(trade.audience).toEqual({ '@type': 'BusinessAudience', audienceType: SECTORS[0].name })
+  })
+})
+
+describe('the landing indexes', () => {
+  it.each([
+    { name: 'locations', graph: locationsIndexGraph('fr'), count: LOCATIONS.length },
+    { name: 'sectors', graph: sectorsIndexGraph('fr'), count: SECTORS.length },
+  ])('lists every $name page', ({ graph, count }) => {
+    const [page] = graph as Record<string, unknown>[]
+    expect(page['@type']).toBe('CollectionPage')
+    const list = (page.mainEntity as { itemListElement: unknown[] }).itemListElement
+    expect(list).toHaveLength(count)
   })
 })
 

@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { ARTICLES, articleLocales, articlesFor } from '@/content/articles'
-import { LOCATIONS } from '@/content/locations'
-import { SECTORS } from '@/content/sectors'
+import { LOCATIONS, locationLocales, locationsFor } from '@/content/locations'
+import { SECTORS, sectorLocales, sectorsFor } from '@/content/sectors'
 import { articlePath, articlesIndexPath, lastModifiedOf } from '@/lib/articles'
-import { locationPath } from '@/lib/locations'
-import { sectorPath } from '@/lib/sectors'
+import { locationPath, locationsIndexPath } from '@/lib/locations'
+import { sectorPath, sectorsIndexPath } from '@/lib/sectors'
 import { alternateLanguages, publicPaths, type PublicPageId } from '@/lib/routes'
 import { absoluteUrl } from '@/lib/site'
 
@@ -33,14 +33,12 @@ function day(iso: string): Date {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  /* Build time, which is the last moment the content could have changed:
-     the whole site is prerendered, so a deploy is the only way a page
-     moves. */
-  const lastModified = new Date()
-
+  /* The catalogue pages carry no date of their own, so they go out without
+     a lastModified. Stamping them with the build time would announce every
+     page as changed on every deploy, and a crawler that catches the date
+     lying stops trusting it for the pages whose dates are real. */
   const pages: MetadataRoute.Sitemap = publicPaths().map(({ id, path }) => ({
     url: absoluteUrl(path),
-    lastModified,
     priority: PRIORITY[id] ?? 0.7,
     alternates: {
       languages: Object.fromEntries(
@@ -74,5 +72,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  return [...pages, ...indexes, ...articles, ...locations, ...sectors]
+  /* An index moves when the newest page under it does. */
+  const newest = (dated: readonly { published: string; updated?: string }[]) =>
+    day(dated.map(lastModifiedOf).sort().at(-1)!)
+
+  const landingIndexes: MetadataRoute.Sitemap = [
+    ...locationLocales().map((locale) => ({
+      url: absoluteUrl(locationsIndexPath(locale)),
+      lastModified: newest(locationsFor(locale)),
+      priority: 0.6,
+    })),
+    ...sectorLocales().map((locale) => ({
+      url: absoluteUrl(sectorsIndexPath(locale)),
+      lastModified: newest(sectorsFor(locale)),
+      priority: 0.6,
+    })),
+  ]
+
+  return [...pages, ...indexes, ...articles, ...landingIndexes, ...locations, ...sectors]
 }

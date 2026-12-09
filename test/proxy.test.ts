@@ -138,10 +138,18 @@ describe('markdown negotiation', () => {
     expect(rewriteOf(get(path, MARKDOWN))).toContain(`/api/markdown/${target}`)
   })
 
-  /* The locations have no index document, so the bare base is an unknown
-     path and gets the markdown 404 rather than a broken rewrite. */
-  it('sends the bare location base to the markdown 404', () => {
-    expect(rewriteOf(get('/logiciel-sur-mesure', MARKDOWN))).toContain('/api/markdown/fr/_missing')
+  /* Both landing families have an index at their base path, with a
+     markdown form like the article index. */
+  it('routes the bare location base to the index markdown', () => {
+    expect(rewriteOf(get('/logiciel-sur-mesure', MARKDOWN))).toMatch(
+      /\/api\/markdown\/fr\/logiciel-sur-mesure$/,
+    )
+  })
+
+  it('answers the industry index .md address from its markdown route', () => {
+    expect(rewriteOf(get('/logiciel-metier.md', BROWSER))).toMatch(
+      /\/api\/markdown\/fr\/logiciel-metier$/,
+    )
   })
 
   it('answers a location .md address from the location markdown route', () => {

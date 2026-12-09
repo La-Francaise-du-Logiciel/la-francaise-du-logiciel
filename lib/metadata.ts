@@ -8,8 +8,8 @@ import {
   type Article,
 } from '@/lib/articles'
 import { getIntlTag, getMessages, locales, type Locale } from '@/lib/i18n'
-import { locationPath, type Location } from '@/lib/locations'
-import { sectorPath, type Sector } from '@/lib/sectors'
+import { locationPath, locationsIndexPath, type Location } from '@/lib/locations'
+import { sectorPath, sectorsIndexPath, type Sector } from '@/lib/sectors'
 import { alternateLanguages, PAGES, type CataloguePageId, type PublicPageId } from '@/lib/routes'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 
@@ -171,6 +171,10 @@ export function articlesIndexMetadata(locale: Locale): Metadata {
  * A landing page — a place or a métier: canonical, unique description,
  * the `.md` variant, and no hreflang, since the page exists only in the
  * language of what it names.
+ *
+ * The title goes out without the brand suffix. These pages exist to be
+ * found on a search term, the suffix would push that term past the ~60
+ * characters a result shows, and the site name travels in og:site_name.
  */
 export function locationMetadata(location: Location): Metadata {
   return landingMetadata(location.locale, location.metaTitle, location.description, locationPath(location))
@@ -180,6 +184,17 @@ export function sectorMetadata(sector: Sector): Metadata {
   return landingMetadata(sector.locale, sector.metaTitle, sector.description, sectorPath(sector))
 }
 
+/** The indexes of the landing pages, under the same rules. */
+export function locationsIndexMetadata(locale: Locale): Metadata {
+  const t = getMessages(locale).locations.index
+  return landingMetadata(locale, t.metaTitle, t.description, locationsIndexPath(locale))
+}
+
+export function sectorsIndexMetadata(locale: Locale): Metadata {
+  const t = getMessages(locale).sectors.index
+  return landingMetadata(locale, t.metaTitle, t.description, sectorsIndexPath(locale))
+}
+
 function landingMetadata(
   locale: Locale,
   metaTitle: string,
@@ -187,10 +202,10 @@ function landingMetadata(
   canonical: string,
 ): Metadata {
   const t = getMessages(locale)
-  const title = metaTitle + t.metadata.titleSuffix
+  const title = metaTitle
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical,

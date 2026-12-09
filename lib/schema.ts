@@ -8,8 +8,12 @@ import {
 } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
 import { getIntlTag, getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
-import { locationPath, type Location } from '@/lib/locations'
-import { sectorPath, type Sector } from '@/lib/sectors'
+import { locationsFor } from '@/content/locations'
+import { sectorsFor } from '@/content/sectors'
+import { locationPath, locationsIndexPath, type Location } from '@/lib/locations'
+import { sectorPath, sectorsIndexPath, type Sector } from '@/lib/sectors'
+import type { FaqItem } from '@/lib/markdown/render'
+import { OFFER } from '@/lib/offer'
 import { PAGES, path, type CataloguePageId } from '@/lib/routes'
 import { absoluteUrl, SITE_URL } from '@/lib/site'
 
@@ -241,24 +245,191 @@ export function pageGraph(id: CataloguePageId, locale: Locale): JsonLdNode[] {
 }
 
 /**
- * A landing page — a place or a métier: the page, a three-level trail
- * through the service it specialises, and the service node itself so the
- * reference resolves.
+ * A landing page — a place or a métier. The page, a three-level trail
+ * through the index of its kind, and a service of its own: the generic
+ * development service narrowed to one audience or one area, so the graph
+ * says what the page is about rather than repeating the site-wide node.
+ * The generic node is emitted too, so `isRelatedTo` resolves.
  */
+type Landing = {
+  locale: Locale
+  /** The short label: the trail's last step. */
+  name: string
+  metaTitle: string
+  description: string
+  path: string
+  published: string
+  updated?: string
+  /** The index page one level up. */
+  index: { name: string; path: string }
+  /** What narrows this page's service: an `audience` or an `areaServed`. */
+  scope: JsonLdNode
+  faq: readonly FaqItem[]
+}
+
+/**
+ * The three offers as schema.org Offers, prices before VAT. The
+ * subscription is a unit price per month; the other two are floors.
+ */
+function offersSchema(locale: Locale): JsonLdNode[] {
+  const f = getMessages(locale).landing.facts
+  const price = (extra: JsonLdNode): JsonLdNode => ({
+    priceCurrency: OFFER.currency,
+    valueAddedTaxIncluded: false,
+    ...extra,
+  })
+
+  return [
+    {
+      '@type': 'Offer',
+      name: f.subscription.label,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        ...price({ price: OFFER.subscriptionMonthly }),
+        unitCode: 'MON',
+        unitText: 'mois',
+      },
+    },
+    {
+      '@type': 'Offer',
+      name: f.project.label,
+      priceSpecification: { '@type': 'PriceSpecification', ...price({ minPrice: OFFER.projectFrom }) },
+    },
+    {
+      '@type': 'Offer',
+      name: f.audit.label,
+      priceSpecification: { '@type': 'PriceSpecification', ...price({ minPrice: OFFER.auditFrom }) },
+    },
+  ]
+}
+
 export function locationGraph(location: Location): JsonLdNode[] {
-  return landingGraph(location.locale, location.name, location.metaTitle, location.description, locationPath(location))
+  const t = getMessages(location.locale).locations.index
+  return landingGraph({
+    ...location,
+    path: locationPath(location),
+    index: { name: t.metaTitle, path: locationsIndexPath(location.locale) },
+    scope: { areaServed: { '@type': location.areaType, name: location.name } },
+  })
 }
 
 export function sectorGraph(sector: Sector): JsonLdNode[] {
-  return landingGraph(sector.locale, sector.name, sector.metaTitle, sector.description, sectorPath(sector))
+  const t = getMessages(sector.locale).sectors.index
+  return landingGraph({
+    ...sector,
+    path: sectorPath(sector),
+    index: { name: t.metaTitle, path: sectorsIndexPath(sector.locale) },
+    scope: {
+      audience: { '@type': 'BusinessAudience', audienceType: sector.name },
+      areaServed: 'FR',
+    },
+  })
 }
 
-function landingGraph(
+function landingGraph(page: Landing): JsonLdNode[] {
+  const t = getMessages(page.locale)
+  const url = absoluteUrl(page.path)
+  const breadcrumbId = `${url}#breadcrumb`
+  const serviceId = `${url}#service`
+
+  return [
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: page.metaTitle,
+      description: page.description,
+      inLanguage: getIntlTag(page.locale),
+      datePublished: page.published,
+      dateModified: page.updated ?? page.published,
+      isPartOf: ref(WEBSITE_ID),
+      about: ref(ORGANIZATION_ID),
+      mainEntity: ref(serviceId),
+      breadcrumb: ref(breadcrumbId),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: t.brand.name,
+          item: absoluteUrl(PAGES.home[page.locale]),
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: page.index.name,
+          item: absoluteUrl(page.index.path),
+        },
+        { '@type': 'ListItem', position: 3, name: page.name, item: url },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': serviceId,
+      name: page.metaTitle,
+      description: page.description,
+      serviceType: t.pages.conseil.metaTitle,
+      url,
+      inLanguage: getIntlTag(page.locale),
+      provider: ref(ORGANIZATION_ID),
+      isRelatedTo: ref(SERVICE_IDS.conseil),
+      offers: offersSchema(page.locale),
+      ...page.scope,
+    },
+    serviceSchema('conseil', page.locale),
+    ...(page.faq.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${url}#faq`,
+            inLanguage: getIntlTag(page.locale),
+            isPartOf: ref(url),
+            mainEntity: page.faq.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          },
+        ]
+      : []),
+  ]
+}
+
+/**
+ * The index of a family of landing pages: a collection page carrying its
+ * list, and a two-level trail.
+ */
+export function locationsIndexGraph(locale: Locale): JsonLdNode[] {
+  const t = getMessages(locale).locations.index
+  return indexGraph(
+    locale,
+    t.metaTitle,
+    t.description,
+    locationsIndexPath(locale),
+    locationsFor(locale).map((location) => ({ name: location.metaTitle, path: locationPath(location) })),
+  )
+}
+
+export function sectorsIndexGraph(locale: Locale): JsonLdNode[] {
+  const t = getMessages(locale).sectors.index
+  return indexGraph(
+    locale,
+    t.metaTitle,
+    t.description,
+    sectorsIndexPath(locale),
+    sectorsFor(locale).map((sector) => ({ name: sector.metaTitle, path: sectorPath(sector) })),
+  )
+}
+
+function indexGraph(
   locale: Locale,
   name: string,
-  metaTitle: string,
   description: string,
   path: string,
+  items: { name: string; path: string }[],
 ): JsonLdNode[] {
   const t = getMessages(locale)
   const url = absoluteUrl(path)
@@ -266,16 +437,24 @@ function landingGraph(
 
   return [
     {
-      '@type': 'WebPage',
+      '@type': 'CollectionPage',
       '@id': url,
       url,
-      name: metaTitle,
+      name,
       description,
       inLanguage: getIntlTag(locale),
       isPartOf: ref(WEBSITE_ID),
       about: ref(ORGANIZATION_ID),
-      mainEntity: ref(SERVICE_IDS.conseil),
       breadcrumb: ref(breadcrumbId),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: items.map((item, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: item.name,
+          url: absoluteUrl(item.path),
+        })),
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -287,16 +466,9 @@ function landingGraph(
           name: t.brand.name,
           item: absoluteUrl(PAGES.home[locale]),
         },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: t.pages.conseil.metaTitle,
-          item: absoluteUrl(PAGES.conseil[locale]),
-        },
-        { '@type': 'ListItem', position: 3, name, item: url },
+        { '@type': 'ListItem', position: 2, name, item: url },
       ],
     },
-    serviceSchema('conseil', locale),
   ]
 }
 

@@ -4,9 +4,9 @@ import { BrandBanner } from '@/components/logo'
 import { locationsFor } from '@/content/locations'
 import { sectorsFor } from '@/content/sectors'
 import { format, getMessages, type Locale } from '@/lib/i18n'
-import { locationPath } from '@/lib/locations'
+import { locationPath, locationsIndexPath } from '@/lib/locations'
 import { path } from '@/lib/routes'
-import { sectorPath } from '@/lib/sectors'
+import { sectorPath, sectorsIndexPath } from '@/lib/sectors'
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = getMessages(locale).footer
@@ -54,6 +54,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {areas.length > 0 ? (
               <InlineLinkRow
                 label={t.byRegion}
+                labelHref={locationsIndexPath(locale)}
                 links={areas.map((location) => ({
                   label: location.name,
                   href: locationPath(location),
@@ -63,6 +64,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {trades.length > 0 ? (
               <InlineLinkRow
                 label={t.byTrade}
+                labelHref={sectorsIndexPath(locale)}
                 links={trades.map((sector) => ({ label: sector.name, href: sectorPath(sector) }))}
               />
             ) : null}
@@ -96,14 +98,22 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 /** A label then its links on one wrapping line, separated by middots. */
 function InlineLinkRow({
   label,
+  labelHref,
   links,
 }: {
   label: string
+  /** The index of the row's pages, which the label links to. */
+  labelHref: string
   links: readonly { label: string; href: string }[]
 }) {
   return (
     <p className="text-xs leading-relaxed text-muted-foreground">
-      <span>{label}</span>{' '}
+      <Link
+        href={labelHref}
+        className="text-foreground transition-colors duration-300 ease-out hover:text-muted-foreground"
+      >
+        {label}
+      </Link>{' '}
       {links.map((link, i) => (
         <Fragment key={link.href}>
           {i > 0 ? <span aria-hidden="true"> · </span> : null}

@@ -27,6 +27,9 @@ export type Section = {
   sections?: readonly Section[]
 }
 
+/** One question of a page's FAQ, answered in the page's own words. */
+export type FaqItem = { question: string; answer: string }
+
 export type MarkdownDocument = {
   title: string
   description: string

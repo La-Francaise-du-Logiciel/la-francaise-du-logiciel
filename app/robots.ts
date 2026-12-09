@@ -2,13 +2,17 @@ import type { MetadataRoute } from 'next'
 import { absoluteUrl } from '@/lib/site'
 
 /**
- * Nothing here is private, so nothing is disallowed. The file exists to
- * carry the sitemap reference, and to answer the crawlers that treat a
- * missing robots.txt as a reason to slow down.
+ * Nothing here is private. Two things are kept out of the crawl because
+ * they are second addresses for pages that already have one:
  *
- * `/fr` is the internal form of every French URL and the proxy 308s it
- * away, so it is kept out of the crawl rather than left to be discovered
- * and redirected.
+ *  - `/fr` and `/fr/...`, the internal form of every French URL, which the
+ *    proxy 308s away. Written as two rules because a bare `/fr` is a
+ *    prefix match and would also block any future `/fr…` slug.
+ *  - `/api/`, where the markdown handlers live. Agents reach the markdown
+ *    through `.md` addresses or Accept negotiation, which stay open; the
+ *    handler paths behind the rewrite are not meant to be addresses.
+ *
+ * AI crawlers are welcome and fall under `*` like everyone else.
  */
 export const dynamic = 'force-static'
 
@@ -17,9 +21,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: '/fr',
+      disallow: ['/fr$', '/fr/', '/api/'],
     },
     sitemap: absoluteUrl('/sitemap.xml'),
-    host: absoluteUrl('/'),
   }
 }

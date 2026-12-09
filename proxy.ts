@@ -168,12 +168,12 @@ function markdownFor(request: NextRequest, pathname: string): NextResponse | nul
  * path shape alone: the registries stay out of the middleware bundle, and
  * a slug they do not know 404s at the route handler, which owns the
  * registry anyway. `index` says whether the base path itself has a
- * markdown document; the locations do not.
+ * markdown document.
  */
 const CONTENT_SECTIONS: { bases: Record<string, string>; segment: string; index: boolean }[] = [
   { bases: ARTICLES_BASE, segment: 'articles', index: true },
-  { bases: LOCATIONS_BASE, segment: 'logiciel-sur-mesure', index: false },
-  { bases: SECTORS_BASE, segment: 'logiciel-metier', index: false },
+  { bases: LOCATIONS_BASE, segment: 'logiciel-sur-mesure', index: true },
+  { bases: SECTORS_BASE, segment: 'logiciel-metier', index: true },
 ]
 
 function sectionMarkdownFor(request: NextRequest, pathname: string): NextResponse | null {

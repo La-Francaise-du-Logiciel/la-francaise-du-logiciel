@@ -621,6 +621,35 @@ export const fr = {
     also: 'Nous intervenons aussi',
     /** {place} is the location's `inPlace`: `à Paris`, `en Alsace`. */
     link: 'Logiciel sur mesure {place}',
+    /** The index at the base path, which lists every place. */
+    index: {
+      metaTitle: 'Logiciel sur mesure en Alsace et en Île-de-France',
+      title: 'Où nous intervenons.',
+      description:
+        'Développement de logiciel sur mesure à Strasbourg, en Alsace, à Paris et en Île-de-France. À distance partout en France, sur place dans ces régions.',
+      intro:
+        'Notre siège est à Strasbourg et nous travaillons à distance avec toute la France. Dans ces régions, nous venons aussi chez vous pour le cadrage d’un projet ou la restitution d’un audit.',
+    },
+  },
+
+  /**
+   * What every landing page (place or métier) adds around its own copy:
+   * the facts block above the body, and the FAQ heading below it. Prices
+   * come from lib/offer.ts through {price}.
+   */
+  landing: {
+    factsTitle: 'En bref',
+    facts: {
+      who: { label: 'Qui', value: '{company}, studio de développement logiciel basé à {city}.' },
+      subscription: {
+        label: 'L’abonnement',
+        value: '{price} HT par mois. Demandes illimitées, traitées une à une, sans engagement.',
+      },
+      project: { label: 'Projet au forfait', value: 'Dès {price} HT, prix ferme fixé après cadrage.' },
+      audit: { label: 'Audit de l’existant', value: 'Dès {price} HT.' },
+      code: { label: 'Le code', value: 'À vous, dans un dépôt à votre nom, documentation comprise.' },
+    },
+    faqTitle: 'Questions fréquentes',
   },
 
   /** Chrome around the industry pages of content/sectors/, same regime. */
@@ -628,6 +657,15 @@ export const fr = {
     also: 'Voir aussi',
     /** {sector} is the sector's `forSector`: `pour le BTP et les artisans`. */
     link: 'Logiciel {sector}',
+    /** The index at the base path, which lists every métier. */
+    index: {
+      metaTitle: 'Logiciel métier sur mesure, secteur par secteur',
+      title: 'Logiciel métier sur mesure.',
+      description:
+        'Logiciel métier sur mesure pour le BTP, l’industrie, le négoce, la formation, les cabinets comptables et juridiques, l’immobilier. Code et documentation livrés.',
+      intro:
+        'Les métiers pour lesquels nous construisons le plus souvent. Le vôtre n’y figure pas ? La méthode ne change pas : nous partons de votre façon de travailler.',
+    },
   },
 
   /**

@@ -1,8 +1,9 @@
 import { sectorsFor } from '@/content/sectors'
-import { getMessages } from '@/lib/i18n'
+import { getMessages, type Locale } from '@/lib/i18n'
+import { landingSections } from '@/lib/landing'
 import type { MarkdownDocument } from '@/lib/markdown/render'
 import { PAGES } from '@/lib/routes'
-import { sectorPath, type Sector } from '@/lib/sectors'
+import { sectorPath, sectorsIndexPath, type Sector } from '@/lib/sectors'
 import { absoluteUrl } from '@/lib/site'
 
 /**
@@ -19,13 +20,47 @@ export function sectorDocument(sector: Sector): MarkdownDocument {
     description: sector.description,
     path: sectorPath(sector),
     locale: sector.locale,
-    sections: sector.sections,
+    date: sector.published,
+    updated: sector.updated,
+    sections: landingSections(sector),
     links: [
       ...siblings.map((other) => ({
         label: other.metaTitle,
         href: absoluteUrl(sectorPath(other)),
       })),
+      { label: t.sectors.index.metaTitle, href: absoluteUrl(sectorsIndexPath(sector.locale)) },
       { label: t.markdown.home, href: absoluteUrl(PAGES.home[sector.locale]) },
+      { label: t.markdown.allPages, href: absoluteUrl('/sitemap.xml') },
+    ],
+    linksTitle: t.markdown.seeAlso,
+  }
+}
+
+/** The index at the base path: every page of the family, with its description. */
+export function sectorsIndexDocument(locale: Locale): MarkdownDocument {
+  const t = getMessages(locale)
+
+  return {
+    title: t.sectors.index.title,
+    description: t.sectors.index.description,
+    path: sectorsIndexPath(locale),
+    locale,
+    intro: t.sectors.index.intro,
+    sections: [
+      {
+        blocks: [
+          {
+            kind: 'entries',
+            entries: sectorsFor(locale).map((sector) => ({
+              label: `[${sector.metaTitle}](${absoluteUrl(sectorPath(sector))})`,
+              value: sector.description,
+            })),
+          },
+        ],
+      },
+    ],
+    links: [
+      { label: t.markdown.home, href: absoluteUrl(PAGES.home[locale]) },
       { label: t.markdown.allPages, href: absoluteUrl('/sitemap.xml') },
     ],
     linksTitle: t.markdown.seeAlso,

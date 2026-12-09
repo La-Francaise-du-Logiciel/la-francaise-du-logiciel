@@ -618,6 +618,29 @@ export const en = {
     also: 'We also work',
     /** {place} is the location's `inPlace` form. */
     link: 'Custom software {place}',
+    index: {
+      metaTitle: 'Custom software in Alsace and the Paris region',
+      title: 'Where we work.',
+      description:
+        'Custom software development in Strasbourg, Alsace, Paris and the Île-de-France region. Remote anywhere in France, on site in these regions.',
+      intro:
+        'We are based in Strasbourg and work remotely with clients across France. In these regions we also come to you, to scope a project or present an audit.',
+    },
+  },
+
+  landing: {
+    factsTitle: 'In short',
+    facts: {
+      who: { label: 'Who', value: '{company}, a software studio based in {city}.' },
+      subscription: {
+        label: 'Subscription',
+        value: '{price} per month before VAT. Unlimited requests, handled one at a time, no commitment.',
+      },
+      project: { label: 'Fixed-price project', value: 'From {price} before VAT, price set after scoping.' },
+      audit: { label: 'Audit of what you run', value: 'From {price} before VAT.' },
+      code: { label: 'The code', value: 'Yours, in a repository in your name, documentation included.' },
+    },
+    faqTitle: 'Frequently asked questions',
   },
 
   /** Chrome around the industry pages of content/sectors/, same regime. */
@@ -625,6 +648,14 @@ export const en = {
     also: 'See also',
     /** {sector} is the sector's `forSector` form. */
     link: 'Software {sector}',
+    index: {
+      metaTitle: 'Custom business software, industry by industry',
+      title: 'Custom business software.',
+      description:
+        'Custom business software for construction, manufacturing, wholesale, training, accounting and law firms, and real estate. Code and documentation handed over.',
+      intro:
+        'The trades we build for most often. Yours is not listed? The method is the same: we start from the way you work.',
+    },
   },
 
   /**

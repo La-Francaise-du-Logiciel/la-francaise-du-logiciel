@@ -9,6 +9,7 @@ import { Section } from '@/components/section'
 import { LOCATIONS, locationBySlug, locationsFor } from '@/content/locations'
 import { format, getMessages, isLocale } from '@/lib/i18n'
 import { locationPath } from '@/lib/locations'
+import { landingSections } from '@/lib/landing'
 import { locationMetadata } from '@/lib/metadata'
 import { locationGraph } from '@/lib/schema'
 
@@ -54,7 +55,7 @@ export default async function LocationPage({
       <PageHeader title={location.title} intro={location.description} />
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="max-w-2xl">
-          <BlockSections sections={location.sections} />
+          <BlockSections sections={landingSections(location)} />
         </div>
       </div>
       {siblings.length > 0 ? (

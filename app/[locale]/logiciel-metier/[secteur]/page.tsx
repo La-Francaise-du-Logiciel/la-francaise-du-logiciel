@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/page-header'
 import { Section } from '@/components/section'
 import { SECTORS, sectorBySlug, sectorsFor } from '@/content/sectors'
 import { format, getMessages, isLocale } from '@/lib/i18n'
+import { landingSections } from '@/lib/landing'
 import { sectorMetadata } from '@/lib/metadata'
 import { sectorGraph } from '@/lib/schema'
 import { sectorPath } from '@/lib/sectors'
@@ -51,7 +52,7 @@ export default async function SectorPage({
       <PageHeader title={sector.title} intro={sector.description} />
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="max-w-2xl">
-          <BlockSections sections={sector.sections} />
+          <BlockSections sections={landingSections(sector)} />
         </div>
       </div>
       {siblings.length > 0 ? (

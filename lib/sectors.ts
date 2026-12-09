@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/locale'
-import type { Section } from '@/lib/markdown/render'
+import type { FaqItem, Section } from '@/lib/markdown/render'
 
 /**
  * The industry landing pages, one per métier we want to be found from —
@@ -36,6 +36,9 @@ export type Sector = {
   updated?: string
   /** The body, in the same section vocabulary as the markdown documents. */
   sections: readonly Section[]
+  /** The questions a buyer asks before calling, answered plainly. Rendered
+      after the body and emitted as FAQPage JSON-LD. */
+  faq: readonly FaqItem[]
 }
 
 export function sectorsIndexPath(locale: Locale): string {

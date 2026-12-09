@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/locale'
-import type { Section } from '@/lib/markdown/render'
+import type { FaqItem, Section } from '@/lib/markdown/render'
 
 /**
  * The local landing pages, one per place we want to be found from. Same
@@ -29,6 +29,8 @@ export type Location = {
   name: string
   /** The place with its preposition: `à Paris`, `en Alsace`. */
   inPlace: string
+  /** The schema.org type of the place, for the page's `areaServed`. */
+  areaType: 'City' | 'AdministrativeArea'
   /** The search-result title, without the H1's closing period. */
   metaTitle: string
   /** The H1. */
@@ -40,6 +42,9 @@ export type Location = {
   updated?: string
   /** The body, in the same section vocabulary as the markdown documents. */
   sections: readonly Section[]
+  /** The questions a buyer asks before calling, answered plainly. Rendered
+      after the body and emitted as FAQPage JSON-LD. */
+  faq: readonly FaqItem[]
 }
 
 export function locationsIndexPath(locale: Locale): string {

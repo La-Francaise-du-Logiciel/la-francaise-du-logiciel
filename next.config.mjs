@@ -11,7 +11,12 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/:path*',
+        /* Every response but the markdown ones — `.md` addresses, the
+           handlers under /api, and a page negotiated as text/markdown —
+           which set a Link of their own naming the HTML as canonical. A
+           header from this file would replace theirs rather than join it. */
+        source: '/:path((?!api/)(?!.*\\.md$).*)',
+        missing: [{ type: 'header', key: 'accept', value: '.*text/markdown.*' }],
         headers: [
           {
             /* RFC 8288: points at the markdown form of whatever was just
