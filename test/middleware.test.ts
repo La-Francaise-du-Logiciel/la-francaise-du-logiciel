@@ -128,6 +128,23 @@ describe('language negotiation', () => {
     expect(route(request('/'))).toEqual({ kind: 'page', locale: 'fr' })
   })
 
+  /* Vercel's function runtime hands a request that came without the header
+     on with `Accept-Language: *`, so this is also what Googlebot looks like
+     by the time the middleware sees it. */
+  it.each(['*', '*;q=0.5'])('treats Accept-Language %s as no preference', (header) => {
+    expect(route(request('/audit', { accept: BROWSER, 'accept-language': header }))).toEqual({
+      kind: 'page',
+      locale: 'fr',
+    })
+  })
+
+  it('still sends a reader of a language we lack to English when the wildcard trails', () => {
+    expect(route(request('/audit', { 'accept-language': 'de, *;q=0.5' }))).toMatchObject({
+      kind: 'redirect',
+      location: '/en/audit',
+    })
+  })
+
   it('never renegotiates a prefixed URL', () => {
     expect(route(request('/en/audit', { 'accept-language': 'fr' }))).toEqual({ kind: 'page', locale: 'en' })
   })

@@ -83,12 +83,19 @@ export function negotiateLocale(acceptLanguage: string | null | undefined): Loca
     .filter((entry) => entry.tag && entry.q > 0)
     .sort((a, b) => b.q - a.q)
 
-  for (const { tag } of ranked) {
-    if (tag === '*') return fallbackLocale
+  /* A bare `*` says "anything will do", which is no preference at all. It
+     is also what Node's fetch sends when told nothing, and Vercel's
+     function runtime fills it in for a request that arrived without the
+     header: Googlebot sends no Accept-Language, and must stay on the
+     canonical French page. So the wildcard is skipped, never mapped to
+     the fallback. */
+  const named = ranked.filter(({ tag }) => tag !== '*')
+
+  for (const { tag } of named) {
     const base = tag.split('-')[0]
     if (isLocale(base)) return base
   }
 
-  /* The header was sent but names only languages we do not have. */
-  return ranked.length > 0 ? fallbackLocale : null
+  /* The header names languages, but none we have. */
+  return named.length > 0 ? fallbackLocale : null
 }

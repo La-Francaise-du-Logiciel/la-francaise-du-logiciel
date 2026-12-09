@@ -131,6 +131,10 @@ function rawRequest(target, { host, headers = {} } = {}) {
           host: host ?? url.host,
           'user-agent': USER_AGENT,
           'accept-encoding': 'gzip, deflate, br',
+          /* A protected Vercel preview needs its bypass secret. */
+          ...(process.env.PARITY_VERCEL_BYPASS
+            ? { 'x-vercel-protection-bypass': process.env.PARITY_VERCEL_BYPASS }
+            : {}),
           ...headers,
         },
       },
