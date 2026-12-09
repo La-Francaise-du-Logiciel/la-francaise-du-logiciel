@@ -27,6 +27,8 @@ export const en = {
     /* The wordmark sets the name on two lines; a proper noun, so it is
        repeated verbatim rather than translated. */
     wordmark: { top: 'La Française', bottom: 'du Logiciel' },
+    /** The founders' job title in the Organization's JSON-LD. */
+    founderTitle: 'Co-founder',
   },
 
   nav: {

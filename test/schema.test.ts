@@ -34,6 +34,18 @@ describe('the organisation node', () => {
     expect(org.contactPoint.contactType).toBe('sales')
   })
 
+  it.each(locales)('names both founders as people in %s', (locale) => {
+    const founders = organizationSchema(locale).founder as Record<string, string>[]
+
+    expect(founders.map((person) => person.name)).toEqual(['Vincent Wendling', 'Filipe Augusto'])
+    for (const person of founders) {
+      expect(person['@type']).toBe('Person')
+      expect(person.jobTitle).toBe(getMessages(locale).brand.founderTitle)
+    }
+    /* The legal entity is still the sole trader. */
+    expect(organizationSchema(locale).legalName).toBe(COMPANY.legalName)
+  })
+
   it('publishes the registration numbers as filed', () => {
     const identifiers = organizationSchema('fr').identifier as { value: string }[]
     expect(identifiers.map((entry) => entry.value)).toContain(COMPANY.siren)
@@ -117,6 +129,17 @@ describe('the article graph', () => {
 
     expect(index['@type']).toBe('CollectionPage')
     expect(list.length).toBeGreaterThan(0)
+  })
+
+  it('gives the index the same two-level trail as the landing indexes', () => {
+    const [index, breadcrumb] = articlesIndexGraph('fr') as Record<string, unknown>[]
+    const url = absoluteUrl('/articles')
+
+    expect(breadcrumb['@type']).toBe('BreadcrumbList')
+    expect(index.breadcrumb).toEqual({ '@id': breadcrumb['@id'] })
+    const trail = breadcrumb.itemListElement as { position: number; item: string }[]
+    expect(trail.map((step) => step.position)).toEqual([1, 2])
+    expect(trail.map((step) => step.item)).toEqual([absoluteUrl('/'), url])
   })
 })
 

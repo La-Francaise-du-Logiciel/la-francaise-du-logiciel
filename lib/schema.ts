@@ -102,10 +102,13 @@ export function organizationSchema(locale: Locale): JsonLdNode {
         alternateName: getIntlTag(code),
       })),
     },
-    founder: {
+    /* Both founders. The legal facts above stay those of the sole
+       trader who signs; this is who runs the company. */
+    founder: COMPANY.founders.map((name) => ({
       '@type': 'Person',
-      name: COMPANY.founder,
-    },
+      name,
+      jobTitle: t.brand.founderTitle,
+    })),
     /* The registration numbers, which are what makes the entity checkable
        against the French business register. */
     identifier: [
@@ -540,32 +543,19 @@ export function articleGraph(article: Article): JsonLdNode[] {
   ]
 }
 
-/** The article index, carrying its list so a consumer need not crawl it. */
+/**
+ * The article index, carrying its list so a consumer need not crawl it,
+ * and the same two-level trail as the other indexes.
+ */
 export function articlesIndexGraph(locale: Locale): JsonLdNode[] {
   const t = getMessages(locale)
-  const url = absoluteUrl(articlesIndexPath(locale))
-
-  return [
-    {
-      '@type': 'CollectionPage',
-      '@id': url,
-      url,
-      name: t.articles.metaTitle,
-      description: t.articles.metaDescription,
-      inLanguage: getIntlTag(locale),
-      isPartOf: ref(WEBSITE_ID),
-      about: ref(ORGANIZATION_ID),
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: articlesFor(locale).map((article, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          name: article.title,
-          url: absoluteUrl(articlePath(article)),
-        })),
-      },
-    },
-  ]
+  return indexGraph(
+    locale,
+    t.articles.metaTitle,
+    t.articles.metaDescription,
+    articlesIndexPath(locale),
+    articlesFor(locale).map((article) => ({ name: article.title, path: articlePath(article) })),
+  )
 }
 
 /**

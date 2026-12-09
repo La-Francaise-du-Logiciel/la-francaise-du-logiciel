@@ -17,6 +17,8 @@ export const COMPANY = {
   tradingName: 'La Française du Logiciel',
   /** Named on every filing, and the director of publication. */
   founder: 'Vincent Wendling',
+  /** The two people who run the company; the legal entity is still the one above. */
+  founders: ['Vincent Wendling', 'Filipe Augusto'],
 
   siren: '942 561 762',
   siret: '942 561 762 00017',

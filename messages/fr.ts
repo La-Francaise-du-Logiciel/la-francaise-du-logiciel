@@ -28,6 +28,8 @@ export const fr = {
     /* The wordmark sets the name on two lines; a proper noun, so a new
        locale almost certainly repeats it verbatim. */
     wordmark: { top: 'La Française', bottom: 'du Logiciel' },
+    /** The founders' job title in the Organization's JSON-LD. */
+    founderTitle: 'Cofondateur',
   },
 
   nav: {
