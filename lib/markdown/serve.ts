@@ -27,7 +27,9 @@ export function markdownPage(requested: string, page: string): Response {
   const document = documentOf(locale, page)
 
   if (!document) {
-    return markdownResponse(renderDocument(notFoundDocument(locale), absoluteUrl('/')), 404)
+    /* The 404 stands for no page: no url in its front matter, and no
+       canonical Link that would send a crawler to the home page. */
+    return markdownResponse(renderDocument(notFoundDocument(locale)), 404)
   }
 
   const url = absoluteUrl(document.path)

@@ -89,14 +89,14 @@ function renderSection(section: Section, depth: number): string[] {
  * parsing the prose. Values are double-quoted because titles carry colons
  * and apostrophes.
  */
-function frontMatter(document: MarkdownDocument, url: string): string {
+function frontMatter(document: MarkdownDocument, url?: string): string {
   const quote = (value: string) => `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
 
   return [
     '---',
     `title: ${quote(document.title)}`,
     `description: ${quote(document.description)}`,
-    `url: ${quote(url)}`,
+    ...(url ? [`url: ${quote(url)}`] : []),
     `language: ${quote(getIntlTag(document.locale))}`,
     ...(document.date ? [`date: ${quote(document.date)}`] : []),
     ...(document.updated ? [`updated: ${quote(document.updated)}`] : []),
@@ -107,8 +107,11 @@ function frontMatter(document: MarkdownDocument, url: string): string {
 /**
  * The document as the bytes we serve. Blocks are separated by a blank line
  * throughout, which is the one rule markdown genuinely depends on.
+ *
+ * `url` is the address the document stands for. The 404 has none: it is
+ * not the form of any page, so its front matter names no URL.
  */
-export function renderDocument(document: MarkdownDocument, url: string): string {
+export function renderDocument(document: MarkdownDocument, url?: string): string {
   const body = [
     frontMatter(document, url),
     heading(1, document.title),

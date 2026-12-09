@@ -310,4 +310,11 @@ describe('markdown negotiation', () => {
     expect(response.headers.get('content-type')).toBe('text/markdown; charset=utf-8')
     expect(await response.text()).toContain('# Page not found')
   })
+
+  it('does not point the markdown 404 at the home page', async () => {
+    const response = await respond('/nope.md')
+    expect(response.status).toBe(404)
+    expect(response.headers.get('link')).not.toContain('rel="canonical"')
+    expect(await response.text()).not.toMatch(/^url:/m)
+  })
 })

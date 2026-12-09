@@ -133,12 +133,20 @@ describe('the rendered markdown', () => {
 
 describe('the markdown 404', () => {
   it.each(locales)('lists every page in %s', (locale) => {
-    const body = renderDocument(notFoundDocument(locale), absoluteUrl('/'))
+    const body = renderDocument(notFoundDocument(locale))
 
     for (const id of PUBLIC_PAGES) {
       expect(body).toContain(absoluteUrl(PAGES[id][locale]))
     }
     expect(body).toContain(absoluteUrl('/llms.txt'))
     expect(body).toContain(absoluteUrl('/sitemap.xml'))
+  })
+
+  it.each(locales)('claims no URL in its front matter in %s', (locale) => {
+    const body = renderDocument(notFoundDocument(locale))
+    const front = body.slice(0, body.indexOf('\n---', 3))
+
+    expect(front).not.toMatch(/^url:/m)
+    expect(front).toMatch(/^title:/m)
   })
 })
