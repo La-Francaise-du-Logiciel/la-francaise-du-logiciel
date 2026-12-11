@@ -8,7 +8,7 @@ import { getIntlTag, type Locale } from '@/lib/i18n'
 export const OFFER = {
   /** Unlimited requests, delivered one at a time, per créneau, monthly. */
   subscriptionMonthly: 2000,
-  /** Fixed-price project, closed scope, price set after scoping: from. */
+  /** Fixed-price business tool, one process end to end, firm price: from. */
   projectFrom: 5000,
   /** Audit of an existing system: from. */
   auditFrom: 500,

@@ -1,7 +1,9 @@
 import { articleBySlug, articlesFor } from '@/content/articles'
+import { comparisonBySlug, comparisonsFor } from '@/content/comparisons'
 import { locationBySlug, locationsFor } from '@/content/locations'
 import { sectorBySlug, sectorsFor } from '@/content/sectors'
 import { ARTICLES_BASE, type Article } from '@/lib/articles'
+import { COMPARISONS_BASE, type Comparison } from '@/lib/comparisons'
 import { locales, type Locale } from '@/lib/locale'
 import { LOCATIONS_BASE, type Location } from '@/lib/locations'
 import { isCataloguePage, pageIdOf, path, redirectTargetOf, type CataloguePageId } from '@/lib/routes'
@@ -15,8 +17,8 @@ import { SECTORS_BASE, type Sector } from '@/lib/sectors'
  * folder names cannot carry the structure. src/pages/[...path].astro asks
  * here and renders the matching view; null renders the 404.
  *
- * Only what exists resolves: a page in the route map, an article, place or
- * métier in its registry, and a section index only in a locale with
+ * Only what exists resolves: a page in the route map, an article, place,
+ * métier or comparison in its registry, and a section index only in a locale with
  * something under it — `/en/articles` stays a 404 until the first English
  * article exists, since announcing an empty section would be worse than
  * announcing nothing.
@@ -30,6 +32,8 @@ export type PageRoute =
   | { kind: 'location'; locale: Locale; location: Location }
   | { kind: 'sectors'; locale: Locale }
   | { kind: 'sector'; locale: Locale; sector: Sector }
+  | { kind: 'comparisons'; locale: Locale }
+  | { kind: 'comparison'; locale: Locale; comparison: Comparison }
   /** A REDIRECTS stub: the page moved, permanently. */
   | { kind: 'redirect'; location: string }
 
@@ -93,6 +97,14 @@ function sectionPage(pathname: string, locale: Locale): PageRoute | null | undef
     return found ? { kind: 'sector', locale, sector: found } : null
   }
   if (sector === null) return null
+
+  const comparison = slugIn(COMPARISONS_BASE[locale])
+  if (comparison === '') return comparisonsFor(locale).length ? { kind: 'comparisons', locale } : null
+  if (comparison) {
+    const found = comparisonBySlug(locale, comparison)
+    return found ? { kind: 'comparison', locale, comparison: found } : null
+  }
+  if (comparison === null) return null
 
   return undefined
 }

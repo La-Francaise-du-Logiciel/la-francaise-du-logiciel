@@ -569,6 +569,17 @@ html:not(.js) .site-header::before {
   columns: 3;
 }
 
+/* A third family, the comparisons: a short list, set in one column. */
+@media (min-width: 641px) {
+  .site-footer__landings:has(> :nth-child(3)) {
+    grid-template-columns: 1fr 1.6fr 1fr;
+  }
+}
+
+.site-footer__landings > :nth-child(3) ul {
+  columns: 1;
+}
+
 .site-footer__fine {
   display: flex;
   justify-content: space-between;

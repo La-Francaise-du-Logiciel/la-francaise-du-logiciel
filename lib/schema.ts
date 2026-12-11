@@ -10,8 +10,10 @@ import { COMPANY } from '@/lib/company'
 import { homeFaq, siteDescription } from '@/lib/home'
 import { getIntlTag, getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
 import { locationsFor } from '@/content/locations'
+import { comparisonsFor } from '@/content/comparisons'
 import { sectorsFor } from '@/content/sectors'
 import { locationPath, locationsIndexPath, type Location } from '@/lib/locations'
+import { comparisonPath, comparisonsIndexPath, type Comparison } from '@/lib/comparisons'
 import { sectorPath, sectorsIndexPath, type Sector } from '@/lib/sectors'
 import type { FaqItem } from '@/lib/markdown/render'
 import { OFFER } from '@/lib/offer'
@@ -352,6 +354,18 @@ export function sectorGraph(sector: Sector): JsonLdNode[] {
   })
 }
 
+/* A comparison narrows nothing but the country: the service is the same
+   one, set against another way of buying it. */
+export function comparisonGraph(comparison: Comparison): JsonLdNode[] {
+  const t = getMessages(comparison.locale).comparisons.index
+  return landingGraph({
+    ...comparison,
+    path: comparisonPath(comparison),
+    index: { name: t.metaTitle, path: comparisonsIndexPath(comparison.locale) },
+    scope: { areaServed: 'FR' },
+  })
+}
+
 function landingGraph(page: Landing): JsonLdNode[] {
   const t = getMessages(page.locale)
   const url = absoluteUrl(page.path)
@@ -447,6 +461,20 @@ export function sectorsIndexGraph(locale: Locale): JsonLdNode[] {
     t.description,
     sectorsIndexPath(locale),
     sectorsFor(locale).map((sector) => ({ name: sector.metaTitle, path: sectorPath(sector) })),
+  )
+}
+
+export function comparisonsIndexGraph(locale: Locale): JsonLdNode[] {
+  const t = getMessages(locale).comparisons.index
+  return indexGraph(
+    locale,
+    t.metaTitle,
+    t.description,
+    comparisonsIndexPath(locale),
+    comparisonsFor(locale).map((comparison) => ({
+      name: comparison.metaTitle,
+      path: comparisonPath(comparison),
+    })),
   )
 }
 

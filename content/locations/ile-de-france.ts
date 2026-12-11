@@ -11,7 +11,7 @@ export const ileDeFrance: Location = {
   description:
     'Logiciel sur mesure en Île-de-France, hors Paris : outils pour les PME industrielles et logistiques de petite et grande couronne, cadrage sur site.',
   published: '2026-09-06',
-  updated: '2026-12-09',
+  updated: '2026-12-11',
   sections: [
     {
       blocks: [
@@ -32,7 +32,7 @@ export const ileDeFrance: Location = {
           paragraphs: [
             'En grande couronne, beaucoup de PME travaillent depuis une zone d’activité : le plateau de Saclay, Marne-la-Vallée, Cergy-Pontoise, les plateformes autour de Roissy. On y trouve des sites de production, des entrepôts, des laboratoires, des sièges de PME qui ont choisi la place et l’accès routier.',
             'En petite couronne, le tissu est plus mêlé. Des sièges et des sociétés de services autour de La Défense, des ateliers et des entrepôts en Seine-Saint-Denis, des grossistes et des transporteurs dans le Val-de-Marne, autour de Rungis. Les outils diffèrent, mais le point de départ revient souvent : un processus qui tient sur des tableurs partagés et des doubles saisies entre deux logiciels qui ne se parlent pas.',
-            'L’un des fondateurs est basé en Île-de-France. Quand une journée sur place vaut le déplacement, pour un cadrage, une restitution d’audit ou une passation, elle se cale en quelques jours. Le reste avance à distance, avec deux points par mois pour réordonner les demandes.',
+            'Une partie de l’équipe est basée en Île-de-France. Quand une journée sur place vaut le déplacement, pour un cadrage, une restitution d’audit ou une passation, elle se cale en quelques jours. Le reste avance à distance, avec deux points par mois pour réordonner les demandes.',
           ],
         },
       ],
@@ -72,7 +72,7 @@ export const ileDeFrance: Location = {
     {
       question: 'Vous déplacez-vous en grande couronne, à Saclay, Cergy ou Marne-la-Vallée ?',
       answer:
-        'Oui. L’un des fondateurs est basé en Île-de-France et se déplace pour un cadrage, une restitution d’audit ou une passation. Le développement avance ensuite à distance.',
+        'Oui. Une partie de l’équipe est basée en Île-de-France et se déplace pour un cadrage, une restitution d’audit ou une passation. Le développement avance ensuite à distance.',
     },
     {
       question: 'Pouvez-vous relier notre WMS, notre ERP ou les flux EDI de nos clients ?',
@@ -82,7 +82,7 @@ export const ileDeFrance: Location = {
     {
       question: 'Assurez-vous une astreinte pour un entrepôt qui tourne la nuit ?',
       answer:
-        'Non, l’abonnement ne comprend ni astreinte ni intervention garantie la nuit ou le week-end. Si votre exploitation exige une permanence, nous vous le disons dès le premier appel, pour que vous prévoyiez un autre dispositif.',
+        'Pas dans l’abonnement seul. Vous nous joignez en direct 7 jours sur 7, mais une permanence de nuit avec un délai d’intervention garanti se convient à part. Si votre exploitation l’exige, nous en parlons dès le premier appel.',
     },
     {
       question: 'Où sont hébergées nos données ?',

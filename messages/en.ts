@@ -17,7 +17,7 @@ export const en = {
     title: 'La Française du Logiciel · Custom software, web applications and audits',
     /** {price} is the monthly subscription, filled in from lib/offer. */
     description:
-      'A development team without hiring: {price} excl. VAT a month, unlimited requests delivered one at a time, no commitment. The code is yours.',
+      'Your company’s development team for {price} a month excl. VAT, with unlimited requests and no commitment.',
     /** Appended to every page title except the home page. */
     titleSuffix: ' · La Française du Logiciel',
   },
@@ -54,16 +54,16 @@ export const en = {
 
   home: {
     hero: {
-      headline: ['A development team.', 'Without hiring.'],
+      headline: ['Your company’s development team.'],
       lede: {
-        before: 'Two French founders',
-        after: ' build your business tools, your automations and your integrations. The code is yours.',
+        before: 'A French team',
+        after: ' builds and maintains your business tools, your automations and your integrations. The code is yours.',
       },
       flag: 'French flag',
       per: 'a month, excl. VAT',
-      terms: 'Unlimited requests, delivered one at a time. No commitment.',
+      terms: 'Unlimited requests and no commitment.',
       cta: 'Book a call',
-      more: 'See the offer',
+      more: 'The offer in detail',
     },
 
     /* The client is a French joinery and keeps its name; its software
@@ -170,27 +170,28 @@ export const en = {
           title: 'The code is yours',
           desc: 'Repository, documentation and access in your name, from the first delivery.',
         },
-        { title: 'Reviewed by a founder', desc: 'AI speeds things up. A founder signs off every delivery.' },
+        { title: 'Reviewed by an engineer', desc: 'AI speeds things up. An engineer signs off every delivery.' },
+        { title: 'Direct', desc: 'You talk to the people writing your code, seven days a week.' },
       ],
       alternatives: {
         title: 'A clearly bounded need?',
         from: 'from {price}',
         tax: 'excl. VAT',
         project: {
-          title: 'Fixed-price project',
-          desc: 'A closed scope, and a firm price set once it is scoped.',
+          title: 'Fixed-price business tool',
+          desc: 'One process in your business built from end to end at a firm price.',
           href: path('conseil', 'en'),
         },
         audit: {
           title: 'Audit of what you run',
-          desc: 'We read your code and your data, then put a figure on it: take it over, or rebuild.',
+          desc: 'A written report on your code and your data, and two costed routes: take it over, or rebuild.',
           href: path('audit', 'en'),
         },
       },
     },
 
     ownership: {
-      title: 'It all stays with you. Full stop.',
+      title: 'Everything we write belongs to you.',
       keys: [
         { key: 'code', text: 'The code lives in a repository in your name.' },
         { key: 'docs', text: 'The documentation explains every choice.' },
@@ -235,8 +236,8 @@ export const en = {
     },
 
     founders: {
-      title: 'Two founders review everything.',
-      lede: 'AI speeds up the work. It never ships anything without us. You talk to the people who build.',
+      title: 'You talk to the people who build.',
+      lede: 'A direct line to your engineers, seven days a week. AI speeds up the work. It never ships anything they have not reviewed.',
       /** Alt text of a portrait; {name} is the founder's name. */
       portraitAlt: 'Portrait of {name}',
       people: [
@@ -251,43 +252,54 @@ export const en = {
       write: 'Write to us',
       items: [
         {
-          question: 'What does unlimited mean?',
+          question: 'What can I ask for?',
           answer:
-            'You add as many requests as you like. We work through them one at a time, in the order of your priorities. How much ships in a month depends on the size of each request.',
+            'Anything to do with your software: a feature, a fix, an integration, an automation, a new tool. You add as many requests as you like and you rank them. We take the first, deliver it, then move to the next.',
         },
         {
-          question: 'Do I need a second slot?',
+          question: 'How many requests get done in a month?',
           answer:
-            'Only if two things have to move forward at the same time. A second slot costs the same, {price} a month excl. VAT.',
+            'That depends on their size. A fix takes hours, a module takes weeks. Before each request, we agree its scope and its steps with you.',
         },
         {
-          question: 'How long does a request take?',
-          answer: 'That depends on its size. Before we start, we agree the scope and the steps with you.',
+          question: 'What if two things are urgent at once?',
+          answer:
+            'You take a second slot at the same price, {price} a month excl. VAT. You drop it once the rush is over.',
         },
         {
-          question: 'What is not included?',
+          question: 'How do I reach you?',
           answer:
-            'Third-party costs (hosting, domains, licences, APIs), billed in your name. And on-call cover: we do not work nights or weekends.',
+            'Directly, with no ticket and no go-between. You write to or call the engineers working on your software, seven days a week. Only a contractually guaranteed response time is agreed separately.',
         },
         {
-          question: 'Can I pause?',
+          question: 'Does AI work on my software?',
           answer:
-            'With several slots, yes: one slot, for a month. With a single slot, you stop and start again whenever you like. A month once started is due.',
+            'Yes, and that is what makes this price possible. It drafts, our engineers design, review and test. No delivery goes out until an engineer has signed it off.',
         },
         {
-          question: 'Can you take over existing software?',
+          question: 'We already have software. Will you take it over?',
           answer:
-            'Yes, with no forced rewrite. On the first call we look at your repository and tell you whether we will take it on.',
+            'Yes. We read your code on the first call and tell you whether we will take it on as it is. When the question is whether to keep it or rebuild it, the audit answers in writing, with both routes costed.',
         },
         {
-          question: 'There are two of you. What if you disappear?',
+          question: 'What do I still pay for?',
           answer:
-            'Everything is with you from the start: widely used standards, and documentation written so that another team can pick it up.',
+            'Third-party costs: hosting, domain names, licences, APIs. The providers bill you directly, in your name.',
         },
         {
-          question: 'You are just starting out. Why trust you?',
+          question: 'How do I stop, or pause?',
           answer:
-            'All you risk is a month. If the work does not suit you, you stop, and you keep everything that has been delivered.',
+            'You stop whenever you like, with no notice and no fees, and you start again the same way. A month once started is due. With several slots, you can suspend one for a month.',
+        },
+        {
+          question: 'What if I want to leave with my software?',
+          answer:
+            'You already have it. The repository has been in your name since the first delivery, with the documentation and the access. Another team can carry on without asking us for anything.',
+        },
+        {
+          question: 'Subscription or fixed price?',
+          answer:
+            'The subscription, when your software has to keep changing. The fixed price, when the need fits in one process and you want a firm figure before we start.',
         },
       ],
     },
@@ -301,27 +313,27 @@ export const en = {
   approach: {
     title: 'How we work.',
     intro:
-      'Four stages, a few weeks per project. You watch the product take shape week by week, and you stay in control from start to finish.',
+      'A queue of requests, one delivery after another. You watch your software move forward continuously, and you decide the order.',
     steps: [
       {
         num: '01',
-        title: 'Understand',
-        desc: 'We spend time inside your business before writing a line of code. Every so often we talk you out of half of what you had in mind.',
+        title: 'You ask',
+        desc: 'A few lines are enough. We come back with the questions that are missing, then with a scope and its steps. Every so often we talk you out of half of what you had in mind.',
       },
       {
         num: '02',
-        title: 'Design',
-        desc: 'Boring technical choices, written down, built on open standards. Nothing another team could not pick up after us.',
+        title: 'You rank',
+        desc: 'The queue is yours. We work on the request at the top. When your priorities change, you change the order, and nothing gets renegotiated.',
       },
       {
         num: '03',
-        title: 'Ship',
-        desc: 'Something you can genuinely use within weeks, then short iterations. No six-month black box.',
+        title: 'We deliver',
+        desc: 'One request at a time, all the way through: designed, written, reviewed by an engineer, tested, put live. You approve it, and the next one starts.',
       },
       {
         num: '04',
-        title: 'Hand over',
-        desc: 'The code and the documentation are yours. If you would rather carry on without us, we sign over full control of the technical accounts and run the handover.',
+        title: 'It all stays with you',
+        desc: 'Every delivery lands in your repository, with its documentation. If you would rather carry on without us, we sign over full control of the technical accounts and run the handover.',
       },
     ],
   },
@@ -354,10 +366,10 @@ export const en = {
   contact: {
     title: 'Tell us what brings you here.',
     intro:
-      'A specific project, an idea that is still vague, or something you already run and want an outside opinion on. The first conversation commits you to nothing, and you will be talking to one of the two founders.',
+      'A specific project, an idea that is still vague, or something you already run and want an outside opinion on. The first conversation commits you to nothing, and you talk directly to the people who build.',
     email: 'contact@francaisedulogiciel.fr',
     write: 'Write to us',
-    responseTime: 'We reply within 24 working hours',
+    responseTime: 'We reply within 24 hours, seven days a week',
     closing: {
       title: 'Let’s talk.',
       lead: 'A free hour with Vincent, by phone or video call.',
@@ -369,7 +381,7 @@ export const en = {
     conseil: {
       metaTitle: 'Custom software development',
       metaDescription:
-        'Custom software, web applications and automation built to fit, delivered with the code, the documentation and a full handover where you need one.',
+        'Custom software, web applications and automation at a firm price: one process from end to end, delivered with the code and the documentation.',
       title: 'We build the tool your team is missing.',
       intro:
         'Custom business software is only useful if your team opens it every morning without thinking about it. That is the only test we are interested in.',
@@ -395,23 +407,23 @@ export const en = {
         ],
       },
       how: {
-        title: 'How a project starts',
+        title: 'The fixed price',
         items: [
           {
-            title: 'A first conversation',
-            desc: 'An hour on the phone or at your offices, to understand what you do and where you are stuck. Free, and with no strings attached.',
+            title: 'One process, from end to end',
+            desc: 'The fixed price covers one process in your business, from its first step to its last: from quote to invoice, or from order to delivery. It includes the screens, your business rules and bringing your existing data across, spreadsheets included.',
           },
           {
-            title: 'A written proposal',
-            desc: 'Scope, timeline, firm price. Plus the list of what we have deliberately left out of the first version: projects fail when nobody dares cut the scope.',
-          },
-          {
-            title: 'Audit',
-            desc: 'The real state of the code, the infrastructure and the data. What is about to break, what is expensive to maintain, what can stay as it is. You get a report you can actually read, an estimate for putting things right, and a costed comparison between keeping and rebuilding.',
+            title: 'A firm price, in writing before we start',
+            desc: 'After a free hour of conversation, you get a proposal: scope, date, price. Plus the list of what we are leaving out of the first version. Projects fail when nobody dares cut the scope.',
           },
           {
             title: 'Regular releases',
             desc: 'You test something usable very early, then every two weeks. Whatever nobody uses gets dropped along the way.',
+          },
+          {
+            title: 'Once it is live',
+            desc: 'You carry on alone, with another team, or with our subscription to keep the tool moving. In all three cases, the code is with you.',
           },
         ],
       },
@@ -437,7 +449,7 @@ export const en = {
       areas: {
         title: 'Where we work',
         intro:
-          'A remote team, one founder in Strasbourg, the other near Paris: we travel wherever the project needs us.',
+          'A team in Strasbourg and near Paris, working remotely with clients across France. We travel wherever the project needs us.',
       },
       sectors: {
         title: 'For which trades',
@@ -534,11 +546,11 @@ export const en = {
     methode: {
       metaTitle: 'Our software development method',
       metaDescription:
-        'Four stages, a release every two weeks, and a project you can take over at any point.',
+        'How a request becomes a delivery: your queue, your order, one request at a time, and software you can take over at any point.',
       title: 'How we work.',
       intro:
-        'Four stages, a few weeks per project. From scoping to delivery, you watch the software take shape week by week, and you stay in control from start to finish.',
-      stepsTitle: 'The four stages',
+        'A queue of requests, one delivery after another. You watch your software move forward continuously, and you decide the order.',
+      stepsTitle: 'The path of a request',
       refusals: {
         title: 'What we will not do',
         items: [
@@ -612,7 +624,7 @@ export const en = {
       europe: {
         title: 'Where Europe holds its own',
         paragraphs: [
-          'Hosting is the clearest case. This site runs on Scaleway in Paris, under European law, and we are building Tensel to make that choice as easy as deploying with an American giant.',
+          'Hosting is the clearest case. Several French hosts hold their own for most applications, and we are building Tensel to make that choice as easy as deploying with an American giant.',
           'In other areas the gap is still real. We will never recommend a worse tool purely because it is European: the choice is compared, explained, and fitted to your situation.',
         ],
         link: 'Discover Tensel',
@@ -647,7 +659,7 @@ export const en = {
     contact: {
       metaTitle: 'Contact',
       metaDescription:
-        'Write to us about a project, about software you already run, or just to ask a question. We reply within 24 working hours.',
+        'Write to us about a project, about software you already run, or just to ask a question. We reply within 24 hours, seven days a week.',
       helpTitle: 'What helps us to know',
       helpItems: [
         'What your company does, in a sentence.',
@@ -665,7 +677,7 @@ export const en = {
         messagePlaceholder: 'What you do, where you are stuck, what you want to build.',
         submit: 'Send message',
         sending: 'Sending…',
-        success: 'Message sent. We will reply within 24 working hours.',
+        success: 'Message sent. We will reply within 24 hours, seven days a week.',
         error: 'That did not send. Write to us directly at the address below.',
         hint: 'We use your message to reply to you, and for nothing else.',
         directLabel: 'Or write to us directly',
@@ -700,11 +712,10 @@ export const en = {
       host: {
         title: 'Host',
         entries: [
-          { label: 'Host', value: 'Scaleway, société par actions simplifiée' },
-          { label: 'Share capital', value: '€142,050' },
-          { label: 'Registered office', value: '8 rue de la Ville-l’Évêque, 75008 Paris, France' },
-          { label: 'Trade register', value: 'Paris 433 115 904' },
-          { label: 'Website', value: 'scaleway.com' },
+          { label: 'Host', value: 'Vercel Inc.' },
+          { label: 'Address', value: '440 N Barranca Avenue #4133, Covina, CA 91723, United States' },
+          { label: 'Contact', value: 'privacy@vercel.com' },
+          { label: 'Website', value: 'vercel.com' },
         ],
       },
       ip: {
@@ -742,7 +753,8 @@ export const en = {
         {
           title: 'Where that data sits',
           paragraphs: [
-            'The site is hosted by Scaleway, in France, and messages from the form reach us through its email relay, also in France. Our mailboxes are in Europe, with a provider under European law. Nothing is transferred outside the European Union.',
+            'The site is hosted by Vercel Inc., an American company, and its pages are served from Paris. Like any host, Vercel receives your IP address in order to answer you, and keeps technical logs. That data may be processed in the United States. Vercel is certified under the EU-U.S. Data Privacy Framework and commits to standard contractual clauses.',
+            'Messages from the form reach us through Scaleway’s email relay, in France. Our mailboxes are in Europe, with a provider under European law.',
           ],
         },
         {
@@ -782,7 +794,10 @@ export const en = {
         label: 'Subscription',
         value: '{price} per month before VAT. Unlimited requests, handled one at a time, no commitment.',
       },
-      project: { label: 'Fixed-price project', value: 'From {price} before VAT, price set after scoping.' },
+      project: {
+        label: 'Fixed-price business tool',
+        value: 'From {price} before VAT. One process from end to end, firm price in writing before we start.',
+      },
       audit: { label: 'Audit of what you run', value: 'From {price} before VAT.' },
       code: { label: 'The code', value: 'Yours, in a repository in your name, documentation included.' },
     },
@@ -801,6 +816,20 @@ export const en = {
         'Custom business software for construction, manufacturing, wholesale, training, accounting and law firms, and real estate. Code and documentation handed over.',
       intro:
         'The trades we build for most often. Yours is not listed? The method is the same: we start from the way you work.',
+    },
+  },
+
+  /** Chrome around the comparison pages of content/comparisons/. French-only
+      today, like the industry pages. */
+  comparisons: {
+    also: 'Compare also',
+    index: {
+      metaTitle: 'Agency, freelancer, consultancy or hire: compare with the subscription',
+      title: 'Compare.',
+      description:
+        'The development subscription set against a web agency, a freelancer, a day-rate consultancy and a hire: price, lead time, commitment, ownership of the code.',
+      intro:
+        'There are other ways to get software built. We know them, and some will suit you better than we do. Here is when.',
     },
   },
 
@@ -843,7 +872,7 @@ export const en = {
   },
 
   footer: {
-    tagline: 'A development team, without hiring. The code is yours.',
+    tagline: 'Your company’s development team.',
     madeIn: 'Made in France',
     flag: 'French flag',
     columns: [
@@ -878,6 +907,7 @@ export const en = {
     ],
     byRegion: 'By region',
     byTrade: 'By trade',
+    byAlternative: 'Compare',
     /** {year} is replaced at render time. */
     copyright: '© {year} La Française du Logiciel. All rights reserved.',
     legal: 'Legal notice',

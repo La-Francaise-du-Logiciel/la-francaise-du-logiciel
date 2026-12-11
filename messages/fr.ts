@@ -18,7 +18,7 @@ export const fr = {
     title: 'La Française du Logiciel · Logiciels métier, applications web et audit',
     /** {price} is the monthly subscription, filled in from lib/offer. */
     description:
-      'Une équipe de développement sans recruter : {price} HT par mois, demandes illimitées livrées une à une, sans engagement. Le code est à vous.',
+      'L’équipe de développement de votre entreprise pour {price} HT par mois, avec des demandes illimitées et sans engagement.',
     /** Appended to every page title except the home page. */
     titleSuffix: ' · La Française du Logiciel',
   },
@@ -57,24 +57,24 @@ export const fr = {
   },
 
   /**
-   * The home page. Two-beat headlines addressed to « vous », ending with a
+   * The home page. One-sentence headlines addressed to « vous », ending with a
    * period. Prices are not written here: `{price}` is filled from
    * lib/offer.ts, so a price change is one edit.
    */
   home: {
     hero: {
       /* Two display lines, one heading. */
-      headline: ['Une équipe de développement.', 'Sans recruter.'],
+      headline: ['L’équipe de développement de votre entreprise.'],
       /* The flag sits between the two halves of the sentence. */
       lede: {
-        before: 'Deux fondateurs français',
-        after: ' développent vos outils métier, vos automatisations et vos intégrations. Le code est à vous.',
+        before: 'Une équipe française',
+        after: ' construit et fait évoluer vos outils métier, vos automatisations et vos intégrations. Le code est à vous.',
       },
       flag: 'drapeau français',
       per: 'HT par mois',
-      terms: 'Demandes illimitées, livrées une à une. Sans engagement.',
+      terms: 'Demandes illimitées et sans engagement.',
       cta: 'Réserver un appel',
-      more: 'Voir l’offre',
+      more: 'Le détail de l’offre',
     },
 
     /**
@@ -186,7 +186,8 @@ export const fr = {
           title: 'Le code est à vous',
           desc: 'Dépôt, documentation et accès à votre nom, dès la première livraison.',
         },
-        { title: 'Relu par un fondateur', desc: 'L’IA accélère. Un fondateur valide chaque livraison.' },
+        { title: 'Relu par un ingénieur', desc: 'L’IA accélère. Un ingénieur valide chaque livraison.' },
+        { title: 'En direct', desc: 'Vous parlez à ceux qui écrivent votre code, 7 jours sur 7.' },
       ],
       alternatives: {
         title: 'Un besoin bien fermé ?',
@@ -194,20 +195,20 @@ export const fr = {
         from: 'dès {price}',
         tax: 'HT',
         project: {
-          title: 'Projet au forfait',
-          desc: 'Un périmètre fermé, un prix ferme fixé après cadrage.',
+          title: 'Outil métier au forfait',
+          desc: 'Un processus de votre entreprise développé de bout en bout à prix ferme.',
           href: path('conseil', 'fr'),
         },
         audit: {
           title: 'Audit de l’existant',
-          desc: 'Nous lisons votre code et vos données, puis nous chiffrons : reprendre ou refaire.',
+          desc: 'Un rapport écrit sur votre code et vos données, et deux chiffrages : reprendre ou refaire.',
           href: path('audit', 'fr'),
         },
       },
     },
 
     ownership: {
-      title: 'Tout est chez vous. Point.',
+      title: 'Tout ce que nous écrivons vous appartient.',
       /* `key` ties each sentence to the moment the repository shows it. */
       keys: [
         { key: 'code', text: 'Le code vit dans un dépôt à votre nom.' },
@@ -254,8 +255,8 @@ export const fr = {
     },
 
     founders: {
-      title: 'Deux fondateurs relisent tout.',
-      lede: 'L’IA accélère la production. Elle ne livre jamais sans nous. Vous parlez à ceux qui construisent.',
+      title: 'Vous parlez à ceux qui construisent.',
+      lede: 'Une ligne directe avec vos ingénieurs, 7 jours sur 7. L’IA accélère la production. Elle ne livre jamais sans leur relecture.',
       /* `portrait` is a path under public/, or '' for the card without a
          photograph. */
       /** Alt text of a portrait; {name} is the founder's name. */
@@ -275,43 +276,54 @@ export const fr = {
       write: 'Écrivez-nous',
       items: [
         {
-          question: 'Illimité, ça veut dire quoi ?',
+          question: 'Qu’est-ce que je peux demander ?',
           answer:
-            'Vous ajoutez autant de demandes que vous voulez. Nous les traitons une à la fois, dans l’ordre de vos priorités. Le volume livré dans le mois dépend de la taille de chaque demande.',
+            'Tout ce qui touche à vos logiciels : une fonction, une correction, une intégration, une automatisation, un nouvel outil. Vous ajoutez vos demandes sans limite et vous les classez. Nous prenons la première, nous la livrons, puis nous passons à la suivante.',
         },
         {
-          question: 'Faut-il un deuxième créneau ?',
+          question: 'Combien de demandes passent en un mois ?',
           answer:
-            'Seulement si deux sujets doivent avancer en même temps. Un second créneau coûte le même prix, {price} HT par mois.',
+            'Cela dépend de leur taille. Une correction se compte en heures, un module en semaines. Avant chaque demande, nous fixons avec vous son périmètre et ses étapes.',
         },
         {
-          question: 'Combien de temps prend une demande ?',
-          answer: 'Cela dépend de sa taille. Avant de commencer, nous fixons avec vous le périmètre et les étapes.',
+          question: 'Et si deux sujets pressent en même temps ?',
+          answer:
+            'Vous prenez un second créneau, au même prix, {price} HT par mois. Vous l’arrêtez quand le pic est passé.',
         },
         {
-          question: 'Qu’est-ce qui n’est pas inclus ?',
+          question: 'Comment vous joindre ?',
           answer:
-            'Les frais de tiers (hébergement, domaines, licences, API), facturés à votre nom. Et l’astreinte : nous ne travaillons ni la nuit ni le week-end.',
+            'En direct, sans ticket ni intermédiaire. Vous écrivez ou vous appelez les ingénieurs qui travaillent sur votre logiciel, 7 jours sur 7. Seul un délai d’intervention garanti par contrat se convient à part.',
         },
         {
-          question: 'Puis-je mettre en pause ?',
+          question: 'L’IA travaille-t-elle sur mon logiciel ?',
           answer:
-            'Avec plusieurs créneaux, oui, un créneau pour un mois. Avec un seul, vous arrêtez et vous reprenez quand vous voulez. Le mois commencé reste dû.',
+            'Oui, et c’est ce qui rend ce prix possible. Elle rédige, nos ingénieurs conçoivent, relisent et testent. Aucune livraison ne part sans la validation d’un ingénieur.',
         },
         {
-          question: 'Vous pouvez reprendre un logiciel existant ?',
+          question: 'Nous avons déjà un logiciel. Vous le reprenez ?',
           answer:
-            'Oui, sans réécriture imposée. Pendant le premier appel, nous regardons votre dépôt et nous vous disons si nous le reprenons.',
+            'Oui. Nous lisons votre code pendant le premier appel et nous vous disons si nous le reprenons tel quel. Quand il faut trancher entre reprendre et refaire, l’audit répond par écrit, avec les deux chiffrages.',
         },
         {
-          question: 'Vous êtes deux. Et si vous disparaissez ?',
+          question: 'Qu’est-ce qui reste à ma charge ?',
           answer:
-            'Tout est chez vous dès le départ : des standards répandus et une documentation écrite pour qu’une autre équipe puisse reprendre.',
+            'Les frais de tiers : hébergement, noms de domaine, licences, API. Les fournisseurs vous les facturent directement, à votre nom.',
         },
         {
-          question: 'Vous démarrez. Pourquoi vous faire confiance ?',
+          question: 'Comment arrêter, ou faire une pause ?',
           answer:
-            'Vous ne risquez qu’un mois. Si le travail ne vous convient pas, vous arrêtez et vous gardez tout ce qui a été livré.',
+            'Vous arrêtez quand vous voulez, sans préavis ni frais, et vous reprenez de la même façon. Le mois commencé reste dû. Avec plusieurs créneaux, vous pouvez en suspendre un pour un mois.',
+        },
+        {
+          question: 'Et si je veux partir avec mon logiciel ?',
+          answer:
+            'Vous l’avez déjà. Le dépôt est à votre nom depuis la première livraison, avec la documentation et les accès. Une autre équipe peut prendre la suite sans nous demander quoi que ce soit.',
+        },
+        {
+          question: 'Abonnement ou forfait ?',
+          answer:
+            'L’abonnement, quand votre logiciel doit évoluer en continu. Le forfait, quand le besoin tient en un processus et que vous voulez un prix ferme avant de commencer.',
         },
       ],
     },
@@ -327,27 +339,27 @@ export const fr = {
   approach: {
     title: 'Comment nous travaillons.',
     intro:
-      'Quatre étapes, quelques semaines par projet. Vous voyez le produit avancer en continu et vous gardez la main du début à la fin.',
+      'Une file de demandes, une livraison après l’autre. Vous voyez votre logiciel avancer en continu et vous décidez de l’ordre.',
     steps: [
       {
         num: '01',
-        title: 'Comprendre',
-        desc: 'Nous passons du temps dans votre métier avant d’écrire la moindre ligne. Il arrive que nous vous déconseillions la moitié de ce que vous aviez imaginé.',
+        title: 'Vous demandez',
+        desc: 'Quelques lignes suffisent. Nous revenons vers vous avec les questions qui manquent, puis avec un périmètre et des étapes. Il arrive que nous vous déconseillions la moitié de ce que vous aviez imaginé.',
       },
       {
         num: '02',
-        title: 'Concevoir',
-        desc: 'Des choix techniques ennuyeux, documentés, sur des standards ouverts. Rien qu’une autre équipe ne puisse reprendre après nous.',
+        title: 'Vous classez',
+        desc: 'La file est la vôtre. Nous traitons la demande qui est en tête. Quand vos priorités changent, vous changez l’ordre, sans rien renégocier.',
       },
       {
         num: '03',
-        title: 'Livrer',
-        desc: 'Une première version utilisable en quelques semaines, puis des itérations courtes. Pas de tunnel de six mois.',
+        title: 'Nous livrons',
+        desc: 'Une demande à la fois, jusqu’au bout : conçue, écrite, relue par un ingénieur, testée, mise en ligne. Vous validez, et la suivante démarre.',
       },
       {
         num: '04',
-        title: 'Vous passer la main',
-        desc: 'Le code et la documentation vous sont livrés. Si vous voulez continuer sans nous, nous vous transférons le contrôle complet des comptes techniques et organisons la passation.',
+        title: 'Tout reste chez vous',
+        desc: 'Chaque livraison arrive dans votre dépôt, avec sa documentation. Si vous voulez continuer sans nous, nous vous transférons le contrôle complet des comptes techniques et organisons la passation.',
       },
     ],
   },
@@ -382,10 +394,10 @@ export const fr = {
   contact: {
     title: 'Dites-nous ce qui vous amène.',
     intro:
-      'Un projet précis, une idée encore floue, ou un existant sur lequel vous voulez un avis extérieur. Le premier échange ne vous engage à rien, et vous parlerez directement à l’un des deux fondateurs.',
+      'Un projet précis, une idée encore floue, ou un existant sur lequel vous voulez un avis extérieur. Le premier échange ne vous engage à rien, et vous parlez directement à ceux qui construisent.',
     email: 'contact@francaisedulogiciel.fr',
     write: 'Nous écrire',
-    responseTime: 'Réponse sous 24 heures ouvrées',
+    responseTime: 'Réponse sous 24 heures, 7 jours sur 7',
     /* The close of the home page and of every page that ends on a call:
        the thin capitals fill the column. */
     closing: {
@@ -399,7 +411,7 @@ export const fr = {
     conseil: {
       metaTitle: 'Développement de logiciel sur mesure',
       metaDescription:
-        'Logiciels métier, applications web et automatisations construits sur mesure, livrés avec le code, la documentation et une passation complète si nécessaire.',
+        'Logiciels métier, applications web et automatisations sur mesure, à prix ferme : un processus de bout en bout, livré avec le code et la documentation.',
       title: 'Nous construisons l’outil qui manque à votre équipe.',
       intro:
         'Un logiciel métier sur mesure n’est utile que si vos équipes l’ouvrent tous les matins sans y penser. C’est le seul critère qui nous intéresse.',
@@ -425,23 +437,23 @@ export const fr = {
         ],
       },
       how: {
-        title: 'Comment un projet démarre',
+        title: 'Le forfait',
         items: [
           {
-            title: 'Un premier échange',
-            desc: 'Une heure au téléphone ou chez vous, pour comprendre ce que vous faites et ce qui vous coince. Gratuit, et sans engagement.',
+            title: 'Un processus, de bout en bout',
+            desc: 'Le forfait couvre un processus de votre entreprise, du premier geste au dernier : du devis à la facture, ou de la commande à la livraison. Il comprend ses écrans, vos règles de gestion et la reprise de vos données, tableur compris.',
           },
           {
-            title: 'Une proposition écrite',
-            desc: 'Périmètre, délai, prix ferme. Et la liste de ce que nous avons décidé de laisser de côté pour la première version : un projet qui échoue est presque toujours un projet dont personne n’a osé réduire le périmètre.',
-          },
-          {
-            title: 'Audit',
-            desc: 'L’état réel du code, de l’infrastructure et des données. Ce qui menace de casser, ce qui coûte cher à maintenir, ce qui peut être conservé. Vous repartez avec un rapport lisible, une estimation du coût de remise à niveau, et une comparaison chiffrée entre reprendre et refaire.',
+            title: 'Un prix ferme, écrit avant de commencer',
+            desc: 'Après une heure d’échange, offerte, vous recevez une proposition : périmètre, date, prix. Et la liste de ce que nous laissons de côté pour la première version. Un projet qui échoue est presque toujours un projet dont personne n’a osé réduire le périmètre.',
           },
           {
             title: 'Des livraisons régulières',
             desc: 'Vous testez une version utilisable très tôt, puis toutes les deux semaines. Ce qui ne sert pas est abandonné en cours de route.',
+          },
+          {
+            title: 'Après la mise en service',
+            desc: 'Vous continuez seul, avec une autre équipe, ou avec notre abonnement pour faire évoluer l’outil. Dans les trois cas, le code est chez vous.',
           },
         ],
       },
@@ -467,7 +479,7 @@ export const fr = {
       areas: {
         title: 'Où nous intervenons',
         intro:
-          'Une équipe à distance, un fondateur à Strasbourg, l’autre en région parisienne : nous nous déplaçons là où le projet le demande.',
+          'Une équipe à Strasbourg et en région parisienne, qui travaille à distance avec toute la France. Nous nous déplaçons là où le projet le demande.',
       },
       sectors: {
         title: 'Pour quels métiers',
@@ -564,11 +576,11 @@ export const fr = {
     methode: {
       metaTitle: 'Notre méthode de développement logiciel',
       metaDescription:
-        'Quatre étapes, des livraisons toutes les deux semaines, et un projet que vous pouvez reprendre à tout moment.',
+        'Comment une demande devient une livraison : votre file, votre ordre, une demande à la fois, et un logiciel que vous pouvez reprendre à tout moment.',
       title: 'Comment nous travaillons.',
       intro:
-        'Quatre étapes, quelques semaines par projet. Du cadrage à la livraison, vous voyez le logiciel avancer en continu et vous gardez la main du début à la fin.',
-      stepsTitle: 'Les quatre étapes',
+        'Une file de demandes, une livraison après l’autre. Vous voyez votre logiciel avancer en continu et vous décidez de l’ordre.',
+      stepsTitle: 'Le parcours d’une demande',
       refusals: {
         title: 'Ce que nous ne faisons pas',
         items: [
@@ -642,7 +654,7 @@ export const fr = {
       europe: {
         title: 'Où l’Europe tient la comparaison',
         paragraphs: [
-          'L’hébergement est le cas le plus net. Ce site est hébergé chez Scaleway, à Paris, sous droit européen, et nous construisons Tensel pour rendre ce choix aussi simple qu’un déploiement chez un géant américain.',
+          'L’hébergement est le cas le plus net. Plusieurs hébergeurs français tiennent la comparaison pour la plupart des applications, et nous construisons Tensel pour rendre ce choix aussi simple qu’un déploiement chez un géant américain.',
           'Sur d’autres segments, l’écart existe encore. Nous ne vous recommanderons jamais un outil moins bon au seul motif qu’il est européen : le choix est comparé, expliqué et adapté à votre contexte.',
         ],
         link: 'Découvrir Tensel',
@@ -677,7 +689,7 @@ export const fr = {
     contact: {
       metaTitle: 'Contact',
       metaDescription:
-        'Écrivez-nous pour parler de votre projet, d’un logiciel existant ou simplement poser une question. Réponse sous 24 heures ouvrées.',
+        'Écrivez-nous pour parler de votre projet, d’un logiciel existant ou simplement poser une question. Réponse sous 24 heures, 7 jours sur 7.',
       helpTitle: 'Ce qu’il est utile de nous dire',
       helpItems: [
         'Ce que fait votre entreprise, en une phrase.',
@@ -696,7 +708,7 @@ export const fr = {
         messagePlaceholder: 'Ce que vous faites, ce qui vous coince, ce que vous voulez construire.',
         submit: 'Envoyer le message',
         sending: 'Envoi en cours…',
-        success: 'Message envoyé. Nous vous répondons sous 24 heures ouvrées.',
+        success: 'Message envoyé. Nous vous répondons sous 24 heures, 7 jours sur 7.',
         error: 'L’envoi a échoué. Écrivez-nous directement à l’adresse ci-dessous.',
         hint: 'Votre message est utilisé uniquement pour vous répondre.',
         directLabel: 'Ou écrivez-nous directement',
@@ -728,11 +740,10 @@ export const fr = {
       host: {
         title: 'Hébergeur',
         entries: [
-          { label: 'Hébergeur', value: 'Scaleway, société par actions simplifiée' },
-          { label: 'Capital social', value: '142 050 €' },
-          { label: 'Siège', value: '8 rue de la Ville-l’Évêque, 75008 Paris, France' },
-          { label: 'RCS', value: 'Paris 433 115 904' },
-          { label: 'Site', value: 'scaleway.com' },
+          { label: 'Hébergeur', value: 'Vercel Inc.' },
+          { label: 'Adresse', value: '440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis' },
+          { label: 'Contact', value: 'privacy@vercel.com' },
+          { label: 'Site', value: 'vercel.com' },
         ],
       },
       ip: {
@@ -770,7 +781,8 @@ export const fr = {
         {
           title: 'Où sont hébergées ces données',
           paragraphs: [
-            'Le site est hébergé par Scaleway, en France, et les messages du formulaire nous parviennent par son relais e-mail, en France également. Nos e-mails sont hébergés en Europe, chez un prestataire soumis au droit européen. Aucune donnée n’est transférée hors de l’Union européenne.',
+            'Le site est hébergé par Vercel Inc., une société américaine, et ses pages sont servies depuis Paris. Comme tout hébergeur, Vercel reçoit votre adresse IP pour vous répondre et tient des journaux techniques. Ces données peuvent être traitées aux États-Unis. Vercel adhère au cadre de protection des données conclu entre l’Union européenne et les États-Unis, et s’engage par des clauses contractuelles types.',
+            'Les messages du formulaire nous parviennent par le relais e-mail de Scaleway, en France. Nos e-mails sont hébergés en Europe, chez un prestataire soumis au droit européen.',
           ],
         },
         {
@@ -817,7 +829,10 @@ export const fr = {
         label: 'L’abonnement',
         value: '{price} HT par mois. Demandes illimitées, traitées une à une, sans engagement.',
       },
-      project: { label: 'Projet au forfait', value: 'Dès {price} HT, prix ferme fixé après cadrage.' },
+      project: {
+        label: 'Outil métier au forfait',
+        value: 'Dès {price} HT. Un processus de bout en bout, prix ferme écrit avant de commencer.',
+      },
       audit: { label: 'Audit de l’existant', value: 'Dès {price} HT.' },
       code: { label: 'Le code', value: 'À vous, dans un dépôt à votre nom, documentation comprise.' },
     },
@@ -837,6 +852,22 @@ export const fr = {
         'Logiciel métier sur mesure pour le BTP, l’industrie, le négoce, la formation, les cabinets comptables et juridiques, l’immobilier. Code et documentation livrés.',
       intro:
         'Les métiers pour lesquels nous construisons le plus souvent. Le vôtre n’y figure pas ? La méthode ne change pas : nous partons de votre façon de travailler.',
+    },
+  },
+
+  /**
+   * Chrome around the comparison pages of content/comparisons/: the
+   * subscription set against one other way of getting software built.
+   */
+  comparisons: {
+    also: 'Comparer aussi',
+    index: {
+      metaTitle: 'Agence, freelance, ESN ou recrutement : comparer avec l’abonnement',
+      title: 'Comparer.',
+      description:
+        'L’abonnement de développement comparé à une agence web, un freelance, une ESN en régie et un recrutement : prix, délais, engagement, propriété du code.',
+      intro:
+        'Vous avez d’autres moyens de faire développer un logiciel. Nous les connaissons, et certains vous conviendront mieux que nous. Voici quand.',
     },
   },
 
@@ -879,7 +910,7 @@ export const fr = {
   },
 
   footer: {
-    tagline: 'Une équipe de développement, sans recruter. Le code est à vous.',
+    tagline: 'L’équipe de développement de votre entreprise.',
     madeIn: 'Fait en France',
     flag: 'drapeau français',
     columns: [
@@ -916,6 +947,7 @@ export const fr = {
     /** Headings of the landing-page lists; each links to its index. */
     byRegion: 'Par région',
     byTrade: 'Par métier',
+    byAlternative: 'Comparer',
     /** {year} is replaced at render time. */
     copyright: '© {year} La Française du Logiciel. Tous droits réservés.',
     legal: 'Mentions légales',

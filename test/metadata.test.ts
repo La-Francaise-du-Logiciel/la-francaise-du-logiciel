@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ARTICLES } from '@/content/articles'
 import { LOCATIONS } from '@/content/locations'
+import { COMPARISONS } from '@/content/comparisons'
 import { SECTORS } from '@/content/sectors'
 import { articlePath, articlesIndexPath } from '@/lib/articles'
 import { locales } from '@/lib/i18n'
@@ -12,10 +13,13 @@ import {
   locationsIndexMetadata,
   notFoundHead,
   pageMetadata,
+  comparisonMetadata,
+  comparisonsIndexMetadata,
   sectorMetadata,
   sectorsIndexMetadata,
   type Metadata,
 } from '@/lib/metadata'
+import { comparisonPath, comparisonsIndexPath } from '@/lib/comparisons'
 import { sectorPath, sectorsIndexPath } from '@/lib/sectors'
 
 /** Every page that exists in French only, with the path it lives at. */
@@ -23,6 +27,7 @@ const frenchOnly: { name: string; metadata: Metadata; path: string }[] = [
   { name: 'articles', metadata: articlesIndexMetadata('fr'), path: articlesIndexPath('fr') },
   { name: 'logiciel-sur-mesure', metadata: locationsIndexMetadata('fr'), path: locationsIndexPath('fr') },
   { name: 'logiciel-metier', metadata: sectorsIndexMetadata('fr'), path: sectorsIndexPath('fr') },
+  { name: 'comparer', metadata: comparisonsIndexMetadata('fr'), path: comparisonsIndexPath('fr') },
   ...ARTICLES.filter((article) => !article.alternates).map((article) => ({
     name: article.slug,
     metadata: articleMetadata(article),
@@ -30,11 +35,16 @@ const frenchOnly: { name: string; metadata: Metadata; path: string }[] = [
   })),
   ...LOCATIONS.map((location) => ({ name: location.slug, metadata: locationMetadata(location), path: locationPath(location) })),
   ...SECTORS.map((sector) => ({ name: sector.slug, metadata: sectorMetadata(sector), path: sectorPath(sector) })),
+  ...COMPARISONS.map((comparison) => ({
+    name: comparison.slug,
+    metadata: comparisonMetadata(comparison),
+    path: comparisonPath(comparison),
+  })),
 ]
 
 describe('hreflang on the pages that exist in one language', () => {
-  it('covers the fifteen French-only pages', () => {
-    expect(frenchOnly).toHaveLength(15)
+  it('covers the twenty French-only pages', () => {
+    expect(frenchOnly).toHaveLength(20)
   })
 
   it.each(frenchOnly)('names $name itself, as fr and as x-default, and no other language', ({ metadata, path }) => {

@@ -1,8 +1,10 @@
 import { articleBySlug, articlesFor } from '@/content/articles'
+import { comparisonBySlug, comparisonsFor } from '@/content/comparisons'
 import { locationBySlug, locationsFor } from '@/content/locations'
 import { sectorBySlug, sectorsFor } from '@/content/sectors'
 import { isLocale, rootLocale, type Locale } from '@/lib/i18n'
 import { articleDocument, articlesIndexDocument } from '@/lib/markdown/articles'
+import { comparisonDocument, comparisonsIndexDocument } from '@/lib/markdown/comparisons'
 import { documentFor, notFoundDocument } from '@/lib/markdown/documents'
 import { locationDocument, locationsIndexDocument } from '@/lib/markdown/locations'
 import { renderDocument, type MarkdownDocument } from '@/lib/markdown/render'
@@ -15,7 +17,7 @@ import { absoluteUrl } from '@/lib/site'
  * The page the middleware asks for when it decides an answer is markdown,
  * named the way the old route handlers were addressed: a public page id
  * (`audit`), a section index (`articles`, `logiciel-metier`,
- * `logiciel-sur-mesure`), or a section index plus a slug
+ * `logiciel-sur-mesure`, `comparer`), or a section index plus a slug
  * (`articles/<slug>`). Anything else — `_missing`, an unknown slug, an
  * index in a locale with nothing under it — is the markdown 404, which
  * lists the site.
@@ -62,6 +64,13 @@ function documentOf(locale: Locale, page: string): MarkdownDocument | null {
       }
       const sector = sectorBySlug(locale, slug)
       return sector ? sectorDocument(sector) : null
+    }
+    case 'comparer': {
+      if (slug === undefined) {
+        return comparisonsFor(locale).length ? comparisonsIndexDocument(locale) : null
+      }
+      const comparison = comparisonBySlug(locale, slug)
+      return comparison ? comparisonDocument(comparison) : null
     }
     default: {
       if (slug !== undefined) return null

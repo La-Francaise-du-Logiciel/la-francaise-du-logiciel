@@ -9,6 +9,7 @@ import {
 } from '@/lib/articles'
 import { getIntlTag, getMessages, locales, rootLocale, type Locale } from '@/lib/i18n'
 import { locationPath, locationsIndexPath, type Location } from '@/lib/locations'
+import { comparisonPath, comparisonsIndexPath, type Comparison } from '@/lib/comparisons'
 import { sectorPath, sectorsIndexPath, type Sector } from '@/lib/sectors'
 import { alternateLanguages, PAGES, type CataloguePageId, type PublicPageId } from '@/lib/routes'
 
@@ -222,7 +223,7 @@ export function articlesIndexMetadata(locale: Locale): Metadata {
 }
 
 /**
- * A landing page — a place or a métier: canonical, unique description,
+ * A landing page — a place, a métier or a comparison: canonical, unique description,
  * the `.md` variant, and an hreflang set that names the page alone, since
  * it exists only in the language of what it names.
  *
@@ -238,6 +239,15 @@ export function sectorMetadata(sector: Sector): Metadata {
   return landingMetadata(sector.locale, sector.metaTitle, sector.description, sectorPath(sector))
 }
 
+export function comparisonMetadata(comparison: Comparison): Metadata {
+  return landingMetadata(
+    comparison.locale,
+    comparison.metaTitle,
+    comparison.description,
+    comparisonPath(comparison),
+  )
+}
+
 /** The indexes of the landing pages, under the same rules. */
 export function locationsIndexMetadata(locale: Locale): Metadata {
   const t = getMessages(locale).locations.index
@@ -247,6 +257,11 @@ export function locationsIndexMetadata(locale: Locale): Metadata {
 export function sectorsIndexMetadata(locale: Locale): Metadata {
   const t = getMessages(locale).sectors.index
   return landingMetadata(locale, t.metaTitle, t.description, sectorsIndexPath(locale))
+}
+
+export function comparisonsIndexMetadata(locale: Locale): Metadata {
+  const t = getMessages(locale).comparisons.index
+  return landingMetadata(locale, t.metaTitle, t.description, comparisonsIndexPath(locale))
 }
 
 function landingMetadata(

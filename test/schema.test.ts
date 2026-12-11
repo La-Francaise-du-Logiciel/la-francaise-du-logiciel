@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ARTICLES } from '@/content/articles'
 import { LOCATIONS } from '@/content/locations'
+import { COMPARISONS } from '@/content/comparisons'
 import { SECTORS } from '@/content/sectors'
 import { authorOf, lastModifiedOf } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
@@ -14,6 +15,8 @@ import {
   locationsIndexGraph,
   organizationSchema,
   pageGraph,
+  comparisonGraph,
+  comparisonsIndexGraph,
   sectorGraph,
   sectorsIndexGraph,
   serializeGraph,
@@ -147,6 +150,7 @@ describe('the landing graphs', () => {
   const landings = [
     ...LOCATIONS.map((location) => ({ landing: location, graph: locationGraph(location) })),
     ...SECTORS.map((sector) => ({ landing: sector, graph: sectorGraph(sector) })),
+    ...COMPARISONS.map((comparison) => ({ landing: comparison, graph: comparisonGraph(comparison) })),
   ]
 
   it.each(landings)('walks home, the index, then $landing.slug', ({ landing, graph }) => {
@@ -198,6 +202,7 @@ describe('the landing indexes', () => {
   it.each([
     { name: 'locations', graph: locationsIndexGraph('fr'), count: LOCATIONS.length },
     { name: 'sectors', graph: sectorsIndexGraph('fr'), count: SECTORS.length },
+    { name: 'comparisons', graph: comparisonsIndexGraph('fr'), count: COMPARISONS.length },
   ])('lists every $name page', ({ graph, count }) => {
     const [page] = graph as Record<string, unknown>[]
     expect(page['@type']).toBe('CollectionPage')
@@ -214,6 +219,7 @@ describe('serializeGraph', () => {
       ...ARTICLES.flatMap((article) => articleGraph(article)),
       ...LOCATIONS.flatMap((location) => locationGraph(location)),
       ...SECTORS.flatMap((sector) => sectorGraph(sector)),
+      ...COMPARISONS.flatMap((comparison) => comparisonGraph(comparison)),
     ]
     const ids = new Set(graph.map((node) => node['@id'] as string))
     const referenced = JSON.stringify(graph).matchAll(/\{"@id":"([^"]+)"\}/g)

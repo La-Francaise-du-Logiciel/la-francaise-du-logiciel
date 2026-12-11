@@ -12,6 +12,7 @@ export const pourquoiNousLancons: Article = {
   description:
     'Une entreprise française de logiciel sur mesure, née d’une conviction : un outil de travail doit pouvoir se posséder. Voici d’où vient le projet.',
   published: '2026-09-05',
+  updated: '2026-12-11',
   sections: [
     {
       blocks: [
@@ -67,23 +68,23 @@ export const pourquoiNousLancons: Article = {
         {
           kind: 'prose',
           paragraphs: [
-            'Nous démarrons. Pas de logos clients à aligner, pas de chiffres à vendre, et nous préférons le dire nous-mêmes plutôt que de vous le laisser deviner. À la place, des engagements vérifiables dès le premier projet :',
+            'Voici des engagements que vous pouvez vérifier dès le premier mois :',
           ],
         },
         {
           kind: 'bullets',
           items: [
             'Un seul interlocuteur, du premier échange jusqu’à la livraison.',
-            'Une première réponse sous 24 heures ouvrées.',
+            'Une première réponse sous 24 heures, 7 jours sur 7.',
             '100 % du code et de la documentation livrés, sans rétention.',
-            'Les deux fondateurs directement impliqués dans chaque projet.',
+            'Un ingénieur qui relit chaque livraison avant qu’elle parte.',
           ],
         },
         {
           kind: 'prose',
           paragraphs: [
             'Ce site est à l’image du reste : pas de mesure d’audience, aucune ressource chargée depuis un serveur tiers, et chaque page se lit aussi en markdown pour les agents. Vous pouvez le vérifier depuis l’onglet réseau de votre navigateur.',
-            'Si vous avez un projet, un existant à examiner, ou simplement une question : [écrivez-nous](/contact). Le premier échange ne vous engage à rien, et vous parlerez à l’un des deux fondateurs.',
+            'Si vous avez un projet, un existant à examiner, ou simplement une question : [écrivez-nous](/contact). Le premier échange ne vous engage à rien, et vous parlez directement à ceux qui construisent.',
           ],
         },
       ],

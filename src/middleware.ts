@@ -2,6 +2,7 @@ import type { MiddlewareHandler } from 'astro'
 import { prefersMarkdown } from '@/lib/accept'
 import { ARTICLES_BASE } from '@/lib/articles'
 import { LOCATIONS_BASE } from '@/lib/locations'
+import { COMPARISONS_BASE } from '@/lib/comparisons'
 import { SECTORS_BASE } from '@/lib/sectors'
 import { isLocale, LOCALE_COOKIE, localeOf, negotiateLocale, rootLocale, type Locale } from '@/lib/locale'
 import { MARKDOWN_MISSING, markdownPage } from '@/lib/markdown/serve'
@@ -271,6 +272,7 @@ const CONTENT_SECTIONS: { bases: Record<string, string>; segment: string; index:
   { bases: ARTICLES_BASE, segment: 'articles', index: true },
   { bases: LOCATIONS_BASE, segment: 'logiciel-sur-mesure', index: true },
   { bases: SECTORS_BASE, segment: 'logiciel-metier', index: true },
+  { bases: COMPARISONS_BASE, segment: 'comparer', index: true },
 ]
 
 function sectionMarkdownFor(pathname: string): MarkdownRoute | null {

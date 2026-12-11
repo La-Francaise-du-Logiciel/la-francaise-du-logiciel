@@ -1,8 +1,10 @@
 ---
 import BrandBanner from '@/src/components/BrandBanner.astro'
 import Flag from '@/src/components/Flag.astro'
+import { comparisonsFor } from '@/content/comparisons'
 import { locationsFor } from '@/content/locations'
 import { sectorsFor } from '@/content/sectors'
+import { comparisonPath, comparisonsIndexPath } from '@/lib/comparisons'
 import { format, getMessages, type Locale } from '@/lib/i18n'
 import { locationPath, locationsIndexPath } from '@/lib/locations'
 import { path } from '@/lib/routes'
@@ -14,7 +16,7 @@ import { sectorPath, sectorsIndexPath } from '@/lib/sectors'
  * JavaScript, it simply follows the page.
  *
  * Every page links from here: the service pages, the company pages, and
- * the two families of landing pages under their index, which is their
+ * the three families of landing pages under their index, which is their
  * site-wide internal link.
  */
 interface Props {
@@ -34,6 +36,14 @@ const landings = [
     label: t.byTrade,
     href: sectorsIndexPath(locale),
     links: sectorsFor(locale).map((sector) => ({ label: sector.name, href: sectorPath(sector) })),
+  },
+  {
+    label: t.byAlternative,
+    href: comparisonsIndexPath(locale),
+    links: comparisonsFor(locale).map((comparison) => ({
+      label: comparison.name,
+      href: comparisonPath(comparison),
+    })),
   },
 ].filter((group) => group.links.length > 0)
 

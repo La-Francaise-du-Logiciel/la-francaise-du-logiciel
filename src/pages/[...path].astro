@@ -6,13 +6,17 @@ import ArticleView from '@/src/views/ArticleView.astro'
 import HomeView from '@/src/views/HomeView.astro'
 import LandingIndexView from '@/src/views/LandingIndexView.astro'
 import LandingView from '@/src/views/LandingView.astro'
+import { comparisonsFor } from '@/content/comparisons'
 import { locationsFor } from '@/content/locations'
 import { sectorsFor } from '@/content/sectors'
+import { comparisonPath } from '@/lib/comparisons'
 import { format, getMessages } from '@/lib/i18n'
 import { locationPath } from '@/lib/locations'
 import {
   articleMetadata,
   articlesIndexMetadata,
+  comparisonMetadata,
+  comparisonsIndexMetadata,
   homeMetadata,
   locationMetadata,
   locationsIndexMetadata,
@@ -25,6 +29,8 @@ import { resolvePage } from '@/lib/pages'
 import {
   articleGraph,
   articlesIndexGraph,
+  comparisonGraph,
+  comparisonsIndexGraph,
   homeGraph,
   locationGraph,
   locationsIndexGraph,
@@ -71,6 +77,10 @@ const { metadata, graph }: { metadata: Metadata; graph: JsonLdNode[] } = (() => 
       return { metadata: sectorsIndexMetadata(locale), graph: sectorsIndexGraph(locale) }
     case 'sector':
       return { metadata: sectorMetadata(page.sector), graph: sectorGraph(page.sector) }
+    case 'comparisons':
+      return { metadata: comparisonsIndexMetadata(locale), graph: comparisonsIndexGraph(locale) }
+    case 'comparison':
+      return { metadata: comparisonMetadata(page.comparison), graph: comparisonGraph(page.comparison) }
   }
 })()
 
@@ -150,6 +160,31 @@ const CatalogueView = page.kind === 'catalogue' ? CATALOGUE_VIEWS[page.id] : nul
             href: sectorPath(other),
             label: format(messages.sectors.link, { sector: other.forSector }),
           }))}
+      />
+    )
+  }
+  {
+    page.kind === 'comparisons' && (
+      <LandingIndexView
+        locale={locale}
+        title={messages.comparisons.index.title}
+        intro={messages.comparisons.index.intro}
+        items={comparisonsFor(locale).map((comparison) => ({
+          href: comparisonPath(comparison),
+          title: comparison.metaTitle,
+          description: comparison.description,
+        }))}
+      />
+    )
+  }
+  {
+    page.kind === 'comparison' && (
+      <LandingView
+        page={page.comparison}
+        siblingsTitle={messages.comparisons.also}
+        siblings={comparisonsFor(locale)
+          .filter((other) => other.slug !== page.comparison.slug)
+          .map((other) => ({ href: comparisonPath(other), label: other.name }))}
       />
     )
   }

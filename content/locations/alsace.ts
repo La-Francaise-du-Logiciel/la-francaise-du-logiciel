@@ -11,7 +11,7 @@ export const alsace: Location = {
   description:
     'Logiciel sur mesure en Alsace, hors Strasbourg : outils métier pour les PME de Mulhouse, Colmar ou Haguenau, documents bilingues, cadrage dans vos locaux.',
   published: '2026-09-06',
-  updated: '2026-12-09',
+  updated: '2026-12-11',
   sections: [
     {
       blocks: [
@@ -31,7 +31,7 @@ export const alsace: Location = {
           kind: 'prose',
           paragraphs: [
             'Le cadrage d’un projet et la restitution d’un audit se font chez vous. Un processus industriel se comprend mieux devant la machine ou le quai de chargement qu’en réunion vidéo, alors nous nous déplaçons jusqu’à l’usine, au dépôt ou au bureau.',
-            'Le reste avance à distance. Une PME de Colmar ou de Saverne n’a pas besoin d’un développeur dans ses murs pour voir son outil progresser. Elle échange chaque jour avec le fondateur qui suit son compte, teste les livraisons quand elles arrivent, et fait deux points par mois pour réordonner les demandes. La passation de l’outil à l’équipe d’atelier peut aussi se faire sur place.',
+            'Le reste avance à distance. Une PME de Colmar ou de Saverne n’a pas besoin d’un développeur dans ses murs pour voir son outil progresser. Elle échange chaque jour avec l’ingénieur qui suit son compte, teste les livraisons quand elles arrivent, et fait deux points par mois pour réordonner les demandes. La passation de l’outil à l’équipe d’atelier peut aussi se faire sur place.',
           ],
         },
       ],

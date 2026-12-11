@@ -1,7 +1,9 @@
 import { ARTICLES, articleLocales, articlesFor } from '@/content/articles'
+import { COMPARISONS, comparisonLocales, comparisonsFor } from '@/content/comparisons'
 import { LOCATIONS, locationLocales, locationsFor } from '@/content/locations'
 import { SECTORS, sectorLocales, sectorsFor } from '@/content/sectors'
 import { articlePath, articlesIndexPath, lastModifiedOf } from '@/lib/articles'
+import { comparisonPath, comparisonsIndexPath } from '@/lib/comparisons'
 import { locationPath, locationsIndexPath } from '@/lib/locations'
 import { sectorPath, sectorsIndexPath } from '@/lib/sectors'
 import { alternateLanguages, publicPaths, type PublicPageId } from '@/lib/routes'
@@ -73,6 +75,12 @@ export function sitemapEntries(): SitemapEntry[] {
     priority: 0.6,
   }))
 
+  const comparisons: SitemapEntry[] = COMPARISONS.map((comparison) => ({
+    url: absoluteUrl(comparisonPath(comparison)),
+    lastModified: day(lastModifiedOf(comparison)),
+    priority: 0.6,
+  }))
+
   /* An index moves when the newest page under it does. */
   const newest = (dated: readonly { published: string; updated?: string }[]) =>
     day(dated.map(lastModifiedOf).sort().at(-1)!)
@@ -88,9 +96,14 @@ export function sitemapEntries(): SitemapEntry[] {
       lastModified: newest(sectorsFor(locale)),
       priority: 0.6,
     })),
+    ...comparisonLocales().map((locale) => ({
+      url: absoluteUrl(comparisonsIndexPath(locale)),
+      lastModified: newest(comparisonsFor(locale)),
+      priority: 0.6,
+    })),
   ]
 
-  return [...pages, ...indexes, ...articles, ...landingIndexes, ...locations, ...sectors]
+  return [...pages, ...indexes, ...articles, ...landingIndexes, ...locations, ...sectors, ...comparisons]
 }
 
 /**
