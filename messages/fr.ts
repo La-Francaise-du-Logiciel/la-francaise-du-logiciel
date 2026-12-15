@@ -16,6 +16,7 @@ import { TENSEL_URL } from '@/lib/site'
 export const fr = {
   metadata: {
     title: 'La Française du Logiciel · Développement par abonnement',
+    socialImageAlt: 'Des négociants examinent du coton dans un bureau à La Nouvelle-Orléans, tableau d’Edgar Degas (1873).',
     /** {price} is the monthly subscription, filled in from lib/offer. */
     description:
       'Développement par abonnement dès {price} HT par mois pour PME, agences et auto-entrepreneurs. Demandes illimitées, sans engagement.',

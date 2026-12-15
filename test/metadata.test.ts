@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { ARTICLES } from '@/content/articles'
 import { LOCATIONS } from '@/content/locations'
@@ -9,6 +10,7 @@ import { locationPath, locationsIndexPath } from '@/lib/locations'
 import {
   articleMetadata,
   articlesIndexMetadata,
+  homeMetadata,
   locationMetadata,
   locationsIndexMetadata,
   notFoundHead,
@@ -41,6 +43,25 @@ const frenchOnly: { name: string; metadata: Metadata; path: string }[] = [
     path: comparisonPath(comparison),
   })),
 ]
+
+describe('social previews', () => {
+  it('describes the published painting at its actual dimensions', async () => {
+    const image = homeMetadata('fr').socialImage
+    const file = await sharp(`public${image.url}`).metadata()
+    expect(image.type).toBe(`image/${file.format}`)
+    expect([file.width, file.height]).toEqual([image.width, image.height])
+    expect(image.alt).toContain('Degas')
+    for (const { metadata } of frenchOnly) expect(metadata.socialImage).toEqual(image)
+  })
+
+  it('shares the same artwork with localised descriptions', () => {
+    const fr = homeMetadata('fr').socialImage
+    const en = homeMetadata('en').socialImage
+    expect(en.url).toBe(fr.url)
+    expect(en.alt).toContain('Degas')
+    expect(en.alt).not.toBe(fr.alt)
+  })
+})
 
 describe('hreflang on the pages that exist in one language', () => {
   it('covers the twenty French-only pages', () => {

@@ -3,6 +3,7 @@
   "framework": "astro",
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm build",
+  "redirects": [{ "source": "/og.png", "destination": "/og-degas.jpg", "permanent": true }],
   "headers": [
     {
       "source": "/(.*)\\.(png|svg|jpg)",

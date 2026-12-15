@@ -1,52 +1,16 @@
 /**
- * Builds the Open Graph card from the brand banner.
- *
- * Run with `node scripts/generate-og-image.mjs`; the PNG it writes is
- * committed, so a deploy never depends on sharp being able to rasterise an
- * SVG. Re-run it when public/brand/lfl-banner-light.svg changes.
- *
- * One image covers both languages: the banner is the company's name, which
- * is a proper noun and reads the same in French and in English.
+ * Run node scripts/generate-og-image.mjs and commit the JPEG.
+ * Use the same Degas reproduction as the homepage, in the social card size.
+ * The source and credit are in design/v5/img/SOURCES.md.
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
-/* What every scraper expects, and what Twitter's summary_large_image wants. */
-const WIDTH = 1200
-const HEIGHT = 630
+const source = fileURLToPath(new URL('../design/v5/img/b-bureau.webp', import.meta.url))
+const target = fileURLToPath(new URL('../public/og-degas.jpg', import.meta.url))
+const { width, height, size } = await sharp(source)
+  .resize(1200, 630, { fit: 'cover' })
+  .jpeg({ quality: 87, mozjpeg: true })
+  .toFile(target)
 
-/* The banner's own background, so it sits on the card without a seam. */
-const BACKGROUND = '#FAF8F4'
-
-/* Leaves the card breathing room rather than filling it edge to edge. */
-const BANNER_WIDTH = 1040
-
-const banner = await readFile(new URL('../public/brand/lfl-banner-light.svg', import.meta.url))
-const rendered = await sharp(banner, { density: 300 })
-  .resize({ width: BANNER_WIDTH })
-  .png()
-  .toBuffer()
-
-const { height } = await sharp(rendered).metadata()
-
-const card = await sharp({
-  create: {
-    width: WIDTH,
-    height: HEIGHT,
-    channels: 4,
-    background: BACKGROUND,
-  },
-})
-  .composite([
-    {
-      input: rendered,
-      left: Math.round((WIDTH - BANNER_WIDTH) / 2),
-      top: Math.round((HEIGHT - height) / 2),
-    },
-  ])
-  .png({ compressionLevel: 9 })
-  .toBuffer()
-
-const target = new URL('../public/og.png', import.meta.url)
-await writeFile(target, card)
-console.log(`${target.pathname}: ${WIDTH}x${HEIGHT}, ${(card.length / 1024).toFixed(1)} kB`)
+console.log(`${target}: ${width}x${height}, ${(size / 1024).toFixed(1)} kB`)

@@ -15,6 +15,7 @@ import { TENSEL_URL } from '@/lib/site'
 export const en = {
   metadata: {
     title: 'La Française du Logiciel · Software development by subscription',
+    socialImageAlt: 'Merchants examine cotton in a New Orleans office, painted by Edgar Degas in 1873.',
     /** {price} is the monthly subscription, filled in from lib/offer. */
     description:
       'Software development from {price} a month excl. VAT for small businesses, agencies and sole traders. Unlimited requests, no minimum term.',
