@@ -1,15 +1,11 @@
 ---
 import Button from '@/src/components/Button.astro'
 import Flag from '@/src/components/Flag.astro'
+import Painting from '@/src/components/Painting.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 import { formatPrice, OFFER } from '@/lib/offer'
 import { ANCHORS, path } from '@/lib/routes'
 
-/**
- * The first viewport: what it is, the price, the main condition, one call.
- * The headline is two display lines and one heading; the space between the
- * spans keeps a tag-stripping reader from running the lines together.
- */
 interface Props {
   locale: Locale
 }
@@ -19,26 +15,24 @@ const t = getMessages(locale).home.hero
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <h1 id="hero-title" class="hero-in">
+  <div class="wrap hero__spread">
+    <h1 class="hero-in" id="hero-title">
       {t.headline.map((line, i) => <span>{i > 0 ? ' ' : ''}{line}</span>)}
     </h1>
-    <div class="hero__row hero-in hero-in--2">
-      <p class="hero__lede">
-        {t.lede.before}<Flag label={t.flag} />{t.lede.after}
+    <div class="hero__copy hero-in hero-in--2">
+      <p class="hero__lede">{t.lede.before}<Flag label={t.flag} />{t.lede.after}</p>
+      <p class="hero__price">
+        {t.from} <strong>{formatPrice(OFFER.essentiel, locale)}</strong> {t.per}
       </p>
-      <div>
-        <p class="price">
-          <span class="price__per">{t.from}</span>
-          <span class="price__amount">{formatPrice(OFFER.essentiel, locale)}</span>
-          <span class="price__per">{t.per}</span>
-        </p>
-        <p class="price-terms">{t.terms}</p>
-        <div class="actions">
-          <Button href={path('contact', locale)}>{t.cta}</Button>
-          <a class="tlink" href={`#${ANCHORS.offer}`}>{t.more}</a>
-        </div>
+      <p class="hero__terms">{t.terms}</p>
+      <div class="actions">
+        <Button href={path('contact', locale)}>{t.cta}</Button>
+        <a class="tlink hero__more" href={`#${ANCHORS.offer}`}>{t.more}</a>
       </div>
     </div>
   </div>
+  <figure class="hero__art has-duo">
+    <Painting name="bureau" sizes="100vw" focus="50% 48%" priority />
+    <figcaption>Edgar Degas, <cite lang="fr">Le Bureau de coton à La Nouvelle-Orléans</cite>, 1873</figcaption>
+  </figure>
 </section>

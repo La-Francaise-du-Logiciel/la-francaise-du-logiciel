@@ -63,19 +63,17 @@ export const fr = {
    */
   home: {
     hero: {
-      /* Two display lines, one heading. */
-      headline: ['Votre équipe de développement par abonnement.'],
-      /* The flag sits between the two halves of the sentence. */
+      headline: ['Votre équipe de', 'développement', 'par abonnement.'],
       lede: {
         before: 'Une équipe française',
-        after: ' fait évoluer le produit en ligne de votre PME, développe les sites de votre agence ou automatise votre activité d’auto-entrepreneur.',
+        after: ' pour les PME qui font évoluer leur produit en ligne, les agences et les auto-entrepreneurs.',
       },
       flag: 'drapeau français',
       from: 'Dès',
       per: 'HT par mois',
       terms: 'Demandes illimitées et sans engagement.',
       cta: 'Réserver un appel',
-      more: 'Le détail de l’offre',
+      more: 'Voir les formules',
     },
 
     /**
@@ -84,6 +82,10 @@ export const fr = {
      * its own small labels. Amounts are numbers, formatted per locale.
      */
     stage: {
+      pause: 'Suspendre la démonstration',
+      resume: 'Reprendre la démonstration',
+      title: 'De la demande à la livraison.',
+      intro: 'Dans cet exemple fictif, la Menuiserie Morel veut réserver le bois en stock dès l’envoi d’un devis. Suivez la demande dans son tableau Essentiel.',
       label: 'Exemple : la file de demandes d’une menuiserie',
       description:
         'Démonstration animée, client fictif. La file de demandes de la Menuiserie Morel : la cliente ajoute une demande et en remonte une autre en tête de file ; une demande terminée passe dans « Livré, à valider », la suivante démarre. Puis la fonction livrée s’ouvre dans son outil de commandes : à la création d’un devis, le bois est vérifié et réservé dans le stock.',
@@ -172,6 +174,8 @@ export const fr = {
     },
 
     offer: {
+      select: 'Choisir {plan}',
+      enquiry: 'Bonjour, je m’intéresse à la formule {plan}.',
       name: 'Un abonnement, deux formules.',
       cta: 'Réserver un appel',
       essentiel: {

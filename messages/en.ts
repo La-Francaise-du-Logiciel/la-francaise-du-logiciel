@@ -54,22 +54,26 @@ export const en = {
 
   home: {
     hero: {
-      headline: ['Your development team, by subscription.'],
+      headline: ['Software', 'development', 'by subscription.'],
       lede: {
         before: 'A French team',
-        after: ' improves your online product, builds sites for your agency or automates routine work for your solo business.',
+        after: ' for small businesses with a live product, agencies and sole traders.',
       },
       flag: 'French flag',
       from: 'From',
       per: 'a month, excl. VAT',
       terms: 'Unlimited requests and no commitment.',
       cta: 'Book a call',
-      more: 'The offer in detail',
+      more: 'View plans',
     },
 
     /* The client is a French joinery and keeps its name; its software
        speaks the reader's language. */
     stage: {
+      pause: 'Pause demo',
+      resume: 'Resume demo',
+      title: 'From request to delivery.',
+      intro: 'In this example, a fictional joinery wants to reserve timber as soon as it sends a quote. Follow the request on its Essentiel board.',
       label: 'Example: a joinery’s request queue',
       description:
         'Animated demonstration, fictional client. The request queue of Menuiserie Morel, a joinery: the client adds a request and moves another to the top of the queue; a finished request moves to “Delivered, to review” and the next one starts. Then the delivered feature opens in the joinery’s order tool: when a quote is created, the timber is checked and reserved in stock.',
@@ -156,6 +160,8 @@ export const en = {
     },
 
     offer: {
+      select: 'Choose {plan}',
+      enquiry: 'Hello, I’m interested in the {plan} plan.',
       name: 'One subscription, two plans.',
       cta: 'Book a call',
       essentiel: {

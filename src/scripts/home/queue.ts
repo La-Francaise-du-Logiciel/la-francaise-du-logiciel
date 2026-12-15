@@ -84,6 +84,23 @@ function start(app: HTMLElement) {
   }
 
   const vis = visibility(app)
+  const stage = app.closest<HTMLElement>('.stage')!
+  const toggle = $<HTMLButtonElement>('.demo-toggle', stage)!
+  toggle.hidden = false
+  let animations: Animation[] = []
+  toggle.addEventListener('click', () => {
+    const paused = stage.toggleAttribute('data-paused')
+    vis.setPaused(paused)
+    toggle.setAttribute('aria-label', paused ? toggle.dataset.resume! : toggle.dataset.pause!)
+    if (paused) {
+      animations = app.getAnimations({ subtree: true }).filter((a) => a.playState === 'running')
+      animations.forEach((a) => a.pause())
+    } else {
+      animations.forEach((a) => a.play())
+      animations = []
+    }
+    stage.dispatchEvent(new Event('playbackchange'))
+  })
   const sleep = (ms: number) => nap(ms, () => vis.wait())
 
   /* The cursor */
@@ -146,7 +163,7 @@ function start(app: HTMLElement) {
   }
 
   /* FLIP: measure, change the DOM, let transforms carry the cards. */
-  function flip(mutate: () => void, dur = 900) {
+  async function flip(mutate: () => void, dur = 900) {
     const els = $$('.card, .add', cols)
     const first = new Map(els.map((e) => [e, e.getBoundingClientRect()]))
     mutate()
@@ -168,7 +185,8 @@ function start(app: HTMLElement) {
       e.style.transition = `transform ${dur}ms cubic-bezier(.16, 1, .3, 1)`
       e.style.transform = ''
     })
-    return sleep(dur + 40).then(() => moved.forEach((e) => (e.style.transition = '')))
+    await sleep(dur + 40)
+    moved.forEach((e) => (e.style.transition = ''))
   }
 
   async function sceneA() {

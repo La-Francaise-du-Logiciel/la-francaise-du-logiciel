@@ -6,8 +6,7 @@ import { getMessages, type Locale } from '@/lib/i18n'
 import { path } from '@/lib/routes'
 
 /**
- * The header: the stamp in the middle as the way home, three links to its
- * left, the language and the one call to action to its right. On narrow
+ * The header: the stamp and name as the way home, three links in the middle, the language and the one call to action to its right. On narrow
  * screens the links fold into a menu (opened by src/scripts/site.ts).
  */
 interface Props {
@@ -24,6 +23,7 @@ const contact = path('contact', locale)
   <div class="nav wrap">
     <a class="stamp" href={path('home', locale)} aria-label={t.brand.homeLabel}>
       <Wordmark />
+      <span>{t.brand.wordmark.top}<br />{t.brand.wordmark.bottom}</span>
     </a>
 
     <nav class="nav__links" aria-label={t.nav.primaryLabel}>

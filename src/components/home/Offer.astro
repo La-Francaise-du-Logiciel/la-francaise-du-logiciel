@@ -2,7 +2,7 @@
 import Button from '@/src/components/Button.astro'
 import Painting from '@/src/components/Painting.astro'
 import { subscriptionPlans } from '@/lib/home'
-import { getMessages, type Locale } from '@/lib/i18n'
+import { format, getMessages, type Locale } from '@/lib/i18n'
 import { formatPrice } from '@/lib/offer'
 import { ANCHORS, path } from '@/lib/routes'
 
@@ -14,31 +14,34 @@ const { locale } = Astro.props
 const { offer, hero } = getMessages(locale).home
 ---
 
-<section class="home-sec" id={ANCHORS.offer} aria-labelledby="offer-title">
-  <div class="wrap">
-    <h2 class="t" id="offer-title">{offer.name}</h2>
-  </div>
-  <div class="band has-duo">
-    <Painting name="bureau" sizes="100vw" />
-    <div class="plans">
-      {subscriptionPlans(locale).map((plan) => (
-        <article class="plan" data-reveal>
-          <h3 class="plan__name">{plan.name}</h3>
+<section class="home-sec wrap" id={ANCHORS.offer} aria-labelledby="offer-title">
+  <h2 class="t" id="offer-title">{offer.name}</h2>
+  <div class="plans">
+    {subscriptionPlans(locale).map((plan, i) => (
+      <article class="plan has-duo">
+        <Painting
+          name={i === 0 ? 'amateur' : 'peintres'}
+          focus={i === 0 ? '50% 0%' : '50% 30%'}
+          sizes="(max-width: 760px) 92vw, (max-width: 1300px) 44vw, 575px"
+        />
+        <h3 class="plan__name">{plan.name}</h3>
+        <p class="plan__capacity">{plan.capacity}</p>
+        <p class="plan__scope">{plan.scope}</p>
+        <div class="plan__footer">
           <p class="price">
             <span class="price__amount">{formatPrice(plan.monthly, locale)}</span>
             <span class="price__per">{hero.per}</span>
           </p>
-          <p class="plan__scope"><strong>{plan.capacity}</strong><br />{plan.scope}</p>
-          <Button href={path('contact', locale)}>{offer.cta}</Button>
-        </article>
-      ))}
-    </div>
+          <Button href={`${path('contact', locale)}?plan=${plan.name}`}>{format(offer.select, { plan: plan.name })}</Button>
+        </div>
+      </article>
+    ))}
   </div>
-  <div class="wrap plan-terms">
+  <div class="plan-terms">
     {[offer.included, offer.excluded].map(({ title, items }) => (
       <div>
         <h3 class="t-s">{title}</h3>
-        <ul>{items.map((item) => <li>{item}</li>)}</ul>
+        <ul role="list">{items.map((item) => <li>{item}</li>)}</ul>
       </div>
     ))}
   </div>

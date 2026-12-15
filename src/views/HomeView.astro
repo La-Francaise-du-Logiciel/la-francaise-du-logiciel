@@ -13,7 +13,7 @@ import { ANCHORS } from '@/lib/routes'
 
 /**
  * The home page, built around the subscription: what it is and its price,
- * the product on a painting, the plans and their terms, ownership,
+ * the plans and their terms, the product on a painting, ownership,
  * the founders, the terms as questions, the seal, and the call.
  */
 interface Props {
@@ -25,8 +25,8 @@ const t = getMessages(locale)
 ---
 
 <Hero locale={locale} />
-<Stage locale={locale} />
 <Offer locale={locale} />
+<Stage locale={locale} />
 <Ownership locale={locale} />
 <Founders locale={locale} />
 <section class="home-sec" id={ANCHORS.questions}>
@@ -38,5 +38,7 @@ const t = getMessages(locale)
     </Faq>
   </div>
 </section>
-<Seal locale={locale} />
-<ContactCta locale={locale} />
+<div class="wrap finale">
+  <ContactCta locale={locale} />
+  <Seal locale={locale} />
+</div>

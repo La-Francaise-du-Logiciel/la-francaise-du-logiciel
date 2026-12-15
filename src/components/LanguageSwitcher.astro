@@ -17,6 +17,8 @@ interface Props {
 const { locale, variant = 'compact' } = Astro.props
 const t = getMessages(locale).nav.language
 const pathname = Astro.url.pathname
+const plan = Astro.url.searchParams.get('plan')
+const query = plan && pathname === path('contact', locale) ? `?plan=${encodeURIComponent(plan)}` : ''
 
 /* Stay on the same page in the other language; fall back to its home page
    for any route the map does not know. */
@@ -32,11 +34,13 @@ const links = locales.map((target) => ({
   {
     links.map((link) => (
       <a
-        href={link.href}
+        href={link.href + query}
         hreflang={link.target}
         lang={link.target}
         aria-current={link.active ? 'true' : undefined}
-        aria-label={format(t.switchTo, { language: LOCALE_LABELS[link.target].full })}
+        aria-label={format(t.switchTo, {
+          language: variant === 'compact' ? `${link.label} (${LOCALE_LABELS[link.target].full})` : link.label,
+        })}
         data-locale-switch={link.target}
       >
         {link.label}

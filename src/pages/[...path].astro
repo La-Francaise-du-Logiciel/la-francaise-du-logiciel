@@ -89,7 +89,7 @@ const CatalogueView = page.kind === 'catalogue' ? CATALOGUE_VIEWS[page.id] : nul
 
 <Base locale={locale} metadata={metadata} graph={graph}>
   {
-    /* The stage's painting is the home page's largest paint: fetch it with
+    /* The opening painting is the home page's largest paint: fetch it with
        the stylesheet rather than after it. */
     page.kind === 'home' && (
       <link
@@ -97,7 +97,7 @@ const CatalogueView = page.kind === 'catalogue' ? CATALOGUE_VIEWS[page.id] : nul
         rel="preload"
         as="image"
         type="image/webp"
-        imagesrcset="/images/paintings/stage-800.webp 800w, /images/paintings/stage-1400.webp 1400w, /images/paintings/stage-2200.webp 2200w"
+        imagesrcset="/images/paintings/bureau-960.webp 960w, /images/paintings/bureau-1600.webp 1600w"
         imagesizes="100vw"
         fetchpriority="high"
       />

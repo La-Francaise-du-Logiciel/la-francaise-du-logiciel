@@ -791,6 +791,11 @@
   pointer-events: none;
 }
 
+/* Let the featured painting show in full even without scripts. */
+html:not(.js) .hero__art .duo__col {
+  opacity: 1;
+}
+
 /* Without JavaScript only: the colour on hover. */
 .has-duo:hover .duo:not(.dithered) .duo__col {
   opacity: 1;
@@ -934,7 +939,7 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgb(20 20 20 / 0.42);
+  color: var(--ink-2);
 }
 
 .field input:hover,
@@ -946,6 +951,7 @@
 .field textarea:focus {
   outline: none;
   border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--line);
   background: var(--white);
 }
 

@@ -313,28 +313,22 @@ const ahead = new IntersectionObserver(
   { rootMargin: '1200px 0px' },
 )
 
-/* The colour develops once a good part of the painting is on screen. */
+/* Start the opening painting as soon as it peeks into a short viewport.
+   Other paintings wait until a third is visible. Reset only off screen. */
 const develop = new IntersectionObserver(
   (entries) =>
     entries.forEach((e) => {
-      if (e.isIntersecting) duoOf(e.target)?.to(1)
+      const duo = duoOf(e.target)
+      if (!duo) return
+      if (!e.isIntersecting) duo.to(0, true)
+      else if (e.intersectionRatio >= 0.35 || e.target.closest('.hero__art')) duo.to(1)
     }),
-  { threshold: 0.35 },
-)
-
-/* Fully off screen, the dots come back unseen, ready for the next visit. */
-const away = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((e) => {
-      if (!e.isIntersecting) duoOf(e.target)?.to(0, true)
-    }),
-  { threshold: 0 },
+  { threshold: [0, 0.35] },
 )
 
 for (const duo of duos) {
   ahead.observe(duo.el)
   develop.observe(duo.el)
-  away.observe(duo.el)
   duo.el.closest('.has-duo')?.addEventListener('pointerenter', () => duo.to(1))
 }
 

@@ -23,11 +23,12 @@ export interface Visibility {
 }
 
 /** Whether an element (and the tab) is visible; wait() resolves when it is. */
-export function visibility(el: Element, margin = '0px'): Visibility {
+export function visibility(el: Element, margin = '0px') {
+  let paused = false
   let vis = false
   let waiters: (() => void)[] = []
   const flush = () => {
-    if (vis && !document.hidden) {
+    if (vis && !paused && !document.hidden) {
       waiters.forEach((w) => w())
       waiters = []
     }
@@ -41,11 +42,15 @@ export function visibility(el: Element, margin = '0px'): Visibility {
   ).observe(el)
   document.addEventListener('visibilitychange', flush)
   return {
+    setPaused(value: boolean) {
+      paused = value
+      flush()
+    },
     get on() {
-      return vis && !document.hidden
+      return vis && !paused && !document.hidden
     },
     wait() {
-      return vis && !document.hidden ? Promise.resolve() : new Promise<void>((r) => waiters.push(r))
+      return vis && !paused && !document.hidden ? Promise.resolve() : new Promise<void>((r) => waiters.push(r))
     },
   }
 }

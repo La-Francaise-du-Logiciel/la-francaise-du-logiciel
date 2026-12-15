@@ -114,7 +114,7 @@ function start() {
   }
 
   const kick = () => {
-    const should = ready && vis && !document.hidden
+    const should = ready && vis && !document.hidden && !stage.hasAttribute('data-paused')
     if (should && !running) {
       running = true
       t0 = performance.now()
@@ -154,6 +154,7 @@ function start() {
     },
     { rootMargin: '80px' },
   ).observe(stage)
+  stage.addEventListener('playbackchange', kick)
   document.addEventListener('visibilitychange', kick)
   let rzT = 0
   addEventListener('resize', () => {
@@ -162,7 +163,14 @@ function start() {
   })
 }
 
-/* After first paint and the page's own work: the painting is already on
-   screen as an image, the shader only brings it to life. */
-if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 })
-else setTimeout(start, 300)
+/* Wait for the demonstration to approach the viewport before decoding
+   the painting and compiling its shader. */
+const stage = $('#stage')
+if (stage && !reduced) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    observer.disconnect()
+    start()
+  }, { rootMargin: '300px' })
+  observer.observe(stage)
+}
