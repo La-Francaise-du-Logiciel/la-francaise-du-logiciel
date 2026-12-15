@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Sector } from '@/lib/sectors'
 
 export const btp: Sector = {
@@ -76,7 +77,7 @@ export const btp: Sector = {
     {
       question: 'Combien coûte un logiciel BTP sur mesure ?',
       answer:
-        'Trois formules. L’abonnement, à 2 000 € HT par mois sans engagement, fait avancer vos demandes une à une dans l’ordre que vous fixez ; le projet au forfait, dès 5 000 € HT, donne un prix ferme après cadrage pour un périmètre fermé ; l’audit de votre outil actuel commence à 500 € HT.',
+        `${monthlyRatesFr} Pour une entreprise du BTP, vous pouvez par exemple commencer par les devis et ajouter ensuite le suivi des chantiers.`,
     },
     {
       question:
@@ -97,7 +98,7 @@ export const btp: Sector = {
     {
       question: 'Combien de temps avant d’utiliser un premier outil sur les chantiers ?',
       answer:
-        'Cela dépend de ce qui existe déjà et de la demande choisie en premier. En abonnement, nous commençons par celle que vous jugez la plus utile et vous l’utilisez dès sa livraison ; au forfait, le délai est fixé avec le prix, après le cadrage.',
+        'Cela dépend de l’existant et de la première demande. Vous pouvez par exemple tester la saisie des heures sur un chantier dès sa livraison, puis l’étendre aux autres équipes.',
     },
     {
       question: 'Les données de chantier et le code nous appartiennent-ils ?',

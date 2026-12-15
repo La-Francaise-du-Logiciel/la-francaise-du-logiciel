@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Comparison } from '@/lib/comparisons'
 
 export const esn: Comparison = {
@@ -39,7 +40,7 @@ export const esn: Comparison = {
           kind: 'prose',
           paragraphs: [
             'Un contrat de TMA distingue en général la correction de l’évolution, compte des unités d’œuvre et prévoit un comité pour arbitrer. Ce cadre a un sens sur un grand système d’information. Sur l’outil d’une PME, il prend plus de temps que les corrections elles-mêmes.',
-            'Notre file ne fait pas cette distinction. Un bug, une évolution ou un nouvel écran sont des demandes, traitées dans l’ordre que vous fixez. Vous écrivez ou vous appelez les ingénieurs directement, sept jours sur sept.',
+            'Vous classez les corrections et les évolutions dans le même tableau. Nous corrigeons en priorité les bugs issus de notre travail et signalés dans les 30 jours suivant la livraison.',
           ],
         },
       ],
@@ -71,22 +72,22 @@ export const esn: Comparison = {
     {
       question: 'Quelle différence entre l’abonnement et une TMA ?',
       answer:
-        'La TMA maintient une application dans un cadre contractuel : niveaux de service, unités d’œuvre, comités. L’abonnement fait avancer une file de demandes, corrections et évolutions confondues, pour 2 000 € HT par mois et sans durée minimale.',
+        `Une TMA peut prévoir des niveaux de service et des délais d’intervention. Avec notre abonnement, vous classez les corrections et les évolutions dans une même file. ${monthlyRatesFr}`,
     },
     {
       question: 'Garantissez-vous un délai d’intervention ?',
       answer:
-        'Nous répondons sept jours sur sept et vous nous joignez directement. Un délai d’intervention garanti par contrat n’est pas compris dans l’abonnement. Si votre activité l’exige, dites-le au premier appel.',
+        'Non. Les urgences, les astreintes et les délais d’intervention garantis sont exclus des deux formules.',
     },
     {
       question: 'Pouvez-vous reprendre une application maintenue par une ESN ?',
       answer:
-        'Oui, sans réécriture imposée. Nous commençons par lire le dépôt. Si son état est incertain, un audit, dès 500 € HT, chiffre ce que coûterait la reprise et ce que coûterait une réécriture.',
+        'Oui. Nous commençons par lire le dépôt et évaluons avec vous ce qui doit être stabilisé avant les prochaines évolutions.',
     },
     {
       question: 'Peut-on faire avancer plusieurs sujets en parallèle ?',
       answer:
-        'Oui. Un créneau traite une demande à la fois. Un second créneau, au même prix, fait avancer un deuxième sujet en même temps, et vous le retirez quand il ne sert plus.',
+        'Oui. Avec Intensif, deux demandes avancent en parallèle. Avec Essentiel, nous traitons une demande à la fois.',
     },
     {
       question: 'Travaillez-vous dans nos locaux ?',

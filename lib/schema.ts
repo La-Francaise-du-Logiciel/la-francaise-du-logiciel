@@ -7,7 +7,7 @@ import {
   type Article,
 } from '@/lib/articles'
 import { COMPANY } from '@/lib/company'
-import { homeFaq, siteDescription } from '@/lib/home'
+import { homeFaq, siteDescription, subscriptionPlans } from '@/lib/home'
 import { getIntlTag, getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
 import { locationsFor } from '@/content/locations'
 import { comparisonsFor } from '@/content/comparisons'
@@ -155,6 +155,12 @@ export function homePageSchema(locale: Locale): JsonLdNode {
     inLanguage: getIntlTag(locale),
     isPartOf: ref(WEBSITE_ID),
     about: ref(ORGANIZATION_ID),
+    mainEntity: {
+      '@type': 'Service',
+      name: t.metadata.title,
+      provider: ref(ORGANIZATION_ID),
+      offers: offersSchema(locale),
+    },
   }
 }
 
@@ -295,40 +301,20 @@ type Landing = {
   faq: readonly FaqItem[]
 }
 
-/**
- * The three offers as schema.org Offers, prices before VAT. The
- * subscription is a unit price per month; the other two are floors.
- */
 function offersSchema(locale: Locale): JsonLdNode[] {
-  const f = getMessages(locale).landing.facts
-  const price = (extra: JsonLdNode): JsonLdNode => ({
-    priceCurrency: OFFER.currency,
-    valueAddedTaxIncluded: false,
-    ...extra,
-  })
-
-  return [
-    {
-      '@type': 'Offer',
-      name: f.subscription.label,
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        ...price({ price: OFFER.subscriptionMonthly }),
-        unitCode: 'MON',
-        unitText: 'mois',
-      },
+  return subscriptionPlans(locale).map((plan) => ({
+    '@type': 'Offer',
+    name: plan.name,
+    description: `${plan.capacity}. ${plan.scope}`,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: plan.monthly,
+      priceCurrency: OFFER.currency,
+      valueAddedTaxIncluded: false,
+      unitCode: 'MON',
+      unitText: locale === 'fr' ? 'mois' : 'month',
     },
-    {
-      '@type': 'Offer',
-      name: f.project.label,
-      priceSpecification: { '@type': 'PriceSpecification', ...price({ minPrice: OFFER.projectFrom }) },
-    },
-    {
-      '@type': 'Offer',
-      name: f.audit.label,
-      priceSpecification: { '@type': 'PriceSpecification', ...price({ minPrice: OFFER.auditFrom }) },
-    },
-  ]
+  }))
 }
 
 export function locationGraph(location: Location): JsonLdNode[] {

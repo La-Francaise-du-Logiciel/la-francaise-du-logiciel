@@ -1452,8 +1452,23 @@
   padding-top: clamp(72px, 8vw, 120px);
 }
 
+#offer-title {
+  margin-bottom: 32px;
+}
+
+.plans, .plan-terms {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.plans {
+  width: min(55rem, 100%);
+}
+
 .plan {
-  width: min(27rem, 100%);
+  display: flex;
+  flex-direction: column;
   padding: 34px 34px 28px;
   border-radius: 6px;
   background: var(--white);
@@ -1484,101 +1499,22 @@
 }
 
 .plan .btn {
+  margin-top: auto;
   width: 100%;
 }
 
-.plan__foot {
-  margin-top: 14px;
-  color: var(--ink-2);
-  font-size: var(--fs-small);
-  line-height: 1.45;
+.plan-terms {
+  margin-top: 40px;
+  grid-template-columns: 2fr 1fr;
 }
 
-/* The terms, as sentences: one paragraph in the narrow face, pushed to
-   the right of the price card's axis so the block reads as a statement,
-   not a grid. */
-.facts {
-  max-width: 37rem;
-  margin: clamp(56px, 7vw, 104px) 0 0 auto;
-  font-family: var(--text-narrow);
-  font-size: clamp(1.35rem, 2vw, 1.8rem);
-  font-weight: 380;
-  font-stretch: 88%;
-  line-height: 1.24;
-  letter-spacing: -0.022em;
-  text-wrap: pretty;
+.plan-terms ul {
+  padding-left: 1.2em;
+  list-style: disc;
 }
 
-/* The other formulas: two large painting cards, clearly the alternative. */
-.alts {
-  margin-top: clamp(96px, 11vw, 150px);
-}
-
-.alts__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px clamp(20px, 2.6vw, 40px);
-  margin-top: clamp(24px, 3vw, 36px);
-}
-
-.alt .duo {
-  aspect-ratio: 4 / 3;
-  border-radius: 5px;
-}
-
-.alt__txt {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 6px 24px;
-  padding-top: 18px;
-}
-
-.alt h3 {
-  font-size: var(--fs-subheading);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-
-.alt h3 a {
-  text-decoration: none;
-}
-
-.alt h3 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.alt {
-  position: relative;
-}
-
-.alt:hover h3 a,
-.alt h3 a:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-}
-
-.alt__from {
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: clamp(1.6rem, 2.2vw, 2rem);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.alt__from span {
-  color: var(--ink-2);
-  font-family: var(--text);
-  font-size: 0.95rem;
-}
-
-.alt__txt > p:last-child {
-  grid-column: 1 / -1;
-  max-width: 30rem;
-  color: var(--ink-2);
+.plan-terms li {
+  margin-top: 0.6em;
 }
 
 /* Ownership */
@@ -1942,7 +1878,7 @@
 }
 
 @media (max-width: 760px) {
-  .alts__grid {
+  .plans, .plan-terms {
     grid-template-columns: 1fr;
   }
 }

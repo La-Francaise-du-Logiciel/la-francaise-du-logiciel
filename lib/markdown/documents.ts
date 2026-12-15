@@ -1,7 +1,7 @@
 import { COMPANY } from '@/lib/company'
-import { homeAlternatives, homeFaq } from '@/lib/home'
+import { homeFaq, siteDescription, subscriptionPlans } from '@/lib/home'
 import { format, getMessages, LOCALE_LABELS, locales, type Locale } from '@/lib/i18n'
-import { formatPrice, OFFER } from '@/lib/offer'
+import { formatPrice } from '@/lib/offer'
 import { PAGES, type CataloguePageId, type PublicPageId } from '@/lib/routes'
 import { absoluteUrl } from '@/lib/site'
 import type { MarkdownDocument, Section } from '@/lib/markdown/render'
@@ -34,40 +34,36 @@ function links(id: PublicPageId, locale: Locale) {
 
 /**
  * The home page, in the order of the view: the offer and its price, the
- * terms, the alternatives, ownership, the founders, the questions, the
+ * two plans and their terms, ownership, the founders, the questions, the
  * call. Prices come from lib/offer through lib/home.
  */
 function home(locale: Locale): MarkdownDocument {
   const t = getMessages(locale)
   const h = t.home
-  const price = formatPrice(OFFER.subscriptionMonthly, locale)
 
   return {
     title: h.hero.headline.join(' '),
-    description: format(t.metadata.description, { price }),
+    description: siteDescription(locale),
     path: PAGES.home[locale],
     locale,
     intro: `${h.hero.lede.before}${h.hero.lede.after}`,
     sections: [
       {
         title: h.offer.name,
-        intro: `**${price} ${h.hero.per}.** ${h.hero.terms}`,
-        blocks: [
-          { kind: 'prose', paragraphs: [h.offer.scope, h.offer.foot] },
-          { kind: 'cards', items: h.offer.facts },
-        ],
-      },
-      {
-        title: h.offer.alternatives.title,
+        intro: h.hero.terms,
         blocks: [
           {
             kind: 'cards',
-            items: homeAlternatives(locale).map((alt) => ({
-              title: alt.title,
-              desc: `${alt.from} ${h.offer.alternatives.tax}. ${alt.desc} ${absoluteUrl(alt.href)}`,
+            items: subscriptionPlans(locale).map((plan) => ({
+              title: `${plan.name} · ${formatPrice(plan.monthly, locale)} ${h.hero.per}`,
+              desc: `${plan.capacity}. ${plan.scope}`,
             })),
           },
         ],
+        sections: [h.offer.included, h.offer.excluded].map(({ title, items }) => ({
+          title,
+          blocks: [{ kind: 'bullets', items }],
+        })),
       },
       {
         title: h.ownership.title,

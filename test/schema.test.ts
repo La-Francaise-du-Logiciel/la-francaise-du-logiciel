@@ -176,17 +176,16 @@ describe('the landing graphs', () => {
     expect(page.dateModified).toBe(lastModifiedOf(landing))
   })
 
-  it('prices the three offers from lib/offer.ts, before VAT', () => {
+  it('prices both subscription plans from lib/offer.ts, before VAT', () => {
     const [, , service] = sectorGraph(SECTORS[0]) as Record<string, unknown>[]
     const offers = service.offers as { priceSpecification: Record<string, unknown> }[]
 
-    expect(offers.map((offer) => offer.priceSpecification.price ?? offer.priceSpecification.minPrice)).toEqual([
-      OFFER.subscriptionMonthly,
-      OFFER.projectFrom,
-      OFFER.auditFrom,
-    ])
-    expect(offers.every((offer) => offer.priceSpecification.valueAddedTaxIncluded === false)).toBe(true)
-    expect(offers[0].priceSpecification.unitCode).toBe('MON')
+    expect(offers.map((offer) => offer.priceSpecification.price)).toEqual([OFFER.essentiel, OFFER.intensif])
+    for (const offer of offers) {
+      expect(offer.priceSpecification).toMatchObject({
+        unitCode: 'MON', priceCurrency: 'EUR', valueAddedTaxIncluded: false,
+      })
+    }
   })
 
   it('narrows a place by area and a métier by audience', () => {

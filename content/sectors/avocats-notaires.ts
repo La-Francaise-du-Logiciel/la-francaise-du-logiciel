@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Sector } from '@/lib/sectors'
 
 export const avocatsNotaires: Sector = {
@@ -66,7 +67,7 @@ export const avocatsNotaires: Sector = {
     {
       question: 'Combien coûte un logiciel sur mesure pour un cabinet d’avocats ou un office notarial ?',
       answer:
-        'L’abonnement coûte 2 000 € HT par mois, sans engagement, pour des demandes illimitées traitées une à une. Un outil au périmètre fermé peut aussi se faire au forfait, dès 5 000 € HT avec un prix ferme fixé après cadrage, et l’audit d’un outil existant commence à 500 € HT.',
+        `${monthlyRatesFr} Le cabinet peut commencer par le calendrier des délais et ajouter ensuite le suivi des pièces.`,
     },
     {
       question: 'Pouvez-vous connecter l’outil à Secib, Kleos, Septeo ou à notre logiciel de rédaction d’actes ?',
@@ -86,7 +87,7 @@ export const avocatsNotaires: Sector = {
     {
       question: 'Combien de temps faut-il pour avoir un premier outil en service ?',
       answer:
-        'Dans l’abonnement, les demandes passent une à une : un premier besoin précis, comme le calendrier des délais, arrive avec les premières livraisons, puis l’outil grandit demande après demande. Au forfait, le délai est fixé au cadrage, en même temps que le prix.',
+        'La durée dépend de votre première demande. En commençant par le calendrier des délais, vous pouvez l’utiliser dès sa livraison pendant que nous travaillons sur le reste de l’outil.',
     },
     {
       question: 'Que devient l’outil si le cabinet arrête l’abonnement ?',

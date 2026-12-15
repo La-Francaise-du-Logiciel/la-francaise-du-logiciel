@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Location } from '@/lib/locations'
 
 export const alsace: Location = {
@@ -31,7 +32,7 @@ export const alsace: Location = {
           kind: 'prose',
           paragraphs: [
             'Le cadrage d’un projet et la restitution d’un audit se font chez vous. Un processus industriel se comprend mieux devant la machine ou le quai de chargement qu’en réunion vidéo, alors nous nous déplaçons jusqu’à l’usine, au dépôt ou au bureau.',
-            'Le reste avance à distance. Une PME de Colmar ou de Saverne n’a pas besoin d’un développeur dans ses murs pour voir son outil progresser. Elle échange chaque jour avec l’ingénieur qui suit son compte, teste les livraisons quand elles arrivent, et fait deux points par mois pour réordonner les demandes. La passation de l’outil à l’équipe d’atelier peut aussi se faire sur place.',
+            'Le reste avance à distance. Une PME de Colmar ou de Saverne n’a pas besoin d’un développeur dans ses murs pour voir son outil progresser. Elle échange chaque jour avec l’ingénieur qui suit son compte, teste les livraisons quand elles arrivent, et fait un bilan chaque semaine pour réordonner les demandes. La passation de l’outil à l’équipe d’atelier peut aussi se faire sur place.',
           ],
         },
       ],
@@ -67,12 +68,12 @@ export const alsace: Location = {
     {
       question: 'Combien coûte un logiciel sur mesure pour une PME alsacienne ?',
       answer:
-        'La Française du Logiciel propose un abonnement à 2 000 € HT par mois, avec des demandes illimitées traitées une à une et sans engagement. Un projet au forfait commence à 5 000 € HT, prix ferme fixé après cadrage, et un audit de l’existant dès 500 € HT. Les déplacements en Alsace pour le cadrage ne changent pas ces tarifs.',
+        `${monthlyRatesFr} En Alsace, une PME peut ainsi faire évoluer son logiciel d’atelier au rythme de ses besoins.`,
     },
     {
       question: 'Vous déplacez-vous à Mulhouse, Colmar ou Haguenau ?',
       answer:
-        'Oui. Le cadrage d’un projet et la restitution d’un audit se font dans vos locaux, partout en Alsace. Le développement avance ensuite à distance, avec des échanges quotidiens et deux points par mois.',
+        'Oui. Le cadrage d’un projet et la restitution d’un audit se font dans vos locaux, partout en Alsace. Le développement avance ensuite à distance, avec des échanges quotidiens et un bilan chaque semaine.',
     },
     {
       question: 'Travaillez-vous avec des entreprises qui ont des clients allemands ou suisses ?',

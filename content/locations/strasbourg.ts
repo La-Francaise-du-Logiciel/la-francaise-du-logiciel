@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Location } from '@/lib/locations'
 
 export const strasbourg: Location = {
@@ -32,7 +33,7 @@ export const strasbourg: Location = {
           paragraphs: [
             'Notre siège est à Strasbourg et une partie de l’équipe y vit. C’est nous qui venons chez vous : au cabinet, à l’atelier, à l’entrepôt du port ou dans les locaux de l’association.',
             'Le premier temps de [notre méthode](/methode) se passe chez vous quand c’est possible. Une matinée à regarder comment le travail se fait vaut mieux qu’un cahier des charges. On voit le classeur posé à côté de l’écran, la colonne du tableur que seule une personne comprend, la ressaisie de fin de journée. La restitution d’un audit et la passation d’un outil se font aussi autour d’une table, avec ceux qui vont s’en servir.',
-            'Entre deux rencontres, le travail avance à distance. Vous échangez chaque jour avec l’ingénieur qui suit votre compte, et deux points par mois servent à remettre les demandes dans l’ordre qui vous arrange.',
+            'Entre deux rencontres, le travail avance à distance. Vous échangez chaque jour avec l’ingénieur qui suit votre compte, et un bilan hebdomadaire sert à remettre les demandes dans l’ordre qui vous arrange.',
           ],
         },
       ],
@@ -65,8 +66,8 @@ export const strasbourg: Location = {
           kind: 'prose',
           paragraphs: [
             'Avant de signer avec un prestataire strasbourgeois, nous ou un autre, posez trois questions. Qui écrit le code, et qui le relit ? À qui appartient le dépôt ? Que se passe-t-il le jour où vous arrêtez ?',
-            'Chez nous, un ingénieur cadre chaque demande et relit chaque livraison. L’IA accélère la production, elle ne livre jamais seule. Le dépôt est à votre nom dès le départ, et arrêter ne coûte rien de plus que le mois commencé.',
-            'Le plus souvent, nous travaillons en abonnement : vous déposez vos demandes dans une file que vous ordonnez, et nous les traitons une à une. Pour un périmètre fermé avec une échéance ferme, un [projet au forfait](/conseil) convient mieux. Et pour un outil hérité d’un prestataire parti, un [audit](/audit) dit ce qui se reprend et ce qui se refait.',
+            'Chez nous, un développeur cadre chaque demande et un second relit chaque livraison. L’IA accélère la production, elle ne livre jamais seule. Le dépôt est à votre nom dès le départ, et arrêter ne coûte rien de plus que le mois commencé.',
+            'Vous classez vos demandes dans un tableau partagé. Nous traitons une demande à la fois avec Essentiel ou deux en parallèle avec Intensif. Pour reprendre un outil hérité, la première étape peut être un [audit](/audit).',
           ],
         },
       ],
@@ -76,7 +77,7 @@ export const strasbourg: Location = {
     {
       question: 'Combien coûte un développeur logiciel sur mesure à Strasbourg ?',
       answer:
-        'La Française du Logiciel propose un abonnement à 2 000 € HT par mois, avec des demandes illimitées traitées une à une et sans engagement. Pour un périmètre fermé, un projet au forfait commence à 5 000 € HT, avec un prix ferme fixé après cadrage, et un audit de l’existant commence à 500 € HT.',
+        `${monthlyRatesFr} À Strasbourg, vous pouvez commencer par une seule demande, comme la reprise d’une application existante.`,
     },
     {
       question: 'Pouvez-vous venir dans nos locaux à Strasbourg ?',

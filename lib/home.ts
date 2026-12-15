@@ -14,25 +14,25 @@ import { formatPrice, OFFER } from '@/lib/offer'
  */
 export function siteDescription(locale: Locale): string {
   return format(getMessages(locale).metadata.description, {
-    price: formatPrice(OFFER.subscriptionMonthly, locale),
+    price: formatPrice(OFFER.essentiel, locale),
   })
 }
 
-/** The terms of the subscription, as questions and answers. */
 export function homeFaq(locale: Locale): FaqItem[] {
-  const price = formatPrice(OFFER.subscriptionMonthly, locale)
-  return getMessages(locale).home.faq.items.map((item) => ({
-    question: item.question,
-    answer: format(item.answer, { price }),
+  const prices = {
+    essentiel: formatPrice(OFFER.essentiel, locale),
+    intensif: formatPrice(OFFER.intensif, locale),
+  }
+  return getMessages(locale).home.faq.items.map(({ question, answer }) => ({
+    question,
+    answer: format(answer, prices),
   }))
 }
 
-/** The two alternatives to the subscription, each with its floor price. */
-export function homeAlternatives(locale: Locale) {
-  const t = getMessages(locale).home.offer.alternatives
-  const from = (amount: number) => format(t.from, { price: formatPrice(amount, locale) })
+export function subscriptionPlans(locale: Locale) {
+  const t = getMessages(locale).home.offer
   return [
-    { ...t.project, from: from(OFFER.projectFrom) },
-    { ...t.audit, from: from(OFFER.auditFrom) },
+    { name: 'Essentiel', monthly: OFFER.essentiel, ...t.essentiel },
+    { name: 'Intensif', monthly: OFFER.intensif, ...t.intensif },
   ]
 }

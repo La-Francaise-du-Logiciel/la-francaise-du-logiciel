@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Sector } from '@/lib/sectors'
 
 export const industrie: Sector = {
@@ -76,7 +77,7 @@ export const industrie: Sector = {
     {
       question: 'Combien coûte un logiciel de suivi de production sur mesure ?',
       answer:
-        'Selon le besoin. L’abonnement, à 2 000 € HT par mois sans engagement, traite vos demandes une à une dans l’ordre que vous fixez ; un périmètre fermé se fait au forfait, dès 5 000 € HT, à prix ferme après cadrage ; l’audit d’un outil existant commence à 500 € HT.',
+        `${monthlyRatesFr} Pour un premier atelier, commencez par exemple par la saisie des temps sur une ligne.`,
     },
     {
       question:
@@ -97,7 +98,7 @@ export const industrie: Sector = {
     {
       question: 'Combien de temps pour équiper un premier atelier ?',
       answer:
-        'Cela dépend de l’ERP, du nombre de postes et de ce qui existe déjà. Vous pouvez commencer par une ligne ou un îlot et étendre ensuite ; au forfait, le délai est fixé avec le prix après le cadrage.',
+        'Cela dépend de l’ERP, du nombre de postes et de ce qui existe déjà. Vous pouvez commencer par une ligne ou un îlot et étendre ensuite.',
     },
     {
       question: 'Où sont hébergées nos données de production, et à qui appartient le logiciel ?',

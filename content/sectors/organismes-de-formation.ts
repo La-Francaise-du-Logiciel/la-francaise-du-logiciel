@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Sector } from '@/lib/sectors'
 
 export const organismesDeFormation: Sector = {
@@ -76,7 +77,7 @@ export const organismesDeFormation: Sector = {
     {
       question: 'Combien coûte un logiciel sur mesure pour un organisme de formation ?',
       answer:
-        'L’abonnement coûte 2 000 € HT par mois, demandes illimitées traitées une à une, résiliable chaque mois. Un projet au périmètre fixé se fait au forfait à partir de 5 000 € HT, prix ferme après cadrage, et l’audit de l’outil en place commence à 500 € HT.',
+        `${monthlyRatesFr} Un organisme peut commencer par les émargements, puis automatiser les enquêtes de fin de session.`,
     },
     {
       question: 'Faut-il quitter Digiforma ou Dendreo pour travailler avec vous ?',

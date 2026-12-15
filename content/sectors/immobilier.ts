@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Sector } from '@/lib/sectors'
 
 export const immobilier: Sector = {
@@ -76,7 +77,7 @@ export const immobilier: Sector = {
     {
       question: 'Combien coûte un logiciel sur mesure pour une agence immobilière ou un syndic ?',
       answer:
-        'Le plus souvent, un abonnement à 2 000 € HT par mois : vos demandes passent une à une, sans engagement. Un outil au périmètre arrêté, comme un extranet copropriétaires, peut se faire au forfait dès 5 000 € HT, prix ferme après cadrage. L’audit d’un logiciel existant part de 500 € HT.',
+        `${monthlyRatesFr} Un syndic peut faire avancer à la fois son extranet et la gestion des interventions avec Intensif.`,
     },
     {
       question: 'Pouvez-vous travailler avec notre logiciel de gestion ou de transaction ?',

@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Location } from '@/lib/locations'
 
 export const paris: Location = {
@@ -18,7 +19,7 @@ export const paris: Location = {
         {
           kind: 'prose',
           paragraphs: [
-            'La Française du Logiciel développe des [logiciels métier et des applications web sur mesure](/conseil) pour les PME et les associations parisiennes, en abonnement mensuel ou au forfait.',
+            'La Française du Logiciel développe des [logiciels métier et des applications web sur mesure](/conseil) pour les PME et les associations parisiennes, par abonnement mensuel.',
             'Une partie de l’équipe vit en région parisienne. Un cadrage dans vos locaux, une restitution d’audit, un point d’étape autour d’une vraie table : à Paris, cela s’organise en quelques jours. Et une partie de notre infrastructure tourne déjà ici : Tensel, notre plateforme d’hébergement d’applications, opère ses serveurs à Paris.',
           ],
         },
@@ -44,8 +45,8 @@ export const paris: Location = {
           kind: 'prose',
           paragraphs: [
             'Recruter un développeur, c’est une annonce, des entretiens, une période d’essai, puis quelqu’un à encadrer et à remplacer s’il part. Pour une PME parisienne sans équipe technique, cela devient un deuxième métier.',
-            'L’abonnement remplace ce poste par une file de demandes. Vous y mettez ce dont vous avez besoin, dans l’ordre que vous choisissez, et nous les traitons une à une. Le mois suivant, vous continuez, vous arrêtez, ou vous ouvrez un second créneau pour faire avancer deux demandes en parallèle.',
-            'Ce n’est pas une équipe interne pour autant. Vous nous joignez en direct 7 jours sur 7, mais l’abonnement ne garantit pas un délai d’intervention par contrat. Si votre activité en exige un, nous en convenons à part, dès le premier appel.',
+            'Vous placez vos demandes dans une file et vous décidez de leur ordre. Essentiel permet d’en traiter une à la fois. Avec Intensif, nous avançons sur deux demandes en parallèle.',
+            'Vous échangez directement avec les développeurs. L’abonnement exclut les urgences, les astreintes et les délais garantis.',
           ],
         },
       ],
@@ -68,17 +69,17 @@ export const paris: Location = {
     {
       question: 'Faut-il être à Paris pour travailler avec vous ?',
       answer:
-        'Non. La Française du Logiciel travaille à distance par défaut, avec des échanges quotidiens et deux points par mois. Une partie de l’équipe vit en région parisienne, ce qui permet un cadrage ou une restitution d’audit dans vos locaux quand cela vaut le déplacement.',
+        'Non. La Française du Logiciel travaille à distance par défaut, avec des échanges quotidiens et un bilan chaque semaine. Une partie de l’équipe vit en région parisienne, ce qui permet un cadrage ou une restitution d’audit dans vos locaux quand cela vaut le déplacement.',
     },
     {
       question: 'Combien coûte un logiciel sur mesure à Paris ?',
       answer:
-        'L’abonnement coûte 2 000 € HT par mois, avec des demandes illimitées traitées une à une et sans engagement. Un projet au forfait commence à 5 000 € HT, avec un prix ferme fixé après cadrage, et un audit de l’existant dès 500 € HT.',
+        `${monthlyRatesFr} Pour une agence parisienne, Intensif permet par exemple de développer deux sites clients en parallèle.`,
     },
     {
       question: 'Un abonnement plutôt qu’un développeur salarié à Paris, pourquoi ?',
       answer:
-        'L’abonnement évite le recrutement, l’encadrement et le risque d’un départ, et chaque livraison est relue par un ingénieur. Il s’arrête d’un mois sur l’autre, sans frais de sortie. En revanche, il ne comprend pas de délai d’intervention garanti par contrat.',
+        'L’abonnement évite le recrutement, l’encadrement et le risque d’un départ, et chaque livraison est relue par un second développeur. Il s’arrête d’un mois sur l’autre, sans frais de sortie. En revanche, il ne comprend pas de délai d’intervention garanti par contrat.',
     },
     {
       question: 'Pouvez-vous connecter l’outil à HubSpot, Pennylane ou Google Workspace ?',

@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Comparison } from '@/lib/comparisons'
 
 export const freelance: Comparison = {
@@ -27,7 +28,7 @@ export const freelance: Comparison = {
           kind: 'prose',
           paragraphs: [
             'Un freelance a d’autres clients, des congés, et parfois une mission plus intéressante qui se présente. Quand il s’absente, votre logiciel attend. S’il arrête, ce qu’il savait de votre code part avec lui, sauf s’il l’a écrit quelque part.',
-            'Chez nous, votre dépôt n’est pas l’affaire d’une seule personne. Un ingénieur relit chaque livraison avant qu’elle vous parvienne, et la documentation est tenue à jour au fil des demandes. Une absence ne suspend pas le travail.',
+            'Chez nous, votre dépôt n’est pas l’affaire d’une seule personne. Un second développeur relit chaque livraison avant qu’elle vous parvienne, et la documentation est tenue à jour au fil des demandes. Une absence ne suspend pas le travail.',
           ],
         },
       ],
@@ -61,7 +62,7 @@ export const freelance: Comparison = {
     {
       question: 'Un freelance est-il moins cher qu’un abonnement ?',
       answer:
-        'Pour quelques jours par mois, oui. Dès que le besoin devient régulier, comparez son total mensuel à l’abonnement, 2 000 € HT par mois, qui comprend aussi le design d’interface, la relecture et la documentation.',
+        `Pour quelques jours isolés, un freelance peut coûter moins cher. Pour un besoin régulier, comparez sa facture mensuelle aux deux formules. ${monthlyRatesFr}`,
     },
     {
       question: 'Que se passe-t-il si la personne qui suit mon projet s’absente ?',
@@ -76,12 +77,12 @@ export const freelance: Comparison = {
     {
       question: 'Qui me répond au quotidien ?',
       answer:
-        'Les ingénieurs qui écrivent votre code, directement, sept jours sur sept. Vous n’ouvrez pas de ticket auprès d’un support.',
+        'Vous échangez directement avec les développeurs. Chaque semaine, nous passons en revue avec vous les livraisons et les priorités.',
     },
     {
       question: 'Le code m’appartient-il, comme avec un freelance ?',
       answer:
-        'Oui, et sans démarche de votre part : le dépôt est à votre nom dès la première livraison, avec la documentation. Avec un freelance, vérifiez que la cession des droits figure au contrat.',
+        'Oui, les droits vous sont cédés au fil des paiements. Le dépôt et la documentation sont à votre nom. Avec un freelance, vérifiez que la cession des droits figure au contrat.',
     },
   ],
 }

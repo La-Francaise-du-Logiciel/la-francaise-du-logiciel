@@ -14,10 +14,10 @@ import { TENSEL_URL } from '@/lib/site'
  */
 export const en = {
   metadata: {
-    title: 'La Française du Logiciel · Custom software, web applications and audits',
+    title: 'La Française du Logiciel · Software development by subscription',
     /** {price} is the monthly subscription, filled in from lib/offer. */
     description:
-      'Your company’s development team for {price} a month excl. VAT, with unlimited requests and no commitment.',
+      'Software development from {price} a month excl. VAT for small businesses, agencies and sole traders. Unlimited requests, no minimum term.',
     /** Appended to every page title except the home page. */
     titleSuffix: ' · La Française du Logiciel',
   },
@@ -54,12 +54,13 @@ export const en = {
 
   home: {
     hero: {
-      headline: ['Your company’s development team.'],
+      headline: ['Your development team, by subscription.'],
       lede: {
         before: 'A French team',
-        after: ' builds and maintains your business tools, your automations and your integrations. The code is yours.',
+        after: ' improves your online product, builds sites for your agency or automates routine work for your solo business.',
       },
       flag: 'French flag',
+      from: 'From',
       per: 'a month, excl. VAT',
       terms: 'Unlimited requests and no commitment.',
       cta: 'Book a call',
@@ -82,12 +83,12 @@ export const en = {
       },
       queue: {
         title: 'Your requests',
-        subtitle: 'One slot · one request in progress at a time',
+        subtitle: 'Essentiel · one active request',
         meeting: 'Next check-in Thu 11 Dec',
         founderInitials: 'VW',
         todo: 'To do',
         doing: 'In progress',
-        doingNote: '1 slot',
+        doingNote: '1 of 1',
         done: 'Delivered, to review',
         add: '+ Add a request',
         export: { title: 'Monthly accounting export', meta: 'Added 2 Dec' },
@@ -155,45 +156,40 @@ export const en = {
     },
 
     offer: {
-      name: 'The subscription',
-      scope:
-        'Development, interface design, automation and AI, integrations. Taking over the software you already have is included.',
+      name: 'One subscription, two plans.',
       cta: 'Book a call',
-      foot: 'Two things at once? A second slot, at the same price.',
-      facts: [
-        {
-          title: 'Unlimited',
-          desc: 'As many requests as you like. We deliver them one at a time, in your order.',
-        },
-        { title: 'No commitment', desc: 'Month by month. Stop whenever you like, with no notice and no fees.' },
-        {
-          title: 'The code is yours',
-          desc: 'Repository, documentation and access in your name, from the first delivery.',
-        },
-        { title: 'Reviewed by an engineer', desc: 'AI speeds things up. An engineer signs off every delivery.' },
-        { title: 'Direct', desc: 'You talk to the people writing your code, seven days a week.' },
-      ],
-      alternatives: {
-        title: 'A clearly bounded need?',
-        from: 'from {price}',
-        tax: 'excl. VAT',
-        project: {
-          title: 'Fixed-price business tool',
-          desc: 'One process in your business built from end to end at a firm price.',
-          href: path('conseil', 'en'),
-        },
-        audit: {
-          title: 'Audit of what you run',
-          desc: 'A written report on your code and your data, and two costed routes: take it over, or rebuild.',
-          href: path('audit', 'en'),
-        },
+      essentiel: {
+        capacity: '1 active request at a time',
+        scope: 'For steady improvements to your product.',
+      },
+      intensif: {
+        capacity: '2 requests in parallel',
+        scope: 'For a launch, a redesign or a busy period.',
+      },
+      included: {
+        title: 'Included in both plans',
+        items: [
+          'Add as many requests as you like and set their priority.',
+          'A second developer reviews every delivery.',
+          'We share a progress tracker and review the work with you every week.',
+          'We prioritise fixes for our bugs reported within 30 days of delivery.',
+          'Rights to the code transfer to you as you pay.',
+          'Stop whenever you like. The current month remains payable in full.',
+        ],
+      },
+      excluded: {
+        title: 'Not included',
+        items: [
+          'Emergency work, on-call cover and guaranteed deadlines.',
+          'Hosting fees, licences and API charges.',
+        ],
       },
     },
 
     ownership: {
       title: 'Everything we write belongs to you.',
       keys: [
-        { key: 'code', text: 'The code lives in a repository in your name.' },
+        { key: 'code', text: 'Rights to the code transfer to you as you pay.' },
         { key: 'docs', text: 'The documentation explains every choice.' },
         { key: 'access', text: 'Designs, data and access are yours.' },
         { key: 'leave', text: 'You can leave whenever you like, with all of it.' },
@@ -237,7 +233,7 @@ export const en = {
 
     founders: {
       title: 'You talk to the people who build.',
-      lede: 'A direct line to your engineers, seven days a week. AI speeds up the work. It never ships anything they have not reviewed.',
+      lede: 'You work directly with us. One of us develops each change and the other reviews it. We go over progress with you every week.',
       /** Alt text of a portrait; {name} is the founder's name. */
       portraitAlt: 'Portrait of {name}',
       people: [
@@ -252,54 +248,49 @@ export const en = {
       write: 'Write to us',
       items: [
         {
-          question: 'What can I ask for?',
+          question: 'What can I request?',
           answer:
-            'Anything to do with your software: a feature, a fix, an integration, an automation, a new tool. You add as many requests as you like and you rank them. We take the first, deliver it, then move to the next.',
+            'A feature for your product, a page for a client site or an automated quoting workflow, for example. You rank requests on a shared board. We start with your top priorities.',
         },
         {
-          question: 'How many requests get done in a month?',
+          question: 'Which plan should I choose?',
           answer:
-            'That depends on their size. A fix takes hours, a module takes weeks. Before each request, we agree its scope and its steps with you.',
+            'Essentiel costs {essentiel} a month excl. VAT for one active request. Intensif costs {intensif} a month excl. VAT for two in parallel. We can work on a redesign while improving your live site.',
         },
         {
-          question: 'What if two things are urgent at once?',
+          question: 'Can our agency commission new websites?',
           answer:
-            'You take a second slot at the same price, {price} a month excl. VAT. You drop it once the rush is over.',
+            'Yes. We break each build into requests with you, from the first pages to forms and launch. You rank those steps alongside work for your other clients.',
         },
         {
-          question: 'How do I reach you?',
+          question: 'What about building an entire product from scratch?',
           answer:
-            'Directly, with no ticket and no go-between. You write to or call the engineers working on your software, seven days a week. Only a contractually guaranteed response time is agreed separately.',
+            'Let’s discuss the first version you want people to use. Together we can decide whether the project suits incremental delivery by subscription.',
         },
         {
-          question: 'Does AI work on my software?',
+          question: 'How many requests can you deliver in a month?',
           answer:
-            'Yes, and that is what makes this price possible. It drafts, our engineers design, review and test. No delivery goes out until an engineer has signed it off.',
+            'It depends on their size. We agree the steps for each request and review progress together every week. You can queue unlimited requests. We do not guarantee deadlines.',
         },
         {
-          question: 'We already have software. Will you take it over?',
+          question: 'Can you take over an existing product?',
           answer:
-            'Yes. We read your code on the first call and tell you whether we will take it on as it is. When the question is whether to keep it or rebuild it, the audit answers in writing, with both routes costed.',
+            'Yes. We review your code and priorities with you to decide where to start.',
         },
         {
-          question: 'What do I still pay for?',
+          question: 'Do you use AI to write code?',
           answer:
-            'Third-party costs: hosting, domain names, licences, APIs. The providers bill you directly, in your name.',
+            'Yes. We use AI to draft code, then check and test it ourselves. A second developer reviews every delivery.',
         },
         {
-          question: 'How do I stop, or pause?',
+          question: 'What if I find a bug?',
           answer:
-            'You stop whenever you like, with no notice and no fees, and you start again the same way. A month once started is due. With several slots, you can suspend one for a month.',
+            'If we introduced the bug and you report it within 30 days of delivery, we prioritise the fix. There is no guaranteed response time.',
         },
         {
-          question: 'What if I want to leave with my software?',
+          question: 'How do I cancel?',
           answer:
-            'You already have it. The repository has been in your name since the first delivery, with the documentation and the access. Another team can carry on without asking us for anything.',
-        },
-        {
-          question: 'Subscription or fixed price?',
-          answer:
-            'The subscription, when your software has to keep changing. The fixed price, when the need fits in one process and you want a firm figure before we start.',
+            'You can stop at any time. The current month remains payable in full. You keep the repository, documentation and access. Rights to the code transfer to you as you pay.',
         },
       ],
     },
@@ -313,7 +304,7 @@ export const en = {
   approach: {
     title: 'How we work.',
     intro:
-      'A queue of requests, one delivery after another. You watch your software move forward continuously, and you decide the order.',
+      'You set the priorities. We work on one request with Essentiel or two in parallel with Intensif. We review progress together every week.',
     steps: [
       {
         num: '01',
@@ -323,12 +314,12 @@ export const en = {
       {
         num: '02',
         title: 'You rank',
-        desc: 'The queue is yours. We work on the request at the top. When your priorities change, you change the order, and nothing gets renegotiated.',
+        desc: 'Rank your requests on the shared board. Add more and reorder them whenever you need to.',
       },
       {
         num: '03',
         title: 'We deliver',
-        desc: 'One request at a time, all the way through: designed, written, reviewed by an engineer, tested, put live. You approve it, and the next one starts.',
+        desc: 'A second developer reviews every delivery. We test each change and show it to you for approval.',
       },
       {
         num: '04',
@@ -369,7 +360,7 @@ export const en = {
       'A specific project, an idea that is still vague, or something you already run and want an outside opinion on. The first conversation commits you to nothing, and you talk directly to the people who build.',
     email: 'contact@francaisedulogiciel.fr',
     write: 'Write to us',
-    responseTime: 'We reply within 24 hours, seven days a week',
+    responseTime: 'We reply to new enquiries within 24 hours, seven days a week',
     closing: {
       title: 'Let’s talk.',
       lead: 'A free hour with Vincent, by phone or video call.',
@@ -381,7 +372,7 @@ export const en = {
     conseil: {
       metaTitle: 'Custom software development',
       metaDescription:
-        'Custom software, web applications and automation at a firm price: one process from end to end, delivered with the code and the documentation.',
+        'Websites, business software and automation by subscription. You set the priorities. We develop and review each delivery.',
       title: 'We build the tool your team is missing.',
       intro:
         'Custom business software is only useful if your team opens it every morning without thinking about it. That is the only test we are interested in.',
@@ -407,24 +398,12 @@ export const en = {
         ],
       },
       how: {
-        title: 'The fixed price',
+        title: 'Development by subscription',
         items: [
-          {
-            title: 'One process, from end to end',
-            desc: 'The fixed price covers one process in your business, from its first step to its last: from quote to invoice, or from order to delivery. It includes the screens, your business rules and bringing your existing data across, spreadsheets included.',
-          },
-          {
-            title: 'A firm price, in writing before we start',
-            desc: 'After a free hour of conversation, you get a proposal: scope, date, price. Plus the list of what we are leaving out of the first version. Projects fail when nobody dares cut the scope.',
-          },
-          {
-            title: 'Regular releases',
-            desc: 'You test something usable very early, then every two weeks. Whatever nobody uses gets dropped along the way.',
-          },
-          {
-            title: 'Once it is live',
-            desc: 'You carry on alone, with another team, or with our subscription to keep the tool moving. In all three cases, the code is with you.',
-          },
+          { title: 'Choose your plan', desc: 'Essentiel covers one active request. Intensif lets you run two in parallel.' },
+          { title: 'Set priorities', desc: 'Add unlimited requests to the shared board. For a redesign, you might start with the page your customers use most.' },
+          { title: 'Review progress', desc: 'A second developer reviews every delivery. We go over progress with you each week.' },
+          { title: 'Stay in control', desc: 'Rights to the code transfer as you pay. You can stop at any time. The current month remains payable in full.' },
         ],
       },
       deliver: {
@@ -464,7 +443,7 @@ export const en = {
         'An audit of the code, the deployment and the data: risks, maintenance costs, a plan for putting things right, and a costed comparison between keeping and rebuilding.',
       title: 'Before you keep it or rebuild it, you need to know what is actually there.',
       intro:
-        'We examine your application and the technical environment around it without assuming the answer. The point is not to find fault, it is to give you the technical and financial grounds to decide what happens next.',
+        'When taking over your software under the subscription, we can start with an audit. We examine the code, data and deployment to agree the first requests with you.',
       scope: {
         title: 'What we look at',
         items: [
@@ -490,7 +469,7 @@ export const en = {
         title: 'A clear scope before we start',
         paragraphs: [
           'We audit the application and what keeps it running: its code, its architecture, its deployment, its database and its data flows. We do not dress that up as a full audit of your information systems.',
-          'If the diagnosis needs to cover offensive security, networks, complex infrastructure or regulatory compliance, we bring in the specialists first and propose a scope and a price after that.',
+          'We agree what to check and identify any areas that need a specialist, such as networking or regulatory compliance.',
         ],
       },
       deliver: {
@@ -546,17 +525,17 @@ export const en = {
     methode: {
       metaTitle: 'Our software development method',
       metaDescription:
-        'How a request becomes a delivery: your queue, your order, one request at a time, and software you can take over at any point.',
+        'Follow a request from the shared board to delivery, including review by a second developer and a weekly progress update.',
       title: 'How we work.',
       intro:
-        'A queue of requests, one delivery after another. You watch your software move forward continuously, and you decide the order.',
+        'You set the priorities. We work on one request with Essentiel or two in parallel with Intensif. We review progress together every week.',
       stepsTitle: 'The path of a request',
       refusals: {
         title: 'What we will not do',
         items: [
           {
-            title: 'A fixed price on an unknown scope',
-            desc: 'Quoting firmly for work nobody has explored yet means either guessing wrong or padding the number. We scope first, then we price.',
+            title: 'Emergency work',
+            desc: 'On-call cover and guaranteed deadlines are excluded. We prioritise fixes for our bugs reported within 30 days of delivery.',
           },
           {
             title: 'Code you could not take over',
@@ -659,7 +638,7 @@ export const en = {
     contact: {
       metaTitle: 'Contact',
       metaDescription:
-        'Write to us about a project, about software you already run, or just to ask a question. We reply within 24 hours, seven days a week.',
+        'Write to us about a project, about software you already run, or just to ask a question. We reply to new enquiries within 24 hours, seven days a week.',
       helpTitle: 'What helps us to know',
       helpItems: [
         'What your company does, in a sentence.',
@@ -790,16 +769,8 @@ export const en = {
     factsTitle: 'In short',
     facts: {
       who: { label: 'Who', value: '{company}, a software studio based in {city}.' },
-      subscription: {
-        label: 'Subscription',
-        value: '{price} per month before VAT. Unlimited requests, handled one at a time, no commitment.',
-      },
-      project: {
-        label: 'Fixed-price business tool',
-        value: 'From {price} before VAT. One process from end to end, firm price in writing before we start.',
-      },
-      audit: { label: 'Audit of what you run', value: 'From {price} before VAT.' },
-      code: { label: 'The code', value: 'Yours, in a repository in your name, documentation included.' },
+      shared: { label: 'Both plans', value: 'Unlimited requests, weekly updates and review by a second developer. No minimum term.' },
+      code: { label: 'The code', value: 'Rights transfer as you pay, in a repository in your name.' },
     },
     faqTitle: 'Frequently asked questions',
   },
@@ -882,7 +853,7 @@ export const en = {
         links: [
           { label: 'The subscription', href: anchorPath('home', 'en', ANCHORS.offer) },
           { label: 'Custom development', href: path('conseil', 'en') },
-          { label: 'Audits and inherited systems', href: path('audit', 'en') },
+          { label: 'Taking over software', href: path('audit', 'en') },
           { label: 'Method', href: path('methode', 'en') },
           { label: 'Questions', href: anchorPath('home', 'en', ANCHORS.questions) },
         ],

@@ -150,3 +150,17 @@ describe('the markdown 404', () => {
     expect(front).toMatch(/^title:/m)
   })
 })
+
+describe('subscription terms', () => {
+  it.each(locales)('publishes both plans and all common terms in %s', (locale) => {
+    const doc = documentFor('home', locale)
+    const body = renderDocument(doc, absoluteUrl(doc.path))
+    const { offer } = getMessages(locale).home
+    expect(body).toMatch(/Essentiel · (?:2\s000\s€|€2,000)/)
+    expect(body).toMatch(/Intensif · (?:3\s900\s€|€3,900)/)
+    for (const item of [...offer.included.items, ...offer.excluded.items]) {
+      expect(body).toContain(item)
+    }
+    expect(body).not.toMatch(/\{(?:price|essentiel|intensif)\}/)
+  })
+})

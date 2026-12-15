@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Sector } from '@/lib/sectors'
 
 export const negoceDistribution: Sector = {
@@ -76,7 +77,7 @@ export const negoceDistribution: Sector = {
     {
       question: 'Combien coûte un portail de commande B2B sur mesure ?',
       answer:
-        'Il se construit soit en abonnement, à 2 000 € HT par mois sans engagement, demande après demande, soit au forfait, dès 5 000 € HT, à prix ferme fixé après cadrage. Si un portail ou un outil maison existe déjà, son audit commence à 500 € HT.',
+        `${monthlyRatesFr} Intensif permet de travailler sur les tarifs par client et la synchronisation avec votre ERP en parallèle.`,
     },
     {
       question:
@@ -97,7 +98,7 @@ export const negoceDistribution: Sector = {
     {
       question: 'Combien de temps pour mettre en ligne un portail B2B ?',
       answer:
-        'Cela dépend surtout de l’état de vos données articles et tarifs, et de ce que votre ERP laisse lire. Au forfait, le délai est fixé avec le prix après cadrage ; en abonnement, une première version peut ouvrir à quelques clients avant d’être étendue aux autres.',
+        'Cela dépend de vos données articles et tarifs, et de ce que votre ERP laisse lire. Vous pouvez ouvrir le portail à quelques clients avant de l’étendre aux autres.',
     },
     {
       question: 'Où sont hébergées nos données clients et tarifaires ?',

@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Location } from '@/lib/locations'
 
 export const ileDeFrance: Location = {
@@ -32,7 +33,7 @@ export const ileDeFrance: Location = {
           paragraphs: [
             'En grande couronne, beaucoup de PME travaillent depuis une zone d’activité : le plateau de Saclay, Marne-la-Vallée, Cergy-Pontoise, les plateformes autour de Roissy. On y trouve des sites de production, des entrepôts, des laboratoires, des sièges de PME qui ont choisi la place et l’accès routier.',
             'En petite couronne, le tissu est plus mêlé. Des sièges et des sociétés de services autour de La Défense, des ateliers et des entrepôts en Seine-Saint-Denis, des grossistes et des transporteurs dans le Val-de-Marne, autour de Rungis. Les outils diffèrent, mais le point de départ revient souvent : un processus qui tient sur des tableurs partagés et des doubles saisies entre deux logiciels qui ne se parlent pas.',
-            'Une partie de l’équipe est basée en Île-de-France. Quand une journée sur place vaut le déplacement, pour un cadrage, une restitution d’audit ou une passation, elle se cale en quelques jours. Le reste avance à distance, avec deux points par mois pour réordonner les demandes.',
+            'Une partie de l’équipe est basée en Île-de-France. Quand une journée sur place vaut le déplacement, pour un cadrage, une restitution d’audit ou une passation, elle se cale en quelques jours. Le reste avance à distance, avec un bilan chaque semaine pour réordonner les demandes.',
           ],
         },
       ],
@@ -67,7 +68,7 @@ export const ileDeFrance: Location = {
     {
       question: 'Combien coûte un logiciel sur mesure pour une PME d’Île-de-France ?',
       answer:
-        'La Française du Logiciel propose un abonnement à 2 000 € HT par mois, avec des demandes illimitées traitées une à une et sans engagement. Pour un périmètre fermé ou une échéance ferme, un projet au forfait commence à 5 000 € HT, prix ferme fixé après cadrage, et un audit de l’existant dès 500 € HT.',
+        `${monthlyRatesFr} Une PME francilienne peut par exemple mener en parallèle la refonte du portail et son intégration au logiciel de stock.`,
     },
     {
       question: 'Vous déplacez-vous en grande couronne, à Saclay, Cergy ou Marne-la-Vallée ?',
@@ -82,7 +83,7 @@ export const ileDeFrance: Location = {
     {
       question: 'Assurez-vous une astreinte pour un entrepôt qui tourne la nuit ?',
       answer:
-        'Pas dans l’abonnement seul. Vous nous joignez en direct 7 jours sur 7, mais une permanence de nuit avec un délai d’intervention garanti se convient à part. Si votre exploitation l’exige, nous en parlons dès le premier appel.',
+        'Non. L’abonnement couvre les évolutions de vos outils. Il exclut les urgences, les astreintes et les délais garantis.',
     },
     {
       question: 'Où sont hébergées nos données ?',

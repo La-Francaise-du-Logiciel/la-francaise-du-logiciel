@@ -15,10 +15,10 @@ import { TENSEL_URL } from '@/lib/site'
  */
 export const fr = {
   metadata: {
-    title: 'La Française du Logiciel · Logiciels métier, applications web et audit',
+    title: 'La Française du Logiciel · Développement par abonnement',
     /** {price} is the monthly subscription, filled in from lib/offer. */
     description:
-      'L’équipe de développement de votre entreprise pour {price} HT par mois, avec des demandes illimitées et sans engagement.',
+      'Développement par abonnement dès {price} HT par mois pour PME, agences et auto-entrepreneurs. Demandes illimitées, sans engagement.',
     /** Appended to every page title except the home page. */
     titleSuffix: ' · La Française du Logiciel',
   },
@@ -64,13 +64,14 @@ export const fr = {
   home: {
     hero: {
       /* Two display lines, one heading. */
-      headline: ['L’équipe de développement de votre entreprise.'],
+      headline: ['Votre équipe de développement par abonnement.'],
       /* The flag sits between the two halves of the sentence. */
       lede: {
         before: 'Une équipe française',
-        after: ' construit et fait évoluer vos outils métier, vos automatisations et vos intégrations. Le code est à vous.',
+        after: ' fait évoluer le produit en ligne de votre PME, développe les sites de votre agence ou automatise votre activité d’auto-entrepreneur.',
       },
       flag: 'drapeau français',
+      from: 'Dès',
       per: 'HT par mois',
       terms: 'Demandes illimitées et sans engagement.',
       cta: 'Réserver un appel',
@@ -96,12 +97,12 @@ export const fr = {
       },
       queue: {
         title: 'Vos demandes',
-        subtitle: 'Un créneau · une demande en cours à la fois',
+        subtitle: 'Essentiel · une demande à la fois',
         meeting: 'Prochain point jeudi 11 déc.',
         founderInitials: 'VW',
         todo: 'À faire',
         doing: 'En cours',
-        doingNote: '1 créneau',
+        doingNote: '1 sur 1',
         done: 'Livré, à valider',
         add: '+ Ajouter une demande',
         export: { title: 'Export comptable mensuel', meta: 'Ajoutée le 2 déc.' },
@@ -171,39 +172,33 @@ export const fr = {
     },
 
     offer: {
-      name: 'L’abonnement',
-      scope:
-        'Développement, design d’interface, automatisation et IA, intégrations. Reprise de l’existant comprise.',
+      name: 'Un abonnement, deux formules.',
       cta: 'Réserver un appel',
-      foot: 'Deux sujets en parallèle ? Un second créneau, au même prix.',
-      facts: [
-        {
-          title: 'Illimité',
-          desc: 'Autant de demandes que vous voulez. Nous les livrons une à une, dans votre ordre.',
-        },
-        { title: 'Sans engagement', desc: 'Au mois. Vous arrêtez quand vous voulez, sans préavis ni frais.' },
-        {
-          title: 'Le code est à vous',
-          desc: 'Dépôt, documentation et accès à votre nom, dès la première livraison.',
-        },
-        { title: 'Relu par un ingénieur', desc: 'L’IA accélère. Un ingénieur valide chaque livraison.' },
-        { title: 'En direct', desc: 'Vous parlez à ceux qui écrivent votre code, 7 jours sur 7.' },
-      ],
-      alternatives: {
-        title: 'Un besoin bien fermé ?',
-        /** {price} is the floor, formatted for the locale. */
-        from: 'dès {price}',
-        tax: 'HT',
-        project: {
-          title: 'Outil métier au forfait',
-          desc: 'Un processus de votre entreprise développé de bout en bout à prix ferme.',
-          href: path('conseil', 'fr'),
-        },
-        audit: {
-          title: 'Audit de l’existant',
-          desc: 'Un rapport écrit sur votre code et vos données, et deux chiffrages : reprendre ou refaire.',
-          href: path('audit', 'fr'),
-        },
+      essentiel: {
+        capacity: '1 demande en cours à la fois',
+        scope: 'Pour faire évoluer un produit au fil de l’eau.',
+      },
+      intensif: {
+        capacity: '2 demandes en parallèle',
+        scope: 'Pour un lancement, une refonte ou un pic d’activité.',
+      },
+      included: {
+        title: 'Inclus dans les deux formules',
+        items: [
+          'Vous ajoutez autant de demandes que vous voulez et vous fixez les priorités.',
+          'Un second développeur relit chaque livraison.',
+          'Vous suivez l’avancement avec nous et nous faisons le bilan chaque semaine.',
+          'Nous corrigeons en priorité nos bugs signalés dans les 30 jours suivant la livraison.',
+          'Nous vous cédons le code au fur et à mesure des paiements.',
+          'Vous arrêtez quand vous voulez. Le mois commencé reste dû.',
+        ],
+      },
+      excluded: {
+        title: 'Non inclus',
+        items: [
+          'Les urgences, les astreintes et les délais garantis.',
+          'Les frais d’hébergement, de licences et d’API.',
+        ],
       },
     },
 
@@ -211,7 +206,7 @@ export const fr = {
       title: 'Tout ce que nous écrivons vous appartient.',
       /* `key` ties each sentence to the moment the repository shows it. */
       keys: [
-        { key: 'code', text: 'Le code vit dans un dépôt à votre nom.' },
+        { key: 'code', text: 'Le code vous est cédé à mesure des paiements.' },
         { key: 'docs', text: 'La documentation explique chaque choix.' },
         { key: 'access', text: 'Maquettes, données et accès sont à vous.' },
         { key: 'leave', text: 'Vous partez quand vous voulez, avec tout.' },
@@ -256,7 +251,7 @@ export const fr = {
 
     founders: {
       title: 'Vous parlez à ceux qui construisent.',
-      lede: 'Une ligne directe avec vos ingénieurs, 7 jours sur 7. L’IA accélère la production. Elle ne livre jamais sans leur relecture.',
+      lede: 'Vous échangez directement avec nous. L’un développe, l’autre relit chaque livraison. Chaque semaine, nous faisons le point avec vous.',
       /* `portrait` is a path under public/, or '' for the card without a
          photograph. */
       /** Alt text of a portrait; {name} is the founder's name. */
@@ -267,9 +262,6 @@ export const fr = {
       ],
     },
 
-    /* The terms of the subscription, as questions. {price} is the monthly
-       price of a créneau. The page, its markdown and its FAQPage node all
-       read this list. */
     faq: {
       title: 'Les conditions.',
       aside: 'Une autre question ?',
@@ -278,52 +270,47 @@ export const fr = {
         {
           question: 'Qu’est-ce que je peux demander ?',
           answer:
-            'Tout ce qui touche à vos logiciels : une fonction, une correction, une intégration, une automatisation, un nouvel outil. Vous ajoutez vos demandes sans limite et vous les classez. Nous prenons la première, nous la livrons, puis nous passons à la suivante.',
+            'Une nouvelle fonction pour votre produit, une page pour un site client ou une automatisation de vos devis, par exemple. Vous classez les demandes dans un tableau partagé. Nous commençons par les plus importantes.',
         },
         {
-          question: 'Combien de demandes passent en un mois ?',
+          question: 'Quelle formule choisir ?',
           answer:
-            'Cela dépend de leur taille. Une correction se compte en heures, un module en semaines. Avant chaque demande, nous fixons avec vous son périmètre et ses étapes.',
+            'Avec Essentiel, à {essentiel} HT par mois, nous traitons une demande à la fois. Avec Intensif, à {intensif} HT par mois, nous pouvons mener de front deux chantiers, par exemple une refonte et les évolutions du site actuel.',
         },
         {
-          question: 'Et si deux sujets pressent en même temps ?',
+          question: 'Une agence peut-elle nous confier de nouveaux sites ?',
           answer:
-            'Vous prenez un second créneau, au même prix, {price} HT par mois. Vous l’arrêtez quand le pic est passé.',
+            'Oui. Pour chaque site, nous découpons le travail avec vous, des premières pages aux formulaires et à la mise en ligne. Vous classez ces étapes avec les demandes de vos autres clients.',
         },
         {
-          question: 'Comment vous joindre ?',
+          question: 'Et pour un produit complet à créer de zéro ?',
           answer:
-            'En direct, sans ticket ni intermédiaire. Vous écrivez ou vous appelez les ingénieurs qui travaillent sur votre logiciel, 7 jours sur 7. Seul un délai d’intervention garanti par contrat se convient à part.',
+            'Parlons d’abord de la première version à mettre entre les mains de vos utilisateurs. Nous verrons ensemble si le projet se prête à des livraisons successives par abonnement.',
         },
         {
-          question: 'L’IA travaille-t-elle sur mon logiciel ?',
+          question: 'Combien de demandes pouvez-vous livrer en un mois ?',
           answer:
-            'Oui, et c’est ce qui rend ce prix possible. Elle rédige, nos ingénieurs conçoivent, relisent et testent. Aucune livraison ne part sans la validation d’un ingénieur.',
+            'Cela dépend de leur taille. Nous précisons ensemble les étapes de chaque demande et faisons le bilan chaque semaine. Le nombre de demandes dans la file est illimité. Les délais ne sont pas garantis.',
         },
         {
-          question: 'Nous avons déjà un logiciel. Vous le reprenez ?',
+          question: 'Vous reprenez un logiciel existant ?',
           answer:
-            'Oui. Nous lisons votre code pendant le premier appel et nous vous disons si nous le reprenons tel quel. Quand il faut trancher entre reprendre et refaire, l’audit répond par écrit, avec les deux chiffrages.',
+            'Oui. Nous examinons le code et vos priorités avec vous pour déterminer par où commencer.',
         },
         {
-          question: 'Qu’est-ce qui reste à ma charge ?',
+          question: 'Utilisez-vous l’IA pour écrire le code ?',
           answer:
-            'Les frais de tiers : hébergement, noms de domaine, licences, API. Les fournisseurs vous les facturent directement, à votre nom.',
+            'Oui. Nous l’utilisons pour préparer du code que nous vérifions et testons. Un second développeur relit chaque livraison.',
         },
         {
-          question: 'Comment arrêter, ou faire une pause ?',
+          question: 'Que se passe-t-il si je trouve un bug ?',
           answer:
-            'Vous arrêtez quand vous voulez, sans préavis ni frais, et vous reprenez de la même façon. Le mois commencé reste dû. Avec plusieurs créneaux, vous pouvez en suspendre un pour un mois.',
+            'Si le bug vient de notre travail et que vous le signalez dans les 30 jours suivant la livraison, nous le corrigeons en priorité. Cette priorité ne garantit pas de délai d’intervention.',
         },
         {
-          question: 'Et si je veux partir avec mon logiciel ?',
+          question: 'Comment arrêter l’abonnement ?',
           answer:
-            'Vous l’avez déjà. Le dépôt est à votre nom depuis la première livraison, avec la documentation et les accès. Une autre équipe peut prendre la suite sans nous demander quoi que ce soit.',
-        },
-        {
-          question: 'Abonnement ou forfait ?',
-          answer:
-            'L’abonnement, quand votre logiciel doit évoluer en continu. Le forfait, quand le besoin tient en un processus et que vous voulez un prix ferme avant de commencer.',
+            'Vous pouvez arrêter sans engagement de durée. Le mois commencé reste dû. Vous gardez le dépôt, la documentation et les accès. Le code vous est cédé à mesure des paiements.',
         },
       ],
     },
@@ -339,7 +326,7 @@ export const fr = {
   approach: {
     title: 'Comment nous travaillons.',
     intro:
-      'Une file de demandes, une livraison après l’autre. Vous voyez votre logiciel avancer en continu et vous décidez de l’ordre.',
+      'Vous fixez les priorités. Nous avançons sur une demande avec Essentiel ou deux en parallèle avec Intensif. Chaque semaine, nous faisons le point ensemble.',
     steps: [
       {
         num: '01',
@@ -349,12 +336,12 @@ export const fr = {
       {
         num: '02',
         title: 'Vous classez',
-        desc: 'La file est la vôtre. Nous traitons la demande qui est en tête. Quand vos priorités changent, vous changez l’ordre, sans rien renégocier.',
+        desc: 'Classez vos demandes dans le tableau partagé. Vous pouvez en ajouter et changer leur ordre à tout moment.',
       },
       {
         num: '03',
         title: 'Nous livrons',
-        desc: 'Une demande à la fois, jusqu’au bout : conçue, écrite, relue par un ingénieur, testée, mise en ligne. Vous validez, et la suivante démarre.',
+        desc: 'Un second développeur relit chaque livraison. Nous testons la modification et vous la présentons pour validation.',
       },
       {
         num: '04',
@@ -397,7 +384,7 @@ export const fr = {
       'Un projet précis, une idée encore floue, ou un existant sur lequel vous voulez un avis extérieur. Le premier échange ne vous engage à rien, et vous parlez directement à ceux qui construisent.',
     email: 'contact@francaisedulogiciel.fr',
     write: 'Nous écrire',
-    responseTime: 'Réponse sous 24 heures, 7 jours sur 7',
+    responseTime: 'Premier contact sous 24 heures, 7 jours sur 7',
     /* The close of the home page and of every page that ends on a call:
        the thin capitals fill the column. */
     closing: {
@@ -411,7 +398,7 @@ export const fr = {
     conseil: {
       metaTitle: 'Développement de logiciel sur mesure',
       metaDescription:
-        'Logiciels métier, applications web et automatisations sur mesure, à prix ferme : un processus de bout en bout, livré avec le code et la documentation.',
+        'Sites, logiciels métier et automatisations par abonnement. Vous fixez les priorités, nous développons et relisons chaque livraison.',
       title: 'Nous construisons l’outil qui manque à votre équipe.',
       intro:
         'Un logiciel métier sur mesure n’est utile que si vos équipes l’ouvrent tous les matins sans y penser. C’est le seul critère qui nous intéresse.',
@@ -437,24 +424,12 @@ export const fr = {
         ],
       },
       how: {
-        title: 'Le forfait',
+        title: 'Le développement par abonnement',
         items: [
-          {
-            title: 'Un processus, de bout en bout',
-            desc: 'Le forfait couvre un processus de votre entreprise, du premier geste au dernier : du devis à la facture, ou de la commande à la livraison. Il comprend ses écrans, vos règles de gestion et la reprise de vos données, tableur compris.',
-          },
-          {
-            title: 'Un prix ferme, écrit avant de commencer',
-            desc: 'Après une heure d’échange, offerte, vous recevez une proposition : périmètre, date, prix. Et la liste de ce que nous laissons de côté pour la première version. Un projet qui échoue est presque toujours un projet dont personne n’a osé réduire le périmètre.',
-          },
-          {
-            title: 'Des livraisons régulières',
-            desc: 'Vous testez une version utilisable très tôt, puis toutes les deux semaines. Ce qui ne sert pas est abandonné en cours de route.',
-          },
-          {
-            title: 'Après la mise en service',
-            desc: 'Vous continuez seul, avec une autre équipe, ou avec notre abonnement pour faire évoluer l’outil. Dans les trois cas, le code est chez vous.',
-          },
+          { title: 'Choisissez votre formule', desc: 'Essentiel fait avancer une demande à la fois. Intensif permet d’en traiter deux en parallèle.' },
+          { title: 'Fixez les priorités', desc: 'Ajoutez vos demandes sans limite dans le tableau partagé. Pour une refonte, commencez par exemple par la page que vos clients utilisent le plus.' },
+          { title: 'Suivez les livraisons', desc: 'Un second développeur relit chaque livraison. Nous faisons le bilan avec vous chaque semaine.' },
+          { title: 'Gardez la main', desc: 'Le code vous est cédé à mesure des paiements. Vous pouvez arrêter à tout moment, le mois commencé reste dû.' },
         ],
       },
       deliver: {
@@ -494,7 +469,7 @@ export const fr = {
         'Audit applicatif du code, du déploiement et des données : risques, coûts de maintenance, plan de remise à niveau et comparaison entre reprendre et refaire.',
       title: 'Avant de reprendre ou de refaire, il faut savoir ce qui existe vraiment.',
       intro:
-        'Nous examinons votre application et son environnement technique sans présumer de la conclusion. Le but n’est pas de trouver des fautes : c’est de vous donner les éléments techniques et financiers pour décider de la suite.',
+        'Dans le cadre de l’abonnement, nous pouvons commencer la reprise de votre application par un audit. Nous examinons le code, les données et le déploiement pour décider avec vous des premières demandes.',
       scope: {
         title: 'Ce que nous examinons',
         items: [
@@ -520,7 +495,7 @@ export const fr = {
         title: 'Un périmètre clair avant de commencer',
         paragraphs: [
           'Nous auditons l’application et ce qui la fait fonctionner : son code, son architecture, son déploiement, sa base de données et ses flux. Nous ne présentons pas cet examen comme un audit complet de votre système d’information.',
-          'Si le diagnostic doit couvrir la sécurité offensive, les réseaux, une infrastructure complexe ou la conformité réglementaire, nous réunissons les spécialistes nécessaires avant de vous proposer un périmètre et un prix.',
+          'Nous précisons avec vous les points à vérifier et ce qui relève d’un spécialiste, notamment pour les réseaux et la conformité réglementaire.',
         ],
       },
       deliver: {
@@ -576,17 +551,17 @@ export const fr = {
     methode: {
       metaTitle: 'Notre méthode de développement logiciel',
       metaDescription:
-        'Comment une demande devient une livraison : votre file, votre ordre, une demande à la fois, et un logiciel que vous pouvez reprendre à tout moment.',
+        'Du tableau partagé à la livraison, découvrez les priorités, la relecture par un second développeur et le bilan hebdomadaire.',
       title: 'Comment nous travaillons.',
       intro:
-        'Une file de demandes, une livraison après l’autre. Vous voyez votre logiciel avancer en continu et vous décidez de l’ordre.',
+        'Vous fixez les priorités. Nous avançons sur une demande avec Essentiel ou deux en parallèle avec Intensif. Chaque semaine, nous faisons le point ensemble.',
       stepsTitle: 'Le parcours d’une demande',
       refusals: {
         title: 'Ce que nous ne faisons pas',
         items: [
           {
-            title: 'Un forfait sur un périmètre inconnu',
-            desc: 'Annoncer un prix ferme sur un besoin que personne n’a encore exploré, c’est se tromper ou se protéger. Nous cadrons d’abord, nous chiffrons ensuite.',
+            title: 'Les interventions en urgence',
+            desc: 'L’abonnement ne comprend ni astreinte ni délai garanti. Nous corrigeons en priorité nos bugs signalés dans les 30 jours suivant la livraison.',
           },
           {
             title: 'Du code que vous ne pourriez pas reprendre',
@@ -689,7 +664,7 @@ export const fr = {
     contact: {
       metaTitle: 'Contact',
       metaDescription:
-        'Écrivez-nous pour parler de votre projet, d’un logiciel existant ou simplement poser une question. Réponse sous 24 heures, 7 jours sur 7.',
+        'Écrivez-nous pour parler de votre projet, d’un logiciel existant ou simplement poser une question. Premier contact sous 24 heures, 7 jours sur 7.',
       helpTitle: 'Ce qu’il est utile de nous dire',
       helpItems: [
         'Ce que fait votre entreprise, en une phrase.',
@@ -825,16 +800,8 @@ export const fr = {
     factsTitle: 'En bref',
     facts: {
       who: { label: 'Qui', value: '{company}, studio de développement logiciel basé à {city}.' },
-      subscription: {
-        label: 'L’abonnement',
-        value: '{price} HT par mois. Demandes illimitées, traitées une à une, sans engagement.',
-      },
-      project: {
-        label: 'Outil métier au forfait',
-        value: 'Dès {price} HT. Un processus de bout en bout, prix ferme écrit avant de commencer.',
-      },
-      audit: { label: 'Audit de l’existant', value: 'Dès {price} HT.' },
-      code: { label: 'Le code', value: 'À vous, dans un dépôt à votre nom, documentation comprise.' },
+      shared: { label: 'Les deux formules', value: 'Demandes illimitées, bilan hebdomadaire et relecture par un second développeur. Sans engagement.' },
+      code: { label: 'Le code', value: 'Cédé à mesure des paiements, dans un dépôt à votre nom.' },
     },
     faqTitle: 'Questions fréquentes',
   },
@@ -920,7 +887,7 @@ export const fr = {
         links: [
           { label: 'L’abonnement', href: anchorPath('home', 'fr', ANCHORS.offer) },
           { label: 'Développement sur mesure', href: path('conseil', 'fr') },
-          { label: 'Audit de l’existant', href: path('audit', 'fr') },
+          { label: 'Reprise de logiciel', href: path('audit', 'fr') },
           { label: 'Méthode', href: path('methode', 'fr') },
           { label: 'Questions', href: anchorPath('home', 'fr', ANCHORS.questions) },
         ],

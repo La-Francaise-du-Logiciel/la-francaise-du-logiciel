@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Sector } from '@/lib/sectors'
 
 export const expertsComptables: Sector = {
@@ -76,7 +77,7 @@ export const expertsComptables: Sector = {
     {
       question: 'Combien coûte un logiciel sur mesure pour un cabinet comptable ?',
       answer:
-        'L’abonnement est à 2 000 € HT par mois : le cabinet range ses demandes dans une file, nous les traitons une à une, et il s’arrête quand il veut. Pour un périmètre fermé, le projet au forfait part de 5 000 € HT, prix ferme après cadrage ; l’audit d’un outil existant part de 500 € HT.',
+        `${monthlyRatesFr} En période fiscale, Intensif permet de traiter en parallèle la collecte des justificatifs et les relances.`,
     },
     {
       question: 'Pouvez-vous connecter vos outils à Cegid, ACD, Sage, Pennylane ou Inqom ?',

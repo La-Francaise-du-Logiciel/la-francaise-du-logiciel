@@ -1,3 +1,4 @@
+import { monthlyRatesFr } from '@/lib/offer'
 import type { Comparison } from '@/lib/comparisons'
 
 export const agenceWeb: Comparison = {
@@ -15,7 +16,7 @@ export const agenceWeb: Comparison = {
         {
           kind: 'prose',
           paragraphs: [
-            'Une agence web vend un projet : un cahier des charges, un devis, une date de livraison. La Française du Logiciel vend [un abonnement](/) : une file de demandes que vous ordonnez, et une équipe qui les livre une à une. Les deux fonctionnent. Ils ne répondent pas au même besoin.',
+            'Une agence web propose souvent un projet sur devis, avec un périmètre et une date de livraison. Avec [l’abonnement](/), vous fixez les priorités au fil du mois. Nous avançons sur une ou deux demandes à la fois selon la formule.',
           ],
         },
       ],
@@ -39,7 +40,7 @@ export const agenceWeb: Comparison = {
           kind: 'prose',
           paragraphs: [
             'Un logiciel métier vit plus longtemps que le projet qui l’a créé. Une règle de calcul change, un fournisseur modifie son export, l’équipe réclame un écran de plus. Avec une agence, chacun de ces sujets ouvre un nouveau devis ou passe par un contrat de maintenance. Dans l’abonnement, c’est une demande comme les autres.',
-            'Vous parlez aux ingénieurs qui écrivent le code, sans chef de projet entre vous et eux, et vous les joignez sept jours sur sept. L’IA accélère la production. Un ingénieur relit chaque livraison avant qu’elle vous parvienne.',
+            'Vous parlez directement aux développeurs qui écrivent le code. Un second développeur relit chaque livraison et nous faisons le point ensemble chaque semaine.',
           ],
         },
       ],
@@ -50,8 +51,8 @@ export const agenceWeb: Comparison = {
         {
           kind: 'prose',
           paragraphs: [
-            'Pour un site vitrine, une identité de marque ou une campagne, prenez une agence. Son métier mêle direction artistique, rédaction et référencement, et un abonnement de développement ne les remplace pas.',
-            'Pour un outil dont le périmètre tient en une page et ne bougera pas, un prix ferme reste le plus simple. Nous le proposons aussi : un [outil métier au forfait](/conseil) couvre un processus de bout en bout, à un prix écrit avant de commencer.',
+            'Pour définir une identité de marque, écrire les textes ou préparer une campagne, une agence réunit la direction artistique, la rédaction et le référencement.',
+            'Nous travaillons aussi avec des agences. Elles nous confient leurs maquettes, puis classent les demandes de développement de leurs différents sites clients dans un même tableau.',
           ],
         },
       ],
@@ -61,22 +62,22 @@ export const agenceWeb: Comparison = {
     {
       question: 'Une agence web coûte-t-elle moins cher qu’un abonnement ?',
       answer:
-        'Cela dépend de la durée. Pour un projet court et bien délimité, un devis suffit. Un logiciel qui évolue chaque mois revient moins cher en abonnement, à 2 000 € HT par mois sans engagement, parce que les évolutions ne sont pas facturées une à une.',
+        `Pour un projet court et bien délimité, comparez le devis de l’agence au nombre de mois de développement envisagé. ${monthlyRatesFr}`,
     },
     {
       question: 'À qui appartient le code ?',
       answer:
-        'À vous, dès la première livraison. Le dépôt est à votre nom, avec sa documentation. Vérifiez ce point dans tout devis d’agence : il arrive que le code reste chez le prestataire, ou qu’il repose sur un socle maison que vous ne pouvez pas emporter.',
+        'Nous vous cédons le code à mesure des paiements. Le dépôt et sa documentation sont à votre nom. Vérifiez aussi les conditions de cession dans le devis de votre agence.',
     },
     {
       question: 'Pouvez-vous reprendre un logiciel développé par une agence ?',
       answer:
-        'Oui. Nous regardons le dépôt lors du premier appel et nous vous disons si nous le reprenons tel quel. Si son état est incertain, un audit, dès 500 € HT, chiffre les deux options : reprendre ou refaire.',
+        'Oui. Nous examinons le dépôt avec vous et identifions les premières modifications à réaliser dans le cadre de l’abonnement.',
     },
     {
       question: 'Et si j’ai besoin d’un prix ferme ?',
       answer:
-        'Prenez l’outil métier au forfait, dès 5 000 € HT. Il couvre un processus de votre entreprise de bout en bout, par exemple du devis à la facture. Le prix est écrit avant de commencer.',
+        'Le montant mensuel est fixe pour chaque formule. Si vous avez besoin d’un prix total et d’une date de livraison garantis avant de commencer, privilégiez une agence qui les inscrit dans son devis.',
     },
     {
       question: 'Comment arrêter l’abonnement ?',
