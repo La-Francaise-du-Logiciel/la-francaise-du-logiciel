@@ -74,10 +74,10 @@ export const en = {
       pause: 'Pause demo',
       resume: 'Resume demo',
       title: 'From request to delivery.',
-      intro: 'In this example, a fictional joinery wants to reserve timber as soon as it sends a quote. Follow the request on its Essentiel board.',
-      label: 'Example: a joinery’s request queue',
+      intro: 'Imagine a joinery business that wants to reserve the timber it needs as soon as it sends a quote.',
+      label: 'Demo: tracking a joinery business’s requests',
       description:
-        'Animated demonstration, fictional client. The request queue of Menuiserie Morel, a joinery: the client adds a request and moves another to the top of the queue; a finished request moves to “Delivered, to review” and the next one starts. Then the delivered feature opens in the joinery’s order tool: when a quote is created, the timber is checked and reserved in stock.',
+        'In this demo, Claire Morel adds a request and moves the schedule fix to the top of the list. The change linking quotes to the timber stock moves to “Delivered, to review”. Work on the schedule begins. Claire then opens her order software, which checks stock and reserves the timber when the quote is sent.',
       bar: {
         queueTitle: 'Menuiserie Morel',
         queueUrl: 'francaisedulogiciel.fr/requests',
@@ -120,13 +120,13 @@ export const en = {
         brandInitials: 'MM',
         nav: ['Dashboard', 'Orders', 'Quotes', 'Customers', 'Workshop schedule', 'Timber stock'],
         hosted: 'Hosted in France',
-        owned: 'Code and data belong to the joinery',
+        owned: 'The code and data are yours.',
         title: 'Orders',
         subtitle: 'Week 50 · 24 open',
         filter: 'Filter',
         create: '+ New order',
         noticeTag: 'New',
-        notice: 'Every quote now checks and reserves the timber in stock.',
+        notice: 'The software checks stock and reserves the timber when the quote is sent.',
         pipeline: { devis: 'Quotes', validee: 'Confirmed', fab: 'In the workshop', pose: 'Fitting', livree: 'Delivered' },
         columns: ['No.', 'Customer', 'Job', 'Timber', 'Excl. VAT', 'Status'],
         status: { devis: 'Quote', fab: 'In the workshop', pose: 'Fitting', livree: 'Delivered', sent: 'Quote sent' },
@@ -162,7 +162,7 @@ export const en = {
 
     /* The logos themselves are in lib/clients. */
     clients: {
-      title: 'They have already worked with us.',
+      title: 'Some of the companies we’ve worked with.',
     },
 
     offer: {
@@ -183,7 +183,7 @@ export const en = {
         items: [
           'Add as many requests as you like and set their priority.',
           'A second developer reviews every delivery.',
-          'We share a progress tracker and review the work with you every week.',
+          'We share a progress tracker and you can message us seven days a week.',
           'We prioritise fixes for our bugs reported within 30 days of delivery.',
           'Rights to the code transfer to you as you pay.',
           'Stop whenever you like. The current month remains payable in full.',
@@ -204,11 +204,11 @@ export const en = {
         { key: 'code', text: 'Rights to the code transfer to you as you pay.' },
         { key: 'docs', text: 'The documentation explains every choice.' },
         { key: 'access', text: 'Designs, data and access are yours.' },
-        { key: 'leave', text: 'You can leave whenever you like, with all of it.' },
+        { key: 'leave', text: 'If you stop, you keep everything.' },
       ],
       repo: {
         description:
-          'The code repository of a fictional client, Menuiserie Morel: a file tree with a README, documentation and code, the history of changes, and the repository’s owner: Menuiserie Morel.',
+          'Example code repository for Menuiserie Morel. It contains the README, the documentation, the source code and the history of changes. The animation shows the repository being transferred to the company.',
         owner: 'menuiserie-morel',
         name: 'orders',
         tree: [
@@ -228,7 +228,7 @@ export const en = {
         ],
         log: [
           { hash: 'a1f03c2', message: 'Orders and customers' },
-          { hash: '7be41d9', message: 'Quote PDFs in the joinery’s name' },
+          { hash: '7be41d9', message: 'Quote PDFs in the company’s name' },
           { hash: 'e44b8f1', message: 'Import customers from the old spreadsheet' },
           { hash: 'c90e2aa', message: 'Delivery notes signed on a tablet' },
           { hash: '5d21f7e', message: 'Quotes linked to the timber stock' },
@@ -244,8 +244,8 @@ export const en = {
     },
 
     founders: {
-      title: 'You talk to the people who build.',
-      lede: 'You work directly with us. One of us develops each change and the other reviews it. We go over progress with you every week.',
+      title: 'You talk directly to the developers.',
+      lede: 'You work with both of us. One of us develops each change and the other reviews it.',
       /** Alt text of a portrait; {name} is the founder's name. */
       portraitAlt: 'Portrait of {name}',
       /** Accessible name of the link; {name} is the founder's name. */
@@ -274,7 +274,7 @@ export const en = {
         {
           question: 'What can I request?',
           answer:
-            'A feature for your product, a page for a client site or an automated quoting workflow, for example. You rank requests on a shared board. We start with your top priorities.',
+            'A feature for your product, a page for a client site or an automated quoting workflow, for example. You put requests in order on a shared board. We start with the most important ones.',
         },
         {
           question: 'Which plan should I choose?',
@@ -284,7 +284,7 @@ export const en = {
         {
           question: 'Can our agency commission new websites?',
           answer:
-            'Yes. We break each build into requests with you, from the first pages to forms and launch. You rank those steps alongside work for your other clients.',
+            'Yes. We break each build into requests with you, from the first pages to forms and launch. You prioritise those steps alongside work for your other clients.',
         },
         {
           question: 'What about building an entire product from scratch?',
@@ -294,7 +294,7 @@ export const en = {
         {
           question: 'How many requests can you deliver in a month?',
           answer:
-            'It depends on their size. We agree the steps for each request and review progress together every week. You can queue unlimited requests. We do not guarantee deadlines.',
+            'It depends on their size. We agree the steps for each request with you. You can queue unlimited requests. We do not guarantee deadlines.',
         },
         {
           question: 'Can you take over an existing product?',
@@ -328,17 +328,17 @@ export const en = {
   approach: {
     title: 'How we work.',
     intro:
-      'You set the priorities. We work on one request with Essentiel or two in parallel with Intensif. We review progress together every week.',
+      'You set the priorities. We work on one request with Essentiel or two in parallel with Intensif. You can message us seven days a week.',
     steps: [
       {
         num: '01',
         title: 'You ask',
-        desc: 'A few lines are enough. We come back with the questions that are missing, then with a scope and its steps. Every so often we talk you out of half of what you had in mind.',
+        desc: 'Describe what you need in a few lines. We ask a few questions, then agree with you what we will develop and in what order. We also point out any features that seem unnecessary.',
       },
       {
         num: '02',
-        title: 'You rank',
-        desc: 'Rank your requests on the shared board. Add more and reorder them whenever you need to.',
+        title: 'You set priorities',
+        desc: 'Put your requests in order on the shared board. Add more and reorder them whenever you need to.',
       },
       {
         num: '03',
@@ -365,11 +365,11 @@ export const en = {
     values: [
       {
         title: 'Useful first',
-        desc: 'We would rather build a simple tool your team uses than a thorough one they avoid. Even if that means talking you out of features along the way.',
+        desc: 'We’d rather build a simple tool your team uses than a comprehensive one they avoid. Even if that means talking you out of features along the way.',
       },
       {
-        title: 'European by preference',
-        desc: 'Where the service is genuinely comparable, we choose European suppliers. We explain the choice, and we fit it to your situation.',
+        title: 'Choosing suppliers',
+        desc: 'We can suggest European suppliers and explain the benefits and limitations of each option, including how it affects the protection of your data.',
       },
       {
         title: 'Reversible',
@@ -381,7 +381,7 @@ export const en = {
   contact: {
     title: 'Tell us what brings you here.',
     intro:
-      'A specific project, an idea that is still vague, or something you already run and want an outside opinion on. The first conversation commits you to nothing, and you talk directly to the people who build.',
+      'Do you have an idea for a project, or want an opinion on software you already run? You talk directly to us, with no commitment.',
     email: 'contact@francaisedulogiciel.fr',
     write: 'Write to us',
     responseTime: 'We reply to new enquiries within 24 hours, seven days a week',
@@ -399,21 +399,21 @@ export const en = {
         'Websites, business software and automation by subscription. You set the priorities. We develop and review each delivery.',
       title: 'We build the tool your team is missing.',
       intro:
-        'Custom business software is only useful if your team opens it every morning without thinking about it. That is the only test we are interested in.',
+        'We develop software that fits the way your team works, starting from your current tools and your business rules.',
       build: {
         title: 'What we build',
         items: [
           {
             title: 'Websites and web applications',
-            desc: 'Public site, customer portal, back office, internal tool. We look after performance and search visibility too, because a slow site loses customers before they have read a word.',
+            desc: 'We develop public websites, customer portals, back-office applications and internal tools. We also look after performance and search visibility.',
           },
           {
             title: 'Business software',
-            desc: 'The tool that replaces the shared spreadsheet, the chasing emails and the double data entry. It follows your rules, not those of a vendor selling the same product to everyone.',
+            desc: 'We develop a tool that follows your business rules, replaces your shared spreadsheets, automates email reminders and avoids double data entry.',
           },
           {
             title: 'Automation and artificial intelligence',
-            desc: 'Scripts, integrations between the tools you already have, sometimes a language model. We will also tell you when AI adds nothing to your problem, which happens often.',
+            desc: 'We automate certain tasks with scripts or by connecting your software. We tell you when a language model can help and when you can do without one.',
           },
           {
             title: 'Inherited systems',
@@ -426,13 +426,13 @@ export const en = {
         items: [
           { title: 'Choose your plan', desc: 'Essentiel covers one active request. Intensif lets you run two in parallel.' },
           { title: 'Set priorities', desc: 'Add unlimited requests to the shared board. For a redesign, you might start with the page your customers use most.' },
-          { title: 'Review progress', desc: 'A second developer reviews every delivery. We go over progress with you each week.' },
+          { title: 'Review progress', desc: 'A second developer reviews every delivery, then we show it to you for approval.' },
           { title: 'Stay in control', desc: 'Rights to the code transfer as you pay. You can stop at any time. The current month remains payable in full.' },
         ],
       },
       deliver: {
         title: 'What you take away',
-        intro: 'At the end of a project, everything sits with you. It is not a paid extra.',
+        intro: 'At the end of the project, we hand over everything we have produced, at no extra cost.',
         items: [
           { title: 'The source code', desc: 'In your repository, in your name, with the full history.' },
           {
@@ -455,9 +455,9 @@ export const en = {
           'A team in Strasbourg and near Paris, working remotely with clients across France. We travel wherever the project needs us.',
       },
       sectors: {
-        title: 'For which trades',
+        title: 'Software by industry',
         intro:
-          'Custom software earns its keep where off-the-shelf tools impose their boxes. A few trades where we know what to build:',
+          'Here are some examples of software we can develop for your industry.',
       },
     },
 
@@ -465,7 +465,7 @@ export const en = {
       metaTitle: 'Application audits and inherited systems',
       metaDescription:
         'An audit of the code, the deployment and the data: risks, maintenance costs, a plan for putting things right, and a costed comparison between keeping and rebuilding.',
-      title: 'Before you keep it or rebuild it, you need to know what is actually there.',
+      title: 'An audit of your existing application.',
       intro:
         'When taking over your software under the subscription, we can start with an audit. We examine the code, data and deployment to agree the first requests with you.',
       scope: {
@@ -481,11 +481,11 @@ export const en = {
           },
           {
             title: 'The data',
-            desc: 'Structure, quality, duplicates, access rights, flows and the migrations to plan for. A rebuild that works usually starts by working out what has to survive.',
+            desc: 'We examine the structure and quality of the data, duplicates, access rights and flows. We identify the data to keep and the migrations to plan for.',
           },
           {
             title: 'The hidden costs',
-            desc: 'Licences, infrastructure bills, manual work, and the hours people spend working around the tool. The real cost is not all in the code.',
+            desc: 'We examine licence and infrastructure costs, manual work, and the time your teams spend working around the software’s limits.',
           },
         ],
       },
@@ -499,7 +499,7 @@ export const en = {
       deliver: {
         title: 'What you take away',
         intro:
-          'Not a document for developers only. Something management, the business teams and the technical team can read together and decide from.',
+          'The report is for management, business teams and developers. It helps you decide whether to keep the software or rebuild it.',
         items: [
           {
             title: 'A report you can read',
@@ -537,22 +537,22 @@ export const en = {
         ],
       },
       decision: {
-        title: 'An audit is not an excuse to rebuild everything',
+        title: 'Keep or rebuild',
         paragraphs: [
           'An imperfect codebase can still be sound, worth keeping and possible to take on. We separate the flaws that are merely irritating from the risks that threaten the business.',
           'If what you have can be steadied, we set out a path to take it on in stages. If starting again costs less or carries less risk over the medium term, we say so, using the same figures.',
         ],
-        pull: 'The conclusion has to hold even if you hand the work to someone else.',
+        pull: 'You can use our report to hand the work to another team.',
       },
     },
 
     methode: {
       metaTitle: 'Our software development method',
       metaDescription:
-        'Follow a request from the shared board to delivery, including review by a second developer and a weekly progress update.',
+        'Follow a request from the shared board to delivery, including review by a second developer and your approval.',
       title: 'How we work.',
       intro:
-        'You set the priorities. We work on one request with Essentiel or two in parallel with Intensif. We review progress together every week.',
+        'You set the priorities. We work on one request with Essentiel or two in parallel with Intensif. You can message us seven days a week.',
       stepsTitle: 'The path of a request',
       refusals: {
         title: 'What we will not do',
@@ -566,7 +566,7 @@ export const en = {
             desc: 'No in-house framework, no dependency on one individual. Another team has to be able to carry on just by reading the repository.',
           },
           {
-            title: 'A dependency you cannot leave',
+            title: 'Technical accounts you could not recover',
             desc: 'We can administer the technical accounts while we are working together. If you take the work back in-house, we sign over full control with the documentation you need, and nothing goes down in the process.',
           },
         ],
@@ -576,15 +576,15 @@ export const en = {
     convictions: {
       metaTitle: 'Principles',
       metaDescription:
-        'Why we build software that is useful, reversible and founded on dependencies you choose rather than inherit.',
-      title: 'Dependency you choose, not dependency you inherit.',
+        'Why we use open standards and want you to retain control of your data and the freedom to switch suppliers.',
+      title: 'You should be able to change supplier.',
       intro: 'What we think, and what it changes in practice on our projects.',
       valuesTitle: 'What that changes, in practice',
       paragraphs: [
         'We do not think American tools are bad. Most of them are excellent, and we used them for years. The problem is not their quality, it is the position you are in once you depend on them. A change of price, of terms or of policy, and you have no recourse.',
         'A company that controls neither its code, nor its data, nor its ability to recover the accounts its software runs on does not really own its tools. It rents them, on terms it never negotiated.',
-        'Our job is to make that dependency something you choose rather than something you inherit: open standards, documented exports, account control that can be signed over, and a choice of suppliers we can justify. We prefer a European option where it does the job, without turning that into a promise detached from your situation.',
-        'That is what we mean by digital sovereignty: being able to choose your dependencies, and to leave them. It is not a hosting package. It is a design constraint on everything we write, and the direction we are headed in.',
+        'We use open standards and document data exports. We explain our choice of suppliers and transfer control of the accounts to you on request. If sovereignty matters to you, we can suggest European options.',
+        'That is what we mean by digital sovereignty: being able to choose your dependencies, and to leave them.',
       ],
       sovereigntyLink: 'Digital sovereignty, in practice',
     },
@@ -592,15 +592,15 @@ export const en = {
     souverainete: {
       metaTitle: 'Digital sovereignty',
       metaDescription:
-        'What digital sovereignty changes for a small business: reversible software, data you control, and European suppliers chosen rather than inherited.',
-      title: 'Digital sovereignty is a capability, not a badge.',
+        'Digital sovereignty for small businesses: code ownership, control of your data, choice of suppliers and the option of hosting in Europe.',
+      title: 'Digital sovereignty for small businesses.',
       intro:
         'Being able to choose your dependencies, and to leave them. Here is what that means for your software, your data and your suppliers.',
       definition: {
         paragraphs: [
           'Digital sovereignty gets talked about a great deal, usually as a badge or a hosting offer. Our definition is more down to earth: a company is sovereign over its tools when it can choose its dependencies and walk away from them without putting the business at risk.',
           'The test is simple. If your vendor doubles its prices, if your supplier stops answering, if a provider changes its terms overnight: what happens next? If the answer is “we have no choice”, you do not own your tools. You rent them, on terms you never negotiated.',
-          'Sovereignty is not something you declare. It is built project by project: in the choice of standards, in where the data is hosted, in who owns the code, and in who controls the technical accounts.',
+          'Digital sovereignty depends on the choice of standards, where the data is hosted, who owns the code and who controls the technical accounts.',
         ],
       },
       practice: {
@@ -619,8 +619,8 @@ export const en = {
             desc: 'Hosting, domains, email: we can administer them while we work together, and we sign over full control whenever you ask.',
           },
           {
-            title: 'European suppliers by preference',
-            desc: 'Where the service is comparable, we choose a supplier under European law. And where no serious alternative exists, we say so.',
+            title: 'European alternatives',
+            desc: 'We can suggest European suppliers. If there is no suitable European alternative, we’ll tell you.',
           },
         ],
       },
@@ -637,22 +637,22 @@ export const en = {
         items: [
           {
             title: 'What is sovereign software?',
-            desc: 'Software whose code, data and technical accounts you control. You can hand it to the team of your choice, host it where you like and leave with your data: sovereignty is measured by how easy it is to walk away, not by the flag on the brochure.',
+            desc: 'Software whose code, data and technical accounts you control. You can have it maintained by the team of your choice, change host and retrieve your data.',
           },
           {
             title: 'Is digital sovereignty the same thing as hosting in Europe?',
-            desc: 'No. Hosting in Europe shields your data from non-European law, but software hosted in Paris whose code and exports you do not own is still a rental. Hosting is one part of the answer; reversibility is the test.',
+            desc: 'No. A US hosting provider can store your data in Europe and still be subject to US law. Check where your data is stored, which laws apply to the provider and what you can take with you if you switch providers.',
           },
           {
             title: 'Should we replace every American tool?',
-            desc: 'No, and we do not advise it. Many are excellent and some have no serious equivalent. Our rule: where the service is comparable, prefer a European supplier; where it is not, choose knowingly and keep a documented way out.',
+            desc: 'No, and we do not advise it. Many are excellent and some have no serious equivalent. We compare the options with you, European or not, and document how to switch.',
           },
           {
             title: 'How do you make custom software reversible?',
             desc: 'Through choices you can verify: the code in a repository in your name, widespread standards rather than an in-house framework, operating documentation, documented data exports, and control of the technical accounts signed over on request.',
           },
           {
-            title: 'Where do we start, concretely?',
+            title: 'Where should we start?',
             desc: 'With an inventory: who holds your accounts, your domain names, your code, your data? An audit of what you already run often shows the riskiest dependency is not the one you expected. It is also a far cheaper starting point than a forced migration.',
           },
         ],
@@ -677,7 +677,7 @@ export const en = {
         emailLabel: 'Your email address',
         emailPlaceholder: 'So that we can reply',
         messageLabel: 'Your message',
-        messagePlaceholder: 'What you do, where you are stuck, what you want to build.',
+        messagePlaceholder: 'Tell us about your project or ask us a question.',
         submit: 'Send message',
         sending: 'Sending…',
         success: 'Message sent. We will reply within 24 hours, seven days a week.',
@@ -734,9 +734,9 @@ export const en = {
       metaTitle: 'Privacy',
       metaDescription:
         'This site does not measure its audience and loads nothing from third parties. What we do with anything you send us.',
-      title: 'This site collects nothing about you.',
+      title: 'Privacy',
       intro:
-        'The shortest page on the site, and we would like to keep it that way. Here is exactly what happens when you read it.',
+        'Here is the data we receive when you visit this site or write to us, and how we use it.',
       sections: [
         {
           title: 'No tracking, no analytics',
@@ -793,7 +793,7 @@ export const en = {
     factsTitle: 'In short',
     facts: {
       who: { label: 'Who', value: '{company}, a software studio based in {city}.' },
-      shared: { label: 'Both plans', value: 'Unlimited requests, weekly updates and review by a second developer. No minimum term.' },
+      shared: { label: 'Both plans', value: 'Unlimited requests and review by a second developer. You can message us seven days a week. No minimum term.' },
       code: { label: 'The code', value: 'Rights transfer as you pay, in a repository in your name.' },
     },
     faqTitle: 'Frequently asked questions',
@@ -810,7 +810,7 @@ export const en = {
       description:
         'Custom business software for construction, manufacturing, wholesale, training, accounting and law firms, and real estate. Code and documentation handed over.',
       intro:
-        'The trades we build for most often. Yours is not listed? The method is the same: we start from the way you work.',
+        'Here are some examples of software we can develop for different industries. If your industry isn’t listed, get in touch.',
     },
   },
 
@@ -824,7 +824,7 @@ export const en = {
       description:
         'The development subscription set against a web agency, a freelancer, a day-rate consultancy and a hire: price, lead time, commitment, ownership of the code.',
       intro:
-        'There are other ways to get software built. We know them, and some will suit you better than we do. Here is when.',
+        'Depending on your project, you may be better off working with an agency, a freelancer or a consultancy, or hiring a developer. Here’s how these options compare with our subscription.',
     },
   },
 
@@ -863,7 +863,7 @@ export const en = {
     allPages: 'Every page',
     notFoundTitle: 'Page not found',
     notFoundIntro:
-      'No page lives at this address. Here are the pages of the site, along with the sitemap and the instructions written for agents.',
+      'There is no page at this address. The main pages of the site are listed below.',
   },
 
   footer: {

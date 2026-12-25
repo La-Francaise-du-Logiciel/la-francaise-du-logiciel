@@ -27,8 +27,8 @@ export const freelance: Comparison = {
         {
           kind: 'prose',
           paragraphs: [
-            'Un freelance a d’autres clients, des congés, et parfois une mission plus intéressante qui se présente. Quand il s’absente, votre logiciel attend. S’il arrête, ce qu’il savait de votre code part avec lui, sauf s’il l’a écrit quelque part.',
-            'Chez nous, votre dépôt n’est pas l’affaire d’une seule personne. Un second développeur relit chaque livraison avant qu’elle vous parvienne, et la documentation est tenue à jour au fil des demandes. Une absence ne suspend pas le travail.',
+            'Si votre freelance est le seul à connaître votre logiciel, son absence peut retarder les évolutions. S’il arrête la mission, la reprise par un autre développeur dépendra notamment de la documentation qu’il aura laissée.',
+            'Chez nous, votre dépôt n’est pas l’affaire d’une seule personne. Un second développeur relit chaque livraison avant qu’elle vous parvienne, et la documentation est tenue à jour au fil des demandes. Nous nous organisons pour ne pas être absents en même temps.',
           ],
         },
       ],
@@ -65,9 +65,9 @@ export const freelance: Comparison = {
         `Pour quelques jours isolés, un freelance peut coûter moins cher. Pour un besoin régulier, comparez sa facture mensuelle aux deux formules. ${monthlyRatesFr}`,
     },
     {
-      question: 'Que se passe-t-il si la personne qui suit mon projet s’absente ?',
+      question: 'Que se passe-t-il si l’un des deux développeurs s’absente ?',
       answer:
-        'Le travail continue. Le code, sa documentation et l’historique des demandes sont partagés par l’équipe, et rien ne repose sur la mémoire d’une seule personne.',
+        'Le travail continue avec l’autre développeur. Le code, sa documentation et l’historique des demandes sont partagés par l’équipe, et rien ne repose sur la mémoire d’une seule personne.',
     },
     {
       question: 'Puis-je garder mon freelance et prendre l’abonnement ?',
@@ -75,9 +75,9 @@ export const freelance: Comparison = {
         'Oui. Le dépôt est à votre nom et il peut y travailler aussi. Nous nous accordons avec lui sur qui traite quoi, et nos propres livraisons restent relues par nos ingénieurs.',
     },
     {
-      question: 'Qui me répond au quotidien ?',
+      question: 'Avec qui vais-je échanger ?',
       answer:
-        'Vous échangez directement avec les développeurs. Chaque semaine, nous passons en revue avec vous les livraisons et les priorités.',
+        'Vos deux interlocuteurs sont Vincent Wendling et Filipe Augusto, les cofondateurs de La Française du Logiciel.',
     },
     {
       question: 'Le code m’appartient-il, comme avec un freelance ?',

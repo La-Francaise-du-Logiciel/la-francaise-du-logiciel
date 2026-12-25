@@ -19,7 +19,7 @@ export const industrie: Sector = {
           kind: 'prose',
           paragraphs: [
             'La Française du Logiciel, studio de développement basé à Strasbourg, construit des logiciels sur mesure pour les PME industrielles : suivi de production en atelier, traçabilité, qualité et maintenance, branchés sur l’ERP que vous avez déjà.',
-            'Entre l’ERP qui tient les commandes et la comptabilité et les machines qui produisent, il y a souvent un vide comblé à la main : ordres de fabrication imprimés, temps notés sur papier et recopiés le soir, qualité tracée dans un classeur. C’est ce vide que nous équipons, avec [l’outil métier](/conseil) qui fait ce que l’ERP ne sait pas faire.',
+            'Même avec un ERP pour les commandes et la comptabilité, certains ateliers impriment les ordres de fabrication, recopient les temps de travail le soir et consignent les contrôles qualité dans un classeur. Nous développons un [outil métier](/conseil) pour gérer ces tâches en complément de votre ERP.',
           ],
         },
       ],
@@ -31,7 +31,7 @@ export const industrie: Sector = {
           kind: 'prose',
           paragraphs: [
             'Une GPAO ou un MES du commerce apporte un modèle complet, et le projet de déploiement qui va avec. Beaucoup d’ateliers n’en utilisent qu’une partie : voir les OF lancés, les pointer au poste, savoir où en est chaque commande. Nous construisons cette partie-là, à l’échelle de votre atelier.',
-            'L’opérateur saisit sur une tablette fixée au poste : début et fin d’opération, quantités bonnes et rebutées, cause d’arrêt. Deux ou trois gestes, pas un formulaire. Le chef d’atelier voit l’avancement en direct, et le TRS (OEE en anglais) se calcule à partir de ces saisies au lieu d’être estimé en fin de mois.',
+            'L’opérateur saisit sur une tablette fixée au poste : début et fin d’opération, quantités bonnes et rebutées, cause d’arrêt. Deux ou trois gestes suffisent. Le chef d’atelier voit l’avancement en direct, et le TRS (OEE en anglais) se calcule à partir de ces saisies au lieu d’être estimé en fin de mois.',
             'Quand une machine expose ses données, compteurs, états ou alarmes, par un protocole standard ou un fichier, l’outil peut les lire. Cela s’étudie machine par machine : nous ne programmons pas d’automates, et nous cadrons ce point avec vous et votre automaticien avant de le promettre.',
           ],
         },
@@ -103,7 +103,7 @@ export const industrie: Sector = {
     {
       question: 'Où sont hébergées nos données de production, et à qui appartient le logiciel ?',
       answer:
-        'Les données sont hébergées en Europe par défaut, sur des comptes à votre nom, et le code est livré dans un dépôt qui vous appartient. Si vous arrêtez, tout reste chez vous, sans frais de sortie.',
+        'Nous choisissons l’hébergeur avec vous, en Europe si vous le souhaitez. Les comptes sont à votre nom et le code est livré dans un dépôt qui vous appartient. Si vous arrêtez, tout reste chez vous, sans frais de sortie.',
     },
   ],
 }

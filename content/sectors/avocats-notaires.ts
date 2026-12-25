@@ -9,7 +9,7 @@ export const avocatsNotaires: Sector = {
   metaTitle: 'Logiciel sur mesure pour avocats et notaires',
   title: 'Logiciel sur mesure pour avocats et notaires.',
   description:
-    'Logiciel sur mesure pour avocats et notaires : délais, honoraires, suivi des ventes et successions, autour de votre logiciel de cabinet. Hébergé en Europe.',
+    'Logiciel sur mesure pour avocats et notaires : délais, honoraires, suivi des ventes et successions, autour de votre logiciel de cabinet. Hébergement européen possible.',
   published: '2026-09-06',
   updated: '2026-12-09',
   sections: [
@@ -30,7 +30,7 @@ export const avocatsNotaires: Sector = {
         {
           kind: 'prose',
           paragraphs: [
-            'Un délai de procédure manqué coûte plus cher que n’importe quel logiciel. L’outil calcule les échéances à partir des dates du dossier, les rappelle à l’avocat et à son collaborateur, et signale celles qui n’ont personne en face.',
+            'L’outil calcule les échéances à partir des dates du dossier, les rappelle à l’avocat et à son collaborateur, et signale celles qui n’ont personne en face.',
             'Le temps passé se saisit au fil de la journée, se rapproche de la convention d’honoraires du dossier et prépare la facture. À l’ouverture d’un dossier, la recherche de conflits d’intérêts porte sur les clients, les parties adverses et leurs dirigeants. Les vérifications LCB-FT gardent leur trace : pièces d’identité, analyse du risque, décision de l’avocat.',
             'Le RPVA et e-Barreau restent les canaux de la profession. Nous ne construisons pas de télé-procédure réglementée. L’outil prépare les pièces, note ce qui a été transmis et quand, et le dossier reste à jour sans ressaisie.',
           ],
@@ -56,7 +56,7 @@ export const avocatsNotaires: Sector = {
         {
           kind: 'prose',
           paragraphs: [
-            'Les données sont hébergées en Europe par défaut, sur des comptes ouverts à votre nom. Les droits d’accès suivent les dossiers : un collaborateur voit ce qui le concerne, une agence ne voit que son mandat, et les consultations peuvent être journalisées. C’est notre position sur la [souveraineté](/souverainete), appliquée à une profession qui n’a pas le droit de l’ignorer.',
+            'Nous choisissons l’hébergeur avec vous et les comptes sont ouverts à votre nom. Les données peuvent être confiées à un hébergeur soumis au droit européen. Les droits d’accès suivent les dossiers : un collaborateur voit ce qui le concerne, une agence ne voit que son mandat, et les consultations peuvent être journalisées. La page [souveraineté](/souverainete) détaille les questions à se poser.',
             'Si le cabinet tient déjà ses délais dans un outil maison dont personne ne connaît plus le fonctionnement, l’[audit](/audit) commence par établir ce qu’il calcule vraiment avant de décider s’il faut le garder.',
           ],
         },
@@ -82,7 +82,7 @@ export const avocatsNotaires: Sector = {
     {
       question: 'Où sont hébergées les données couvertes par le secret professionnel ?',
       answer:
-        'En Europe par défaut, chez un hébergeur soumis au droit européen, sur des comptes à votre nom. Les accès se règlent dossier par dossier et peuvent être journalisés.',
+        'Nous choisissons l’hébergeur avec vous et ouvrons les comptes à votre nom. Nous pouvons prévoir un hébergement en Europe auprès d’un prestataire soumis au droit européen. Les accès se règlent dossier par dossier et peuvent être journalisés.',
     },
     {
       question: 'Combien de temps faut-il pour avoir un premier outil en service ?',

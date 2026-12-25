@@ -20,7 +20,6 @@ export const strasbourg: Location = {
           kind: 'prose',
           paragraphs: [
             'La Française du Logiciel est un studio de développement immatriculé à Strasbourg, qui construit des logiciels métier et des applications web sur mesure pour les entreprises, les cabinets et les associations de Strasbourg et de l’Eurométropole.',
-            'Qu’on tape « développeur logiciel Strasbourg », « agence de développement Strasbourg » ou « logiciel sur mesure Strasbourg », le besoin derrière la recherche est souvent le même. Il vous faut un outil qui suit votre façon de travailler, construit par des gens que vous pouvez rencontrer.',
           ],
         },
       ],
@@ -33,7 +32,7 @@ export const strasbourg: Location = {
           paragraphs: [
             'Notre siège est à Strasbourg et une partie de l’équipe y vit. C’est nous qui venons chez vous : au cabinet, à l’atelier, à l’entrepôt du port ou dans les locaux de l’association.',
             'Le premier temps de [notre méthode](/methode) se passe chez vous quand c’est possible. Une matinée à regarder comment le travail se fait vaut mieux qu’un cahier des charges. On voit le classeur posé à côté de l’écran, la colonne du tableur que seule une personne comprend, la ressaisie de fin de journée. La restitution d’un audit et la passation d’un outil se font aussi autour d’une table, avec ceux qui vont s’en servir.',
-            'Entre deux rencontres, le travail avance à distance. Vous échangez chaque jour avec l’ingénieur qui suit votre compte, et un bilan hebdomadaire sert à remettre les demandes dans l’ordre qui vous arrange.',
+            'Entre deux rencontres, nous travaillons à distance. Vous pouvez modifier l’ordre des demandes à tout moment.',
           ],
         },
       ],
@@ -66,7 +65,7 @@ export const strasbourg: Location = {
           kind: 'prose',
           paragraphs: [
             'Avant de signer avec un prestataire strasbourgeois, nous ou un autre, posez trois questions. Qui écrit le code, et qui le relit ? À qui appartient le dépôt ? Que se passe-t-il le jour où vous arrêtez ?',
-            'Chez nous, un développeur cadre chaque demande et un second relit chaque livraison. L’IA accélère la production, elle ne livre jamais seule. Le dépôt est à votre nom dès le départ, et arrêter ne coûte rien de plus que le mois commencé.',
+            'Chez nous, un développeur cadre chaque demande et un second relit chaque livraison. Nous utilisons l’IA pour préparer du code, que nous vérifions et testons. Le dépôt est à votre nom dès le départ, et arrêter ne coûte rien de plus que le mois commencé.',
             'Vous classez vos demandes dans un tableau partagé. Nous traitons une demande à la fois avec Essentiel ou deux en parallèle avec Intensif. Pour reprendre un outil hérité, la première étape peut être un [audit](/audit).',
           ],
         },
@@ -82,7 +81,7 @@ export const strasbourg: Location = {
     {
       question: 'Pouvez-vous venir dans nos locaux à Strasbourg ?',
       answer:
-        'Oui. Notre siège est à Strasbourg : le cadrage, la restitution d’un audit ou la passation d’un outil peuvent se faire chez vous, dans l’Eurométropole. Le premier appel, d’une heure par téléphone ou en visio, est gratuit.',
+        'Oui. Notre siège est à Strasbourg : le cadrage, la restitution d’un audit ou la passation d’un outil peuvent se faire chez vous, dans l’Eurométropole. Le premier appel est gratuit et dure généralement une demi-heure, au téléphone ou en visio.',
     },
     {
       question: 'Notre logiciel peut-il fonctionner en français et en allemand ?',
@@ -92,7 +91,7 @@ export const strasbourg: Location = {
     {
       question: 'Où sont hébergées les données, y compris les données de santé ?',
       answer:
-        'Nos projets sont hébergés en Europe par défaut, chez un hébergeur facturé à votre nom. Si l’outil traite des données de santé, nous retenons un hébergeur certifié HDS, comme la loi l’impose.',
+        'Nous choisissons avec vous l’hébergeur, qui vous facture directement. Nous pouvons prévoir un hébergement en Europe. Pour les données de santé, nous retenons un hébergeur certifié HDS, avec un stockage dans l’Espace économique européen.',
     },
     {
       question: 'Que se passe-t-il si nous arrêtons l’abonnement ?',

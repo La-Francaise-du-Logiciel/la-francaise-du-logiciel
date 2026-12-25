@@ -19,7 +19,7 @@ export const btp: Sector = {
           kind: 'prose',
           paragraphs: [
             'La Française du Logiciel, studio de développement basé à Strasbourg, construit des logiciels sur mesure pour les entreprises du bâtiment et des travaux publics : devis et métrés, situations de travaux, sous-traitance et suivi de chantier, reliés entre eux.',
-            'Sur beaucoup de chantiers, le logiciel s’appelle encore Excel, WhatsApp et un classeur dans la camionnette. Les métrés se retapent du plan au devis, puis du devis à la situation, et la facturation attend que quelqu’un ait une soirée à y consacrer.',
+            'Sur beaucoup de chantiers, les équipes utilisent encore Excel, WhatsApp et un classeur dans la camionnette. Les métrés se retapent du plan au devis, puis du devis à la situation, et la facturation attend que quelqu’un ait une soirée à y consacrer.',
             'Batappli, Onaya, EBP Bâtiment, Obat : les logiciels BTP du marché couvrent le devis et la facture de la plupart des entreprises. Quand votre façon de chiffrer ou de suivre un chantier ne rentre pas dans leurs cases, nous construisons [la partie qui manque](/conseil), ou le lien entre ces outils et le reste, s’ils exposent une API ou des exports.',
           ],
         },
@@ -56,7 +56,7 @@ export const btp: Sector = {
           kind: 'prose',
           paragraphs: [
             'Le planning et l’affectation des équipes se consultent sur téléphone. Les bons d’intervention et les attachements se signent sur place, les photos se rangent d’elles-mêmes au bon lot et à la bonne date. Si le réseau saute au sous-sol, la saisie attend son retour au lieu de se perdre.',
-            'En fin de chantier, les réserves relevées en photo alimentent le PV de réception, leur levée se suit point par point, et le DOE se compose à partir des documents classés pendant les travaux. Personne ne passe sa dernière semaine à chercher des PDF. Nous dessinons ces écrans avec ceux qui les utiliseront, comme le décrit [notre méthode](/methode).',
+            'En fin de chantier, les réserves relevées en photo alimentent le PV de réception, leur levée se suit point par point, et le DOE se compose à partir des documents classés pendant les travaux. Nous dessinons ces écrans avec ceux qui les utiliseront, comme le décrit [notre méthode](/methode).',
           ],
         },
       ],
@@ -103,7 +103,7 @@ export const btp: Sector = {
     {
       question: 'Les données de chantier et le code nous appartiennent-ils ?',
       answer:
-        'Oui. Les données sont hébergées en Europe par défaut, sur des comptes à votre nom, et le code est livré dans un dépôt à votre nom avec sa documentation. Si vous arrêtez l’abonnement, tout reste chez vous, sans frais de sortie.',
+        'Oui. Les données sont hébergées sur des comptes à votre nom, et le code est livré dans un dépôt à votre nom avec sa documentation. Nous pouvons choisir un hébergeur européen si vous le souhaitez. Si vous arrêtez l’abonnement, tout reste chez vous, sans frais de sortie.',
     },
   ],
 }

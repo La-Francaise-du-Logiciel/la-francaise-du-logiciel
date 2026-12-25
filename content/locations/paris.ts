@@ -20,7 +20,7 @@ export const paris: Location = {
           kind: 'prose',
           paragraphs: [
             'La Française du Logiciel développe des [logiciels métier et des applications web sur mesure](/conseil) pour les PME et les associations parisiennes, par abonnement mensuel.',
-            'Une partie de l’équipe vit en région parisienne. Un cadrage dans vos locaux, une restitution d’audit, un point d’étape autour d’une vraie table : à Paris, cela s’organise en quelques jours. Et une partie de notre infrastructure tourne déjà ici : Tensel, notre plateforme d’hébergement d’applications, opère ses serveurs à Paris.',
+            'Une partie de l’équipe vit en région parisienne. À Paris, nous pouvons organiser en quelques jours un rendez-vous dans vos locaux pour un cadrage, une restitution d’audit ou un point d’étape. Et une partie de notre infrastructure tourne déjà ici : Tensel, notre plateforme d’hébergement d’applications, opère ses serveurs à Paris.',
           ],
         },
       ],
@@ -33,7 +33,7 @@ export const paris: Location = {
           paragraphs: [
             'C’est souvent la première question. Un développeur freelance parle directement avec vous et va vite sur un besoin précis. Mais il est seul : s’il tombe malade, prend une mission plus longue ailleurs ou change de métier, votre outil s’arrête avec lui, et personne n’a relu son code.',
             'Une agence apporte une équipe, et avec elle des intermédiaires. Un chef de projet se place entre vous et le développeur, le devis couvre la structure, et le dépôt reste parfois au nom de l’agence.',
-            'Nous sommes entre les deux. Vous parlez chaque jour avec l’ingénieur qui cadre vos demandes et relit chaque livraison. Le code est dans un dépôt à votre nom. Et comme nous travaillons à distance, aucun loyer parisien ne se retrouve dans nos prix.',
+            'Nous sommes entre les deux. Vous échangez directement avec les deux développeurs qui cadrent vos demandes. L’un développe, l’autre relit chaque livraison. Le code est dans un dépôt à votre nom.',
           ],
         },
       ],
@@ -69,7 +69,7 @@ export const paris: Location = {
     {
       question: 'Faut-il être à Paris pour travailler avec vous ?',
       answer:
-        'Non. La Française du Logiciel travaille à distance par défaut, avec des échanges quotidiens et un bilan chaque semaine. Une partie de l’équipe vit en région parisienne, ce qui permet un cadrage ou une restitution d’audit dans vos locaux quand cela vaut le déplacement.',
+        'Non. Nous travaillons généralement à distance. Une partie de l’équipe vit en région parisienne, ce qui nous permet de venir dans vos locaux pour le cadrage d’un projet ou la restitution d’un audit.',
     },
     {
       question: 'Combien coûte un logiciel sur mesure à Paris ?',

@@ -32,7 +32,7 @@ export const alsace: Location = {
           kind: 'prose',
           paragraphs: [
             'Le cadrage d’un projet et la restitution d’un audit se font chez vous. Un processus industriel se comprend mieux devant la machine ou le quai de chargement qu’en réunion vidéo, alors nous nous déplaçons jusqu’à l’usine, au dépôt ou au bureau.',
-            'Le reste avance à distance. Une PME de Colmar ou de Saverne n’a pas besoin d’un développeur dans ses murs pour voir son outil progresser. Elle échange chaque jour avec l’ingénieur qui suit son compte, teste les livraisons quand elles arrivent, et fait un bilan chaque semaine pour réordonner les demandes. La passation de l’outil à l’équipe d’atelier peut aussi se faire sur place.',
+            'Nous poursuivons le développement à distance. Vous testez les livraisons à mesure qu’elles arrivent et vous pouvez modifier l’ordre des demandes à tout moment. La passation de l’outil à l’équipe d’atelier peut aussi se faire sur place.',
           ],
         },
       ],
@@ -73,7 +73,7 @@ export const alsace: Location = {
     {
       question: 'Vous déplacez-vous à Mulhouse, Colmar ou Haguenau ?',
       answer:
-        'Oui. Le cadrage d’un projet et la restitution d’un audit se font dans vos locaux, partout en Alsace. Le développement avance ensuite à distance, avec des échanges quotidiens et un bilan chaque semaine.',
+        'Oui. Le cadrage d’un projet et la restitution d’un audit se font dans vos locaux, partout en Alsace. Le développement se poursuit ensuite à distance.',
     },
     {
       question: 'Travaillez-vous avec des entreprises qui ont des clients allemands ou suisses ?',

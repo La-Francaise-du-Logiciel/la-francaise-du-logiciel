@@ -32,7 +32,7 @@ export const pourquoiNousLancons: Article = {
           paragraphs: [
             'Pendant vingt ans, choisir un fournisseur américain était le choix raisonnable : meilleur, moins cher, mieux intégré. Nous avons fait ce choix nous-mêmes, longtemps, et sans regret. Mais ce n’est plus vrai partout, et le risque juridique, lui, n’a fait que grandir.',
             'Le problème n’est pas la qualité de ces outils. C’est la position dans laquelle ils placent celui qui en dépend : un changement de tarif, de conditions ou de politique, et vous n’avez aucun recours. Une entreprise qui ne maîtrise ni son code, ni ses données, ni les comptes qui font fonctionner son logiciel ne possède pas son outil de travail. Elle le loue, à des conditions qu’elle ne négocie pas.',
-            'Nous détaillons cette position dans [nos convictions](/convictions), et ce qu’elle change concrètement sur la page consacrée à la [souveraineté numérique](/souverainete). En deux mots : la souveraineté est la capacité de choisir ses dépendances et d’en sortir. Elle ne se décrète pas, elle se construit projet par projet.',
+            'Nous détaillons cette position dans [nos convictions](/convictions), et ce qu’elle change concrètement sur la page consacrée à la [souveraineté numérique](/souverainete). En deux mots : la souveraineté est la capacité de choisir ses dépendances et d’en sortir.',
           ],
         },
       ],
@@ -63,18 +63,18 @@ export const pourquoiNousLancons: Article = {
       ],
     },
     {
-      title: 'Ce sur quoi vous pouvez nous tenir',
+      title: 'Nos engagements',
       blocks: [
         {
           kind: 'prose',
           paragraphs: [
-            'Voici des engagements que vous pouvez vérifier dès le premier mois :',
+            'Vous pouvez vérifier ces engagements dès le premier mois.',
           ],
         },
         {
           kind: 'bullets',
           items: [
-            'Un seul interlocuteur, du premier échange jusqu’à la livraison.',
+            'Deux interlocuteurs, Vincent et Filipe, du premier échange jusqu’à la livraison.',
             'Une première réponse sous 24 heures, 7 jours sur 7.',
             '100 % du code et de la documentation livrés, sans rétention.',
             'Un ingénieur qui relit chaque livraison avant qu’elle parte.',
@@ -84,7 +84,7 @@ export const pourquoiNousLancons: Article = {
           kind: 'prose',
           paragraphs: [
             'Ce site est à l’image du reste : pas de mesure d’audience, aucune ressource chargée depuis un serveur tiers, et chaque page se lit aussi en markdown pour les agents. Vous pouvez le vérifier depuis l’onglet réseau de votre navigateur.',
-            'Si vous avez un projet, un existant à examiner, ou simplement une question : [écrivez-nous](/contact). Le premier échange ne vous engage à rien, et vous parlez directement à ceux qui construisent.',
+            'Vous avez un projet, un logiciel à faire examiner ou simplement une question ? [Écrivez-nous](/contact). Vous échangez directement avec nous, sans engagement.',
           ],
         },
       ],

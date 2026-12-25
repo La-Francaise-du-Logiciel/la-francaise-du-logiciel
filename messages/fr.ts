@@ -86,10 +86,10 @@ export const fr = {
       pause: 'Suspendre la démonstration',
       resume: 'Reprendre la démonstration',
       title: 'De la demande à la livraison.',
-      intro: 'Dans cet exemple fictif, la Menuiserie Morel veut réserver le bois en stock dès l’envoi d’un devis. Suivez la demande dans son tableau Essentiel.',
-      label: 'Exemple : la file de demandes d’une menuiserie',
+      intro: 'Imaginons une menuiserie qui souhaite réserver le bois nécessaire dès qu’elle envoie un devis.',
+      label: 'Démonstration du suivi des demandes d’une menuiserie',
       description:
-        'Démonstration animée, client fictif. La file de demandes de la Menuiserie Morel : la cliente ajoute une demande et en remonte une autre en tête de file ; une demande terminée passe dans « Livré, à valider », la suivante démarre. Puis la fonction livrée s’ouvre dans son outil de commandes : à la création d’un devis, le bois est vérifié et réservé dans le stock.',
+        'Dans cette démonstration, Claire Morel ajoute une demande et place la correction du planning en tête de liste. La modification qui relie les devis au stock de bois passe dans « Livré, à valider ». Le travail sur le planning commence. Claire ouvre ensuite son logiciel de commandes, qui vérifie le stock et réserve le bois à l’envoi du devis.',
       bar: {
         queueTitle: 'Menuiserie Morel',
         queueUrl: 'francaisedulogiciel.fr/demandes',
@@ -133,13 +133,13 @@ export const fr = {
         brandInitials: 'MM',
         nav: ['Tableau de bord', 'Commandes', 'Devis', 'Clients', 'Planning atelier', 'Stock bois'],
         hosted: 'Hébergé en France',
-        owned: 'Code et données à la menuiserie',
+        owned: 'Le code et les données sont à vous.',
         title: 'Commandes',
         subtitle: 'Semaine 50 · 24 en cours',
         filter: 'Filtrer',
         create: '+ Nouvelle commande',
         noticeTag: 'Nouveau',
-        notice: 'Chaque devis vérifie et réserve le bois en stock.',
+        notice: 'Le logiciel vérifie le stock et réserve le bois à l’envoi du devis.',
         pipeline: { devis: 'Devis', validee: 'Validées', fab: 'En fabrication', pose: 'Pose', livree: 'Livrées' },
         columns: ['N°', 'Client', 'Ouvrage', 'Essence', 'Montant HT', 'Statut'],
         status: { devis: 'Devis', fab: 'En fabrication', pose: 'Pose', livree: 'Livrée', sent: 'Devis envoyé' },
@@ -197,7 +197,7 @@ export const fr = {
         items: [
           'Vous ajoutez autant de demandes que vous voulez et vous fixez les priorités.',
           'Un second développeur relit chaque livraison.',
-          'Vous suivez l’avancement avec nous et nous faisons le bilan chaque semaine.',
+          'Vous suivez l’avancement et pouvez nous écrire 7 jours sur 7.',
           'Nous corrigeons en priorité nos bugs signalés dans les 30 jours suivant la livraison.',
           'Nous vous cédons le code au fur et à mesure des paiements.',
           'Vous arrêtez quand vous voulez. Le mois commencé reste dû.',
@@ -219,11 +219,11 @@ export const fr = {
         { key: 'code', text: 'Le code vous est cédé à mesure des paiements.' },
         { key: 'docs', text: 'La documentation explique chaque choix.' },
         { key: 'access', text: 'Maquettes, données et accès sont à vous.' },
-        { key: 'leave', text: 'Vous partez quand vous voulez, avec tout.' },
+        { key: 'leave', text: 'Si vous arrêtez, vous gardez tout.' },
       ],
       repo: {
         description:
-          'Le dépôt de code d’un client fictif, Menuiserie Morel : arborescence avec README, documentation et code, historique des modifications, et propriétaire du dépôt : Menuiserie Morel.',
+          'Exemple de dépôt de code pour la Menuiserie Morel. Il contient le fichier README, la documentation, le code source et l’historique des modifications. L’animation montre le transfert du dépôt à la menuiserie.',
         owner: 'menuiserie-morel',
         name: 'commandes',
         /* `group` ties each line to the commits that touch it. */
@@ -260,8 +260,8 @@ export const fr = {
     },
 
     founders: {
-      title: 'Vous parlez à ceux qui construisent.',
-      lede: 'Vous échangez directement avec nous. L’un développe, l’autre relit chaque livraison. Chaque semaine, nous faisons le point avec vous.',
+      title: 'Vous parlez directement aux développeurs.',
+      lede: 'Nous sommes vos deux interlocuteurs. L’un développe, l’autre relit chaque livraison.',
       /* `portrait` is a path under public/, without the suffixes of the two
          files scripts/build-portraits.mjs makes. */
       /** Alt text of a portrait; {name} is the founder's name. */
@@ -307,12 +307,12 @@ export const fr = {
         {
           question: 'Et pour un produit complet à créer de zéro ?',
           answer:
-            'Parlons d’abord de la première version à mettre entre les mains de vos utilisateurs. Nous verrons ensemble si le projet se prête à des livraisons successives par abonnement.',
+            'Parlons d’abord de la première version dont vos utilisateurs ont besoin. Nous verrons ensemble si le projet se prête à des livraisons successives par abonnement.',
         },
         {
           question: 'Combien de demandes pouvez-vous livrer en un mois ?',
           answer:
-            'Cela dépend de leur taille. Nous précisons ensemble les étapes de chaque demande et faisons le bilan chaque semaine. Le nombre de demandes dans la file est illimité. Les délais ne sont pas garantis.',
+            'Cela dépend de leur taille. Nous précisons ensemble les étapes de chaque demande. Le nombre de demandes dans la file est illimité. Les délais ne sont pas garantis.',
         },
         {
           question: 'Vous reprenez un logiciel existant ?',
@@ -332,7 +332,7 @@ export const fr = {
         {
           question: 'Comment arrêter l’abonnement ?',
           answer:
-            'Vous pouvez arrêter sans engagement de durée. Le mois commencé reste dû. Vous gardez le dépôt, la documentation et les accès. Le code vous est cédé à mesure des paiements.',
+            'Vous pouvez arrêter quand vous voulez. Le mois commencé reste dû. Vous gardez le dépôt, la documentation et les accès. Le code vous est cédé à mesure des paiements.',
         },
       ],
     },
@@ -348,12 +348,12 @@ export const fr = {
   approach: {
     title: 'Comment nous travaillons.',
     intro:
-      'Vous fixez les priorités. Nous avançons sur une demande avec Essentiel ou deux en parallèle avec Intensif. Chaque semaine, nous faisons le point ensemble.',
+      'Vous fixez les priorités. Nous avançons sur une demande avec Essentiel ou deux en parallèle avec Intensif. Vous pouvez nous écrire 7 jours sur 7.',
     steps: [
       {
         num: '01',
         title: 'Vous demandez',
-        desc: 'Quelques lignes suffisent. Nous revenons vers vous avec les questions qui manquent, puis avec un périmètre et des étapes. Il arrive que nous vous déconseillions la moitié de ce que vous aviez imaginé.',
+        desc: 'Décrivez-nous votre besoin en quelques lignes. Nous vous posons quelques questions, puis nous définissons ensemble ce que nous allons développer et dans quel ordre. Nous vous signalons aussi les fonctionnalités qui nous semblent superflues.',
       },
       {
         num: '02',
@@ -390,8 +390,8 @@ export const fr = {
         desc: 'Nous préférons un outil simple que vos équipes utilisent à un outil complet qu’elles évitent. Quitte à vous déconseiller des fonctionnalités en cours de route.',
       },
       {
-        title: 'Européen par préférence',
-        desc: 'À niveau de service comparable, nous préférons les fournisseurs européens. Le choix reste expliqué et adapté à votre contexte.',
+        title: 'Le choix des fournisseurs',
+        desc: 'Nous pouvons vous proposer des fournisseurs européens. Nous vous expliquons les avantages et les limites de chaque solution, notamment pour la protection de vos données.',
       },
       {
         title: 'Réversible',
@@ -403,7 +403,7 @@ export const fr = {
   contact: {
     title: 'Dites-nous ce qui vous amène.',
     intro:
-      'Un projet précis, une idée encore floue, ou un existant sur lequel vous voulez un avis extérieur. Le premier échange ne vous engage à rien, et vous parlez directement à ceux qui construisent.',
+      'Vous avez une idée de projet ou vous souhaitez un avis sur un logiciel existant ? Vous échangez directement avec nous, sans engagement.',
     email: 'contact@francaisedulogiciel.fr',
     write: 'Nous écrire',
     responseTime: 'Premier contact sous 24 heures, 7 jours sur 7',
@@ -423,21 +423,21 @@ export const fr = {
         'Sites, logiciels métier et automatisations par abonnement. Vous fixez les priorités, nous développons et relisons chaque livraison.',
       title: 'Nous construisons l’outil qui manque à votre équipe.',
       intro:
-        'Un logiciel métier sur mesure n’est utile que si vos équipes l’ouvrent tous les matins sans y penser. C’est le seul critère qui nous intéresse.',
+        'Nous développons des logiciels adaptés à la façon dont vos équipes travaillent, à partir de vos outils actuels et de vos règles de gestion.',
       build: {
         title: 'Ce que nous construisons',
         items: [
           {
             title: 'Sites et applications web',
-            desc: 'Site public, espace client, back-office, outil interne. Nous nous occupons aussi des performances et du référencement : un site lent vous coûte des clients avant même qu’ils ne vous lisent.',
+            desc: 'Nous développons des sites publics, des espaces clients, des back-offices et des outils internes. Nous nous occupons aussi des performances et du référencement.',
           },
           {
             title: 'Logiciels métier',
-            desc: 'L’outil qui remplace le tableur partagé, les relances par e-mail et les doubles saisies. Il suit vos règles de gestion, pas celles d’un éditeur qui vend le même produit à tout le monde.',
+            desc: 'Nous développons un outil qui reprend vos règles de gestion, remplace vos tableurs partagés, automatise les relances par e-mail et évite les doubles saisies.',
           },
           {
             title: 'Automatisation et intelligence artificielle',
-            desc: 'Des scripts, des intégrations entre vos outils existants, parfois un modèle de langage. Nous vous dirons aussi quand l’IA n’apporte rien à votre problème, ce qui arrive souvent.',
+            desc: 'Nous automatisons certaines tâches à l’aide de scripts ou en reliant vos logiciels entre eux. Nous vous indiquons quand un modèle de langage peut être utile et quand vous pouvez vous en passer.',
           },
           {
             title: 'Reprise d’existant',
@@ -450,13 +450,13 @@ export const fr = {
         items: [
           { title: 'Choisissez votre formule', desc: 'Essentiel fait avancer une demande à la fois. Intensif permet d’en traiter deux en parallèle.' },
           { title: 'Fixez les priorités', desc: 'Ajoutez vos demandes sans limite dans le tableau partagé. Pour une refonte, commencez par exemple par la page que vos clients utilisent le plus.' },
-          { title: 'Suivez les livraisons', desc: 'Un second développeur relit chaque livraison. Nous faisons le bilan avec vous chaque semaine.' },
+          { title: 'Suivez les livraisons', desc: 'Un second développeur relit chaque livraison, puis nous vous la présentons pour validation.' },
           { title: 'Gardez la main', desc: 'Le code vous est cédé à mesure des paiements. Vous pouvez arrêter à tout moment, le mois commencé reste dû.' },
         ],
       },
       deliver: {
         title: 'Ce que vous récupérez',
-        intro: 'À la fin d’un projet, tout est chez vous. Ce n’est pas une option payante.',
+        intro: 'À la fin du projet, nous vous remettons tout ce que nous avons produit, sans supplément.',
         items: [
           { title: 'Le code source', desc: 'Dans votre dépôt, à votre nom, avec l’historique complet.' },
           {
@@ -481,7 +481,7 @@ export const fr = {
       sectors: {
         title: 'Pour quels métiers',
         intro:
-          'Le sur mesure prend tout son sens là où les logiciels du marché imposent leurs cases. Quelques métiers où nous savons quoi construire :',
+          'Voici quelques exemples de logiciels que nous pouvons développer selon votre métier.',
       },
     },
 
@@ -489,7 +489,7 @@ export const fr = {
       metaTitle: 'Audit applicatif et reprise d’existant',
       metaDescription:
         'Audit applicatif du code, du déploiement et des données : risques, coûts de maintenance, plan de remise à niveau et comparaison entre reprendre et refaire.',
-      title: 'Avant de reprendre ou de refaire, il faut savoir ce qui existe vraiment.',
+      title: 'Audit de votre application existante.',
       intro:
         'Dans le cadre de l’abonnement, nous pouvons commencer la reprise de votre application par un audit. Nous examinons le code, les données et le déploiement pour décider avec vous des premières demandes.',
       scope: {
@@ -505,11 +505,11 @@ export const fr = {
           },
           {
             title: 'Les données',
-            desc: 'Structure, qualité, doublons, droits d’accès, flux et migrations à prévoir. Une refonte réussie commence souvent par comprendre ce qui doit survivre.',
+            desc: 'Nous examinons la structure et la qualité des données, les doublons, les droits d’accès et les flux. Nous identifions les données à conserver et les migrations à prévoir.',
           },
           {
             title: 'Les coûts cachés',
-            desc: 'Licences, factures d’infrastructure, opérations manuelles et temps passé à contourner l’outil. Le coût réel ne se lit pas seulement dans le code.',
+            desc: 'Nous examinons les dépenses de licences et d’infrastructure, les opérations manuelles et le temps que vos équipes passent à contourner les limites du logiciel.',
           },
         ],
       },
@@ -523,7 +523,7 @@ export const fr = {
       deliver: {
         title: 'Ce que vous récupérez',
         intro:
-          'Pas un document réservé aux développeurs : une base de décision que la direction, les équipes métier et l’équipe technique peuvent lire ensemble.',
+          'Le rapport s’adresse à la direction, aux équipes métier et aux développeurs. Il vous aide à décider s’il vaut mieux reprendre le logiciel ou le refaire.',
         items: [
           {
             title: 'Un rapport lisible',
@@ -561,22 +561,22 @@ export const fr = {
         ],
       },
       decision: {
-        title: 'Un audit n’est pas un prétexte pour tout refaire',
+        title: 'Reprendre ou refaire',
         paragraphs: [
           'Une base de code imparfaite peut encore être saine, rentable à conserver et tout à fait reprenable. Nous distinguons les défauts gênants des risques qui menacent l’activité.',
           'Si l’existant peut être stabilisé, nous proposons un chemin pour le reprendre par étapes. Si repartir coûte moins cher ou présente moins de risques à moyen terme, nous l’expliquons avec les mêmes chiffres.',
         ],
-        pull: 'La conclusion doit rester valable même si vous confiez la suite à quelqu’un d’autre.',
+        pull: 'Vous pouvez utiliser notre rapport pour confier la suite à une autre équipe.',
       },
     },
 
     methode: {
       metaTitle: 'Notre méthode de développement logiciel',
       metaDescription:
-        'Du tableau partagé à la livraison, découvrez les priorités, la relecture par un second développeur et le bilan hebdomadaire.',
+        'Du tableau partagé à la livraison, découvrez les priorités, la relecture par un second développeur et la validation avec vous.',
       title: 'Comment nous travaillons.',
       intro:
-        'Vous fixez les priorités. Nous avançons sur une demande avec Essentiel ou deux en parallèle avec Intensif. Chaque semaine, nous faisons le point ensemble.',
+        'Vous fixez les priorités. Nous avançons sur une demande avec Essentiel ou deux en parallèle avec Intensif. Vous pouvez nous écrire 7 jours sur 7.',
       stepsTitle: 'Le parcours d’une demande',
       refusals: {
         title: 'Ce que nous ne faisons pas',
@@ -590,7 +590,7 @@ export const fr = {
             desc: 'Pas de framework maison, pas de dépendance à une personne. Une autre équipe doit pouvoir prendre la suite en lisant le dépôt.',
           },
           {
-            title: 'Une dépendance impossible à quitter',
+            title: 'Des comptes techniques que vous ne pourriez pas récupérer',
             desc: 'Nous pouvons administrer les comptes techniques pendant la mission. Si vous reprenez la main, nous vous en transférons le contrôle complet avec la documentation nécessaire, sans interruption de service.',
           },
         ],
@@ -600,15 +600,15 @@ export const fr = {
     convictions: {
       metaTitle: 'Convictions',
       metaDescription:
-        'Pourquoi nous concevons des logiciels utiles, réversibles et fondés sur des dépendances choisies plutôt que subies.',
-      title: 'Rendre la dépendance choisie, plutôt que subie.',
+        'Pourquoi nous privilégions les standards ouverts, la maîtrise de vos données et la possibilité de changer de fournisseur.',
+      title: 'Vous devez pouvoir changer de fournisseur.',
       intro: 'Ce que nous pensons, et ce que cela change concrètement dans nos projets.',
       valuesTitle: 'Ce que cela change, concrètement',
       paragraphs: [
         'Nous ne pensons pas que les outils américains soient mauvais. La plupart sont excellents, et nous les avons utilisés pendant des années. Le problème n’est pas leur qualité, c’est la position dans laquelle ils placent celui qui en dépend : un changement de tarif, de conditions ou de politique, et vous n’avez aucun recours.',
         'Une entreprise qui ne maîtrise ni son code, ni ses données, ni sa capacité à récupérer les comptes qui font fonctionner son logiciel ne possède pas vraiment son outil de travail. Elle le loue, à des conditions qu’elle ne négocie pas.',
-        'Notre métier est de rendre cette dépendance choisie plutôt que subie : standards ouverts, exports documentés, contrôle des comptes transférable et choix de fournisseurs expliqué. Nous préférons une solution européenne quand elle répond au besoin, sans en faire une promesse déconnectée de votre contexte.',
-        'C’est ce que nous entendons par souveraineté numérique : la capacité de choisir ses dépendances et d’en sortir. Ce n’est pas une prestation d’hébergement, mais un critère de conception pour chaque logiciel et notre cap de long terme.',
+        'Nous utilisons des standards ouverts et documentons les exports de données. Nous vous expliquons le choix des fournisseurs et vous transférons le contrôle des comptes sur demande. Si la souveraineté est un enjeu pour vous, nous pouvons vous proposer des solutions européennes.',
+        'C’est ce que nous entendons par souveraineté numérique : la capacité de choisir ses dépendances et d’en sortir.',
       ],
       sovereigntyLink: 'La souveraineté numérique, en pratique',
     },
@@ -616,15 +616,15 @@ export const fr = {
     souverainete: {
       metaTitle: 'Souveraineté numérique',
       metaDescription:
-        'Ce que la souveraineté numérique change pour une PME : logiciels réversibles, données maîtrisées et fournisseurs européens choisis plutôt que subis.',
-      title: 'La souveraineté numérique est une capacité, pas un label.',
+        'La souveraineté numérique pour une PME : propriété du code, contrôle des données, choix des fournisseurs et possibilité d’un hébergement en Europe.',
+      title: 'La souveraineté numérique pour une PME.',
       intro:
         'Pouvoir choisir ses dépendances, et pouvoir en sortir. Voici ce que cela signifie pour vos logiciels, vos données et vos fournisseurs.',
       definition: {
         paragraphs: [
           'On parle beaucoup de souveraineté numérique, souvent comme d’un label ou d’une offre d’hébergement. Notre définition est plus terre à terre : une entreprise est souveraine sur son outil informatique quand elle peut choisir ses dépendances et en sortir sans mettre son activité en danger.',
           'Le test est simple. Si votre éditeur double ses tarifs, si votre prestataire cesse de répondre, si un fournisseur change ses conditions du jour au lendemain : que se passe-t-il ? Si la réponse est « nous n’avons pas le choix », vous ne possédez pas votre outil de travail. Vous le louez, à des conditions que vous ne négociez pas.',
-          'La souveraineté ne se décrète pas, elle se construit projet par projet : dans le choix des standards, l’endroit où sont hébergées les données, la propriété du code et le contrôle des comptes techniques.',
+          'La souveraineté numérique dépend du choix des standards, de l’endroit où sont hébergées les données, de la propriété du code et du contrôle des comptes techniques.',
         ],
       },
       practice: {
@@ -643,8 +643,8 @@ export const fr = {
             desc: 'Hébergement, domaines, e-mails : nous pouvons les administrer pendant la mission, et nous vous en transférons le contrôle complet sur demande.',
           },
           {
-            title: 'Des fournisseurs européens par préférence',
-            desc: 'À service comparable, nous choisissons un fournisseur soumis au droit européen. Et quand l’alternative sérieuse n’existe pas, nous vous le disons.',
+            title: 'Les solutions européennes',
+            desc: 'Nous pouvons vous proposer des fournisseurs européens. Quand il n’existe pas d’alternative adaptée à vos besoins, nous vous le disons.',
           },
         ],
       },
@@ -661,15 +661,15 @@ export const fr = {
         items: [
           {
             title: 'Qu’est-ce qu’un logiciel souverain ?',
-            desc: 'Un logiciel dont vous maîtrisez le code, les données et les comptes techniques qui le font fonctionner. Vous pouvez le confier à l’équipe de votre choix, l’héberger où vous voulez et en sortir avec vos données : la souveraineté se mesure au coût du départ, pas au drapeau sur la plaquette.',
+            desc: 'Un logiciel dont vous maîtrisez le code, les données et les comptes techniques qui le font fonctionner. Vous pouvez en confier la maintenance à l’équipe de votre choix, changer d’hébergeur et récupérer vos données.',
           },
           {
             title: 'Souveraineté et hébergement en Europe, est-ce la même chose ?',
-            desc: 'Non. Héberger en Europe protège vos données du droit extra-européen, mais un logiciel hébergé à Paris dont vous ne possédez ni le code ni les exports reste une location. L’hébergement est un élément de la réponse ; la réversibilité est le critère.',
+            desc: 'Non. Un hébergeur américain peut stocker vos données en Europe tout en restant soumis au droit américain. Il faut examiner où les données sont stockées, quelles lois s’appliquent à l’hébergeur et ce que vous pouvez récupérer en changeant de prestataire.',
           },
           {
             title: 'Faut-il remplacer tous ses outils américains ?',
-            desc: 'Non, et nous ne le conseillons pas. Beaucoup sont excellents et certains n’ont pas d’équivalent sérieux. Notre règle : à service comparable, préférer un fournisseur européen ; sinon, choisir en connaissance de cause et garder une porte de sortie documentée.',
+            desc: 'Non, et nous ne le conseillons pas. Beaucoup sont excellents et certains n’ont pas d’équivalent sérieux. Nous comparons avec vous les solutions possibles, européennes ou non, et nous documentons la façon d’en changer.',
           },
           {
             title: 'Comment garantir la réversibilité d’un logiciel sur mesure ?',
@@ -702,7 +702,7 @@ export const fr = {
         emailLabel: 'Votre adresse e-mail',
         emailPlaceholder: 'Pour pouvoir vous répondre',
         messageLabel: 'Votre message',
-        messagePlaceholder: 'Ce que vous faites, ce qui vous coince, ce que vous voulez construire.',
+        messagePlaceholder: 'Décrivez-nous votre projet ou posez-nous votre question.',
         submit: 'Envoyer le message',
         sending: 'Envoi en cours…',
         success: 'Message envoyé. Nous vous répondons sous 24 heures, 7 jours sur 7.',
@@ -756,9 +756,9 @@ export const fr = {
       metaTitle: 'Confidentialité',
       metaDescription:
         'Ce site ne mesure pas son audience et ne charge aucun service tiers. Ce que nous faisons des données que vous nous envoyez.',
-      title: 'Ce site ne collecte rien sur vous.',
+      title: 'Confidentialité',
       intro:
-        'La page la plus courte du site, et nous aimerions qu’elle le reste. Voici précisément ce qui se passe quand vous la consultez.',
+        'Voici les données que nous recevons lorsque vous consultez ce site ou que vous nous écrivez, et l’usage que nous en faisons.',
       sections: [
         {
           title: 'Aucun suivi, aucune mesure d’audience',
@@ -822,7 +822,7 @@ export const fr = {
     factsTitle: 'En bref',
     facts: {
       who: { label: 'Qui', value: '{company}, studio de développement logiciel basé à {city}.' },
-      shared: { label: 'Les deux formules', value: 'Demandes illimitées, bilan hebdomadaire et relecture par un second développeur. Sans engagement.' },
+      shared: { label: 'Les deux formules', value: 'Demandes illimitées et relecture par un second développeur. Vous pouvez nous écrire 7 jours sur 7. Sans engagement.' },
       code: { label: 'Le code', value: 'Cédé à mesure des paiements, dans un dépôt à votre nom.' },
     },
     faqTitle: 'Questions fréquentes',
@@ -840,7 +840,7 @@ export const fr = {
       description:
         'Logiciel métier sur mesure pour le BTP, l’industrie, le négoce, la formation, les cabinets comptables et juridiques, l’immobilier. Code et documentation livrés.',
       intro:
-        'Les métiers pour lesquels nous construisons le plus souvent. Le vôtre n’y figure pas ? La méthode ne change pas : nous partons de votre façon de travailler.',
+        'Voici quelques exemples de logiciels que nous pouvons développer dans différents secteurs. Si votre métier ne figure pas dans cette liste, écrivez-nous.',
     },
   },
 
@@ -856,7 +856,7 @@ export const fr = {
       description:
         'L’abonnement de développement comparé à une agence web, un freelance, une ESN en régie et un recrutement : prix, délais, engagement, propriété du code.',
       intro:
-        'Vous avez d’autres moyens de faire développer un logiciel. Nous les connaissons, et certains vous conviendront mieux que nous. Voici quand.',
+        'Selon votre projet, vous aurez peut-être intérêt à faire appel à une agence, à un freelance ou à une ESN, ou à recruter. Voici comment ces solutions se comparent à notre abonnement.',
     },
   },
 
@@ -895,7 +895,7 @@ export const fr = {
     allPages: 'Toutes les pages',
     notFoundTitle: 'Page introuvable',
     notFoundIntro:
-      'Cette adresse ne correspond à aucune page. Voici les pages du site, ainsi que le plan et les instructions pour les agents.',
+      'Cette adresse ne correspond à aucune page. Vous trouverez ci-dessous les principales pages du site.',
   },
 
   footer: {

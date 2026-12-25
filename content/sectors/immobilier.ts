@@ -18,8 +18,8 @@ export const immobilier: Sector = {
         {
           kind: 'prose',
           paragraphs: [
-            'Administrateurs de biens, syndics de copropriété et agences de transaction font construire chez La Française du Logiciel, studio de développement de Strasbourg, les outils sur mesure qui manquent autour de leur logiciel de gestion : états des lieux, extranet, suivi des travaux, mandats.',
-            'Le logiciel de comptabilité mandant tient les comptes. À côté, il reste les états des lieux sur papier, les demandes d’intervention par téléphone et les propriétaires qui appellent pour savoir où en est leur bien. C’est cet écart que nous [développons sur mesure](/conseil), branché sur les données du logiciel en place.',
+            'Depuis Strasbourg, La Française du Logiciel propose aux administrateurs de biens, aux syndics de copropriété et aux agences de transaction des logiciels sur mesure pour les états des lieux, les extranets, le suivi des travaux et les mandats.',
+            'Nous pouvons [relier ces outils](/conseil) à votre logiciel de comptabilité mandant pour suivre les demandes d’intervention et permettre aux propriétaires de consulter les informations sur leurs biens.',
           ],
         },
       ],
@@ -87,7 +87,7 @@ export const immobilier: Sector = {
     {
       question: 'Pouvez-vous construire l’extranet copropriétaires exigé par la loi ALUR ?',
       answer:
-        'Oui, à partir des documents et des données de votre logiciel de syndic. La liste des documents à y mettre se valide avec votre conseil ; nous en assurons la construction, l’accès sécurisé et l’hébergement en Europe.',
+        'Oui, à partir des documents et des données de votre logiciel de syndic. La liste des documents à y mettre se valide avec votre conseil ; nous en assurons la construction, l’accès sécurisé et la mise en place de l’hébergement.',
     },
     {
       question: 'Un état des lieux sur tablette fonctionne-t-il dans une cave sans réseau ?',
@@ -97,7 +97,7 @@ export const immobilier: Sector = {
     {
       question: 'Où sont hébergées les données des locataires et des copropriétaires ?',
       answer:
-        'En Europe par défaut, chez un hébergeur soumis au droit européen, sur des comptes ouverts au nom de votre société. Vous gardez la main sur les données et pouvez les exporter à tout moment.',
+        'Chez un hébergeur choisi avec vous, en Europe si vous le souhaitez. Les comptes sont ouverts au nom de votre société. Vous gardez la main sur les données et pouvez les exporter à tout moment.',
     },
     {
       question: 'Que se passe-t-il si nous arrêtons l’abonnement ?',

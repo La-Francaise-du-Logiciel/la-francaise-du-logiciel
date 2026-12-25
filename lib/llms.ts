@@ -48,8 +48,9 @@ scope and suitability for incremental delivery first.
 - Intensif: ${formatPrice(OFFER.intensif, 'en')} per month before VAT. Two requests in parallel
   for launches, redesigns or peaks in demand.
 
-Both plans include unlimited client-prioritised requests, review of every
-delivery by a second developer, shared tracking and a weekly review.
+Both plans include unlimited client-prioritised requests, shared progress
+tracking and review of every delivery by a second developer. Clients can
+message the team seven days a week.
 Bugs introduced by the team and reported within 30 days of delivery are
 prioritised. Rights to the code transfer as payments are made. There is
 no minimum term. The current month remains payable in full.
@@ -60,9 +61,9 @@ licences and APIs are excluded.
 ## How to make contact
 
 Send a brief through the contact form, or write to ${COMPANY.email}.
-Replies come within 24 hours, seven days a week. What helps: what the software is for,
-who uses it, what exists already, and any date you are working towards. A
-finished specification is not expected.
+The team replies to new enquiries within 24 hours, seven days a week. What
+helps: what the software is for, who uses it, what exists already, and any
+date you are working towards. A finished specification is not expected.
 
 - Contact form (English): ${absoluteUrl(path('contact', 'en'))}
 - Contact form (French): ${absoluteUrl(path('contact', 'fr'))}

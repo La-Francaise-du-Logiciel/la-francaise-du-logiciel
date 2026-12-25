@@ -55,7 +55,7 @@ export const organismesDeFormation: Sector = {
           kind: 'prose',
           paragraphs: [
             'Une formation financée par le CPF se suit dans EDOF, l’espace des organismes sur Mon Compte Formation : entrée en formation, sortie, service fait. Une prise en charge OPCO demande ses propres pièces sur le portail de chaque OPCO. L’outil dit, dossier par dossier, ce qui reste à déclarer et quels justificatifs joindre, et prépare la facture au financeur.',
-            'Quand un service ouvre une API à votre organisme, nous nous y raccordons. Sinon, la déclaration reste manuelle, mais elle se fait à partir d’une liste juste au lieu d’une mémoire.',
+            'Si le service donne accès à son API à votre organisme, nous y raccordons votre logiciel. Sinon, vous saisissez les déclarations à la main à partir de la liste des informations et des justificatifs préparée par l’outil.',
           ],
         },
       ],
@@ -97,7 +97,7 @@ export const organismesDeFormation: Sector = {
     {
       question: 'Où sont hébergées les données des stagiaires ?',
       answer:
-        'En Europe par défaut, chez un hébergeur soumis au droit européen, sur des comptes ouverts au nom de votre organisme. Le code et la documentation sont dans un dépôt à votre nom ; si vous arrêtez, tout reste chez vous, sans frais de sortie.',
+        'Nous choisissons l’hébergeur avec vous et les comptes sont ouverts au nom de votre organisme. Si vous le souhaitez, les données peuvent être hébergées en Europe, chez un hébergeur soumis au droit européen. Le code et la documentation sont dans un dépôt à votre nom ; si vous arrêtez, tout reste chez vous, sans frais de sortie.',
     },
   ],
 }

@@ -33,7 +33,7 @@ export const ileDeFrance: Location = {
           paragraphs: [
             'En grande couronne, beaucoup de PME travaillent depuis une zone d’activité : le plateau de Saclay, Marne-la-Vallée, Cergy-Pontoise, les plateformes autour de Roissy. On y trouve des sites de production, des entrepôts, des laboratoires, des sièges de PME qui ont choisi la place et l’accès routier.',
             'En petite couronne, le tissu est plus mêlé. Des sièges et des sociétés de services autour de La Défense, des ateliers et des entrepôts en Seine-Saint-Denis, des grossistes et des transporteurs dans le Val-de-Marne, autour de Rungis. Les outils diffèrent, mais le point de départ revient souvent : un processus qui tient sur des tableurs partagés et des doubles saisies entre deux logiciels qui ne se parlent pas.',
-            'Une partie de l’équipe est basée en Île-de-France. Quand une journée sur place vaut le déplacement, pour un cadrage, une restitution d’audit ou une passation, elle se cale en quelques jours. Le reste avance à distance, avec un bilan chaque semaine pour réordonner les demandes.',
+            'Une partie de l’équipe est basée en Île-de-France. Quand une journée sur place vaut le déplacement, pour un cadrage, une restitution d’audit ou une passation, elle se cale en quelques jours. Nous poursuivons ensuite le travail à distance.',
           ],
         },
       ],
@@ -44,7 +44,7 @@ export const ileDeFrance: Location = {
         {
           kind: 'prose',
           paragraphs: [
-            'Une plateforme logistique tourne rarement sur un seul logiciel. Le WMS gère les emplacements, le TMS ou les portails des transporteurs gèrent les expéditions, et entre les deux il reste des exports, des ressaisies et des fichiers envoyés par mail. Le chef de quai le sait, la direction le découvre quand une commande part en retard.',
+            'Une plateforme logistique tourne rarement sur un seul logiciel. Le WMS gère les emplacements, le TMS ou les portails des transporteurs gèrent les expéditions, et entre les deux il reste des exports, des ressaisies et des fichiers envoyés par mail.',
             'Nous construisons ce qui manque autour : un écran de préparation pensé pour le quai, un tableau de bord des expéditions du jour, une passerelle vers les commandes ou les fichiers EDI d’un client, un suivi des preuves de livraison. Ce qui est possible dépend de ce que vos logiciels exposent, qu’il s’agisse d’une API, d’un export ou d’un dépôt de fichiers.',
           ],
         },
@@ -88,7 +88,7 @@ export const ileDeFrance: Location = {
     {
       question: 'Où sont hébergées nos données ?',
       answer:
-        'En Europe par défaut, chez un hébergeur facturé à votre nom. Le code et la documentation sont dans un dépôt qui vous appartient, ce qui permet de changer de prestataire sans repartir de zéro.',
+        'Chez un hébergeur choisi avec vous, en Europe si vous le souhaitez. Il vous facture directement. Le code et la documentation sont dans un dépôt qui vous appartient, ce qui permet de changer de prestataire sans repartir de zéro.',
     },
   ],
 }

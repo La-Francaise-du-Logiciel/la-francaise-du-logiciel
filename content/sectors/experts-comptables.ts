@@ -31,7 +31,7 @@ export const expertsComptables: Sector = {
           kind: 'prose',
           paragraphs: [
             'Le client dépose ses factures et ses relevés sur un portail qui lui dit ce qui manque, mois par mois. Les relances partent seules, au rythme fixé pour chaque dossier, et remontent au collaborateur quand elles restent sans réponse. Les pièces reçues partent vers votre logiciel de production par l’import ou l’API qu’il propose.',
-            'Ces [automatisations](/conseil) sont modestes prises une à une. Ensemble, elles rendent au cabinet les heures que la saison fiscale lui prend.',
+            'Ces [automatisations](/conseil) réduisent le temps consacré à la collecte des pièces et aux relances, notamment en période fiscale.',
           ],
         },
       ],
@@ -67,7 +67,7 @@ export const expertsComptables: Sector = {
         {
           kind: 'prose',
           paragraphs: [
-            'Les données de vos clients restent en Europe, chez des hébergeurs soumis au droit européen, sur des comptes au nom du cabinet. Si un associé a bâti un classeur à macros dont tout le monde dépend, l’[audit](/audit) dit ce qu’il fait, ce qui menace de casser et ce que coûterait sa reprise dans un outil maintenu.',
+            'Les données de vos clients sont hébergées sur des comptes au nom du cabinet. Nous pouvons proposer un hébergement en Europe auprès d’un prestataire soumis au droit européen. Si un associé a bâti un classeur à macros dont tout le monde dépend, l’[audit](/audit) dit ce qu’il fait, ce qui menace de casser et ce que coûterait sa reprise dans un outil maintenu.',
           ],
         },
       ],
@@ -92,7 +92,7 @@ export const expertsComptables: Sector = {
     {
       question: 'Où sont stockées les pièces que déposent nos clients ?',
       answer:
-        'En Europe par défaut, chez un hébergeur soumis au droit européen, sur des comptes ouverts au nom du cabinet. L’hébergeur vous facture à votre nom, et le code du portail, dans un dépôt au nom du cabinet, vous appartient.',
+        'Chez un hébergeur choisi avec vous, en Europe si vous le souhaitez. Les comptes et les factures sont au nom du cabinet. Le code du portail vous appartient et se trouve dans un dépôt à votre nom.',
     },
     {
       question: 'Peut-on commencer par un seul sujet, comme les relances ?',

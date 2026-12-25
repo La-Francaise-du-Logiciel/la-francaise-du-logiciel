@@ -40,7 +40,7 @@ export const agenceWeb: Comparison = {
           kind: 'prose',
           paragraphs: [
             'Un logiciel métier vit plus longtemps que le projet qui l’a créé. Une règle de calcul change, un fournisseur modifie son export, l’équipe réclame un écran de plus. Avec une agence, chacun de ces sujets ouvre un nouveau devis ou passe par un contrat de maintenance. Dans l’abonnement, c’est une demande comme les autres.',
-            'Vous parlez directement aux développeurs qui écrivent le code. Un second développeur relit chaque livraison et nous faisons le point ensemble chaque semaine.',
+            'Vous échangez directement avec les deux développeurs. L’un écrit le code, l’autre relit chaque livraison.',
           ],
         },
       ],

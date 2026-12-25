@@ -19,7 +19,7 @@ export const negoceDistribution: Sector = {
           kind: 'prose',
           paragraphs: [
             'La Française du Logiciel, studio de développement basé à Strasbourg, construit des logiciels sur mesure pour les négociants et distributeurs B2B : portail de commande, tarifs clients, stocks et EDI, reliés à la gestion commerciale qui tient déjà vos comptes.',
-            'Dans beaucoup de négoces, la commande arrive par e-mail, le tarif du client vit dans un fichier, le stock dans un autre, et quelqu’un ressaisit le tout dans l’outil de gestion. Chaque ressaisie est une erreur en attente.',
+            'Dans beaucoup d’entreprises de négoce, les commandes arrivent par e-mail. Les tarifs clients et les stocks sont dans des fichiers séparés. Il faut ensuite tout ressaisir dans le logiciel de gestion, avec le risque de se tromper.',
           ],
         },
       ],
@@ -54,7 +54,7 @@ export const negoceDistribution: Sector = {
         {
           kind: 'prose',
           paragraphs: [
-            'Un portail ne vaut que ce que vaut son catalogue. Désignations, conditionnements, photos, fiches techniques, articles de substitution : quand ces données sont dispersées, nous construisons le référentiel produit, un PIM à votre mesure, qui alimente le portail, les fiches commerciales et les fichiers envoyés à vos clients.',
+            'Désignations, conditionnements, photos, fiches techniques, articles de substitution : quand ces données sont dispersées, nous construisons le référentiel produit, un PIM à votre mesure, qui alimente le portail, les fiches commerciales et les fichiers envoyés à vos clients.',
             'Articles, clients et tarifs restent tenus dans votre ERP ou votre gestion commerciale. L’outil s’y synchronise, si elle expose une API ou des exports, au lieu de vous faire saisir deux fois la même référence.',
           ],
         },
@@ -103,7 +103,7 @@ export const negoceDistribution: Sector = {
     {
       question: 'Où sont hébergées nos données clients et tarifaires ?',
       answer:
-        'En Europe par défaut, sur des comptes à votre nom. Chaque client ne voit que ses propres tarifs, et le code du portail vous appartient, livré dans un dépôt à votre nom.',
+        'Nous choisissons l’hébergeur avec vous et les comptes sont à votre nom. Nous pouvons prévoir un hébergement en Europe. Chaque client ne voit que ses propres tarifs. Le code du portail vous appartient et se trouve dans un dépôt à votre nom.',
     },
   ],
 }
