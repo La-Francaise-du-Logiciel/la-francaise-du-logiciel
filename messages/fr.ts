@@ -687,6 +687,11 @@ export const fr = {
       metaTitle: 'Contact',
       metaDescription:
         'Écrivez-nous pour parler de votre projet, d’un logiciel existant ou simplement poser une question. Premier contact sous 24 heures, 7 jours sur 7.',
+      booking: {
+        title: 'Réserver un appel',
+        text: 'Choisissez un créneau pour une visio de 30 minutes. Le premier appel est gratuit.',
+        cta: 'Prendre rendez-vous',
+      },
       helpTitle: 'Ce qu’il est utile de nous dire',
       helpItems: [
         'Ce que fait votre entreprise, en une phrase.',
@@ -769,9 +774,10 @@ export const fr = {
           ],
         },
         {
-          title: 'Ce que nous recevons si vous nous écrivez',
+          title: 'Les informations que nous recevons quand vous nous contactez',
           paragraphs: [
             'Si vous nous écrivez, par le formulaire du site ou par e-mail, nous recevons votre adresse, votre message et ce que vous avez choisi d’y mettre. Nous nous en servons pour vous répondre et, le cas échéant, pour préparer une proposition. Rien de tout cela n’est revendu, cédé ou utilisé pour de la prospection.',
+            'Les réservations en ligne se font sur Cal.com, un service de la société américaine Cal.com, Inc. Nous recevons notamment votre nom, votre adresse e-mail et le créneau choisi.',
             'Nous conservons ces échanges le temps de la relation commerciale, puis trois ans à compter du dernier contact. Les documents comptables liés à un projet suivent les durées légales.',
           ],
         },

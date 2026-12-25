@@ -663,6 +663,11 @@ export const en = {
       metaTitle: 'Contact',
       metaDescription:
         'Write to us about a project, about software you already run, or just to ask a question. We reply to new enquiries within 24 hours, seven days a week.',
+      booking: {
+        title: 'Book a call',
+        text: 'Pick a half-hour slot for a video call. The first call is free.',
+        cta: 'Book a time',
+      },
       helpTitle: 'What helps us to know',
       helpItems: [
         'What your company does, in a sentence.',
@@ -747,9 +752,10 @@ export const en = {
           ],
         },
         {
-          title: 'What reaches us if you write',
+          title: 'What we receive when you contact us',
           paragraphs: [
             'If you write to us, through the form or by email, we receive your address, your message and whatever you chose to put in it. We use that to reply and, where it goes further, to put a proposal together. None of it is sold, passed on, or used for cold outreach.',
+            'Online bookings are handled by Cal.com, Inc., a US company. The booking details we receive include your name, email address and chosen time slot.',
             'We keep those exchanges for as long as we are working together, then for three years from the last contact. Accounting records tied to a project follow the statutory retention periods.',
           ],
         },

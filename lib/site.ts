@@ -33,3 +33,7 @@ export function absoluteUrl(path: string): string {
 /** Tensel, our own application hosting, which the footer and the
  * sovereignty page point at. */
 export const TENSEL_URL = 'https://tensel.eu'
+
+/** Where a first call is booked: a half-hour slot on Cal.com. Linked to,
+ * never embedded, so the site still loads nothing from a third party. */
+export const BOOKING_URL = 'https://cal.com/vincentwendling/30min'

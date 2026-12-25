@@ -4,7 +4,7 @@ import { homeFaq, siteDescription, subscriptionPlans } from '@/lib/home'
 import { format, getMessages, LOCALE_LABELS, locales, type Locale } from '@/lib/i18n'
 import { formatPrice } from '@/lib/offer'
 import { PAGES, type CataloguePageId, type PublicPageId } from '@/lib/routes'
-import { absoluteUrl } from '@/lib/site'
+import { absoluteUrl, BOOKING_URL } from '@/lib/site'
 import type { MarkdownDocument, Section } from '@/lib/markdown/render'
 
 /**
@@ -178,6 +178,13 @@ const SECTIONS: Record<CataloguePageId, (locale: Locale) => readonly Section[]> 
     const messages = getMessages(locale)
     const t = messages.pages.contact
     return [
+      {
+        title: t.booking.title,
+        blocks: [
+          { kind: 'prose', paragraphs: [t.booking.text] },
+          { kind: 'entries', entries: [{ label: t.booking.cta, value: BOOKING_URL }] },
+        ],
+      },
       {
         title: t.helpTitle,
         blocks: [

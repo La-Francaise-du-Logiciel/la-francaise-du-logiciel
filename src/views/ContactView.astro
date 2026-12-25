@@ -1,8 +1,10 @@
 ---
+import Button from '@/src/components/Button.astro'
 import ContactForm from '@/src/components/ContactForm.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
 import Section from '@/src/components/Section.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
+import { BOOKING_URL } from '@/lib/site'
 
 interface Props {
   locale: Locale
@@ -17,6 +19,13 @@ const contact = messages.contact
 <PageHeader title={contact.title} intro={contact.intro} />
 <Section>
   <div class="contact">
+    <div class="contact__booking">
+      <div>
+        <h2>{t.booking.title}</h2>
+        <p>{t.booking.text}</p>
+      </div>
+      <Button href={BOOKING_URL}>{t.booking.cta}</Button>
+    </div>
     <ContactForm locale={locale} />
     <aside>
       <h2>{t.helpTitle}</h2>

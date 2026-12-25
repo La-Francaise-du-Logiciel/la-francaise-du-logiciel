@@ -11,7 +11,7 @@ import { locationPath, locationsIndexPath } from '@/lib/locations'
 import { sectorPath, sectorsIndexPath } from '@/lib/sectors'
 import { getMessages, LOCALE_ENGLISH_NAMES, locales, type Locale } from '@/lib/i18n'
 import { CATALOGUE_PAGES, PAGES, path, type CataloguePageId } from '@/lib/routes'
-import { absoluteUrl } from '@/lib/site'
+import { absoluteUrl, BOOKING_URL } from '@/lib/site'
 
 /**
  * llms.txt, in the format described at llmstxt.org.
@@ -65,6 +65,7 @@ The team replies to new enquiries within 24 hours, seven days a week. What
 helps: what the software is for, who uses it, what exists already, and any
 date you are working towards. A finished specification is not expected.
 
+- Book a half-hour video call: ${BOOKING_URL}
 - Contact form (English): ${absoluteUrl(path('contact', 'en'))}
 - Contact form (French): ${absoluteUrl(path('contact', 'fr'))}
 - Email: ${COMPANY.email}`

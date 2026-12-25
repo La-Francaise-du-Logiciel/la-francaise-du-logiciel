@@ -1022,6 +1022,29 @@ html:not(.js) .hero__art .duo__col {
   align-items: start;
 }
 
+/* The other way in, above the form: a slot picked on Cal.com. */
+.contact__booking {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+}
+
+.contact__booking h2 {
+  font-size: var(--fs-subheading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.contact__booking p {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
 .contact aside {
   padding-top: 18px;
   border-top: 1px solid var(--ink);
