@@ -77,13 +77,13 @@ export const industrie: Sector = {
     {
       question: 'Combien coûte un logiciel de suivi de production sur mesure ?',
       answer:
-        `${monthlyRatesFr} Pour un premier atelier, commencez par exemple par la saisie des temps sur une ligne.`,
+        `${monthlyRatesFr} Pour un premier atelier, commencez par exemple par la saisie des temps sur une ligne. Nous privilégions l’abonnement, mais nous pouvons aussi travailler au forfait si votre projet s’y prête mieux.`,
     },
     {
       question:
         'Votre outil peut-il se connecter à notre ERP (Sage X3, SAP Business One, Divalto, Silex…) ?',
       answer:
-        'Oui, si l’ERP expose une API ou des exports exploitables : nous le vérifions au cadrage, avant de fixer un prix. Nous travaillons avec ce que votre installation met à disposition.',
+        'Oui, si votre ERP dispose d’une API ou permet d’exporter les données nécessaires. Nous le vérifions avec vous avant de commencer le développement.',
     },
     {
       question: 'Récupérez-vous les données des machines et des automates ?',

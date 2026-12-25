@@ -307,7 +307,7 @@ export const fr = {
         {
           question: 'Et pour un produit complet à créer de zéro ?',
           answer:
-            'Parlons d’abord de la première version dont vos utilisateurs ont besoin. Nous verrons ensemble si le projet se prête à des livraisons successives par abonnement.',
+            'Parlons d’abord de la première version dont vos utilisateurs ont besoin. Nous privilégions l’abonnement pour avancer par étapes. Si le projet s’y prête, nous pouvons aussi travailler au forfait.',
         },
         {
           question: 'Combien de demandes pouvez-vous livrer en un mois ?',

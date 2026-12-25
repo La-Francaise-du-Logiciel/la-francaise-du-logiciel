@@ -77,7 +77,7 @@ export const agenceWeb: Comparison = {
     {
       question: 'Et si j’ai besoin d’un prix ferme ?',
       answer:
-        'Le montant mensuel est fixe pour chaque formule. Si vous avez besoin d’un prix total et d’une date de livraison garantis avant de commencer, privilégiez une agence qui les inscrit dans son devis.',
+        'Chaque formule d’abonnement a un prix mensuel fixe. Si vous avez besoin de connaître le coût total du projet avant de commencer, nous pouvons aussi vous proposer un forfait. L’abonnement ne garantit aucune date de livraison.',
     },
     {
       question: 'Comment arrêter l’abonnement ?',

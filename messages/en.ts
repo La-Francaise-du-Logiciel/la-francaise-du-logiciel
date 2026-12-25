@@ -289,7 +289,7 @@ export const en = {
         {
           question: 'What about building an entire product from scratch?',
           answer:
-            'Let’s discuss the first version you want people to use. Together we can decide whether the project suits incremental delivery by subscription.',
+            'Let’s discuss what your users need from the first version. We prefer to work in stages on a subscription, but we can also quote a fixed price if that suits your project.',
         },
         {
           question: 'How many requests can you deliver in a month?',

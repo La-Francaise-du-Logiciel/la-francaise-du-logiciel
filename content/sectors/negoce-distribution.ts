@@ -77,13 +77,13 @@ export const negoceDistribution: Sector = {
     {
       question: 'Combien coûte un portail de commande B2B sur mesure ?',
       answer:
-        `${monthlyRatesFr} Intensif permet de travailler sur les tarifs par client et la synchronisation avec votre ERP en parallèle.`,
+        `${monthlyRatesFr} Intensif permet de travailler sur les tarifs par client et la synchronisation avec votre ERP en parallèle. Nous privilégions l’abonnement, mais nous pouvons aussi travailler au forfait si votre projet s’y prête mieux.`,
     },
     {
       question:
         'Le portail peut-il se connecter à notre ERP ou gestion commerciale (Sage 100, Divalto, EBP…) ?',
       answer:
-        'Oui, si elle expose une API ou des exports réguliers : articles, clients, tarifs et stocks en descendent, les commandes y remontent. Nous le vérifions au cadrage, avant de fixer un prix.',
+        'Oui, si votre logiciel dispose d’une API ou permet des exports réguliers. Le portail peut ainsi récupérer les articles, les clients, les tarifs et les stocks. Nous vérifions aussi comment lui transmettre les commandes avant de commencer le développement.',
     },
     {
       question: 'Gérez-vous l’EDI avec nos clients grands comptes ?',

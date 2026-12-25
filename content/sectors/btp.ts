@@ -83,7 +83,7 @@ export const btp: Sector = {
       question:
         'Pouvez-vous relier notre logiciel de devis (Batappli, Onaya, EBP Bâtiment, Obat…) à nos autres outils ?',
       answer:
-        'Oui, si le logiciel expose une API ou des exports exploitables : c’est la première chose que nous vérifions, avant de chiffrer. Nous travaillons avec ce que l’outil met à disposition.',
+        'Oui, si votre logiciel dispose d’une API ou permet d’exporter les données nécessaires. Nous le vérifions avec vous avant de commencer le développement.',
     },
     {
       question: 'L’application de chantier fonctionne-t-elle sans réseau ?',
