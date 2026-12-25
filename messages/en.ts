@@ -248,9 +248,21 @@ export const en = {
       lede: 'You work directly with us. One of us develops each change and the other reviews it. We go over progress with you every week.',
       /** Alt text of a portrait; {name} is the founder's name. */
       portraitAlt: 'Portrait of {name}',
+      /** Accessible name of the link; {name} is the founder's name. */
+      linkedinLabel: 'LinkedIn, {name}',
       people: [
-        { name: 'Vincent Wendling', city: 'Paris', portrait: '/images/founders/vincent-wendling.webp' },
-        { name: 'Filipe Augusto', city: 'Strasbourg', portrait: '/images/founders/filipe-augusto.webp' },
+        {
+          name: 'Vincent Wendling',
+          role: 'Co-founder, full-stack developer',
+          portrait: '/images/founders/vincent-wendling',
+          linkedin: 'https://www.linkedin.com/in/vincent-wendling/',
+        },
+        {
+          name: 'Filipe Augusto',
+          role: 'Co-founder, DevOps and data',
+          portrait: '/images/founders/filipe-augusto',
+          linkedin: 'https://www.linkedin.com/in/augustofilipe/',
+        },
       ],
     },
 
@@ -375,7 +387,7 @@ export const en = {
     responseTime: 'We reply to new enquiries within 24 hours, seven days a week',
     closing: {
       title: 'Let’s talk.',
-      lead: 'A free hour with Vincent, by phone or video call.',
+      lead: 'Tell us about your project, by phone or video call. The first call is free.',
       cta: 'Book a call',
     },
   },

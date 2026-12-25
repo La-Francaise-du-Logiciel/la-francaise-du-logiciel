@@ -77,7 +77,7 @@ function home(locale: Locale): MarkdownDocument {
       {
         title: h.founders.title,
         intro: h.founders.lede,
-        blocks: [{ kind: 'bullets', items: h.founders.people.map((person) => `${person.name}, ${person.city}`) }],
+        blocks: [{ kind: 'bullets', items: h.founders.people.map((person) => `[${person.name}](${person.linkedin}): ${person.role}`) }],
       },
       {
         title: h.faq.title,

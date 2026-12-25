@@ -1,23 +1,13 @@
 ---
 import { format, getMessages, type Locale } from '@/lib/i18n'
 import { ANCHORS } from '@/lib/routes'
-import Painting from '@/src/components/Painting.astro'
 
 /**
- * Who does the work. The two cards sit on a painting (Degas, Chez la
- * modiste). A portrait, when the catalogue gives one, is printed in ink on
- * the paper: greyscale multiplied onto the paper tone, with a fine grain,
- * so a small photograph reads as a print rather than a snapshot and keeps
- * the face. Its colour develops when it comes into view, or on hover. Without a photograph, the frame
- * keeps its place with a field of dots.
- *
- * The sources are small (200 px square), so a crop can move the face to
- * the frame's centre and enlarge it a little.
+ * Who does the work: two large portraits printed in ink dots, a role
+ * and a link each. The print is the photograph seen through a paper screen
+ * (scripts/build-portraits.mjs); in view, or on hover, the ink takes the
+ * photograph's colours.
  */
-const CROPS: Record<string, { focus: string; zoom: number }> = {
-  '/images/founders/vincent-wendling.webp': { focus: '52% 42%', zoom: 1 },
-  '/images/founders/filipe-augusto.webp': { focus: '46% 30%', zoom: 1.3 },
-}
 interface Props {
   locale: Locale
 }
@@ -26,41 +16,35 @@ const { locale } = Astro.props
 const t = getMessages(locale).home.founders
 ---
 
-<section class="home-sec" id={ANCHORS.founders} aria-labelledby="who-title">
-  <div class="wrap who">
+<section class="home-sec wrap" id={ANCHORS.founders} aria-labelledby="who-title">
+  <div class="who">
     <h2 class="t" id="who-title" data-reveal>{t.title}</h2>
     <p class="who__lede" data-reveal>{t.lede}</p>
   </div>
-  <div class="band band--who has-duo">
-    <Painting name="modiste" sizes="100vw" />
-    <div class="pair">
-      {
-        t.people.map((person) => (
-          <div class="founder" data-reveal data-develop>
-            {person.portrait ? (
-              <div
-                class="portrait portrait--print"
-                style={`--focus: ${CROPS[person.portrait]?.focus ?? '50% 40%'}; --zoom: ${CROPS[person.portrait]?.zoom ?? 1}`}
-              >
-                <img
-                  class="portrait__ink"
-                  src={person.portrait}
-                  width="200"
-                  height="200"
-                  alt={format(t.portraitAlt, { name: person.name })}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            ) : (
-              <div class="portrait portrait--empty" />
-            )}
-            <h3>{person.name}</h3>
-            <p>{person.city}</p>
+  <div class="founders">
+    {
+      t.people.map((person) => (
+        <div class="founder" data-develop>
+          <div class="portrait">
+            <img
+              class="portrait__photo"
+              src={`${person.portrait}-photo.webp`}
+              width="700"
+              height="700"
+              alt={format(t.portraitAlt, { name: person.name })}
+              loading="lazy"
+              decoding="async"
+            />
+            <img src={`${person.portrait}-screen.webp`} width="1120" height="1120" alt="" loading="lazy" decoding="async" />
           </div>
-        ))
-      }
-    </div>
+          <h3>{person.name}</h3>
+          <p>{person.role}</p>
+          <a class="tlink" href={person.linkedin} aria-label={format(t.linkedinLabel, { name: person.name })}>
+            LinkedIn
+          </a>
+        </div>
+      ))
+    }
   </div>
 </section>
 

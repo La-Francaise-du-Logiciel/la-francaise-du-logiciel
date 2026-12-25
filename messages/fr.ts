@@ -262,13 +262,25 @@ export const fr = {
     founders: {
       title: 'Vous parlez à ceux qui construisent.',
       lede: 'Vous échangez directement avec nous. L’un développe, l’autre relit chaque livraison. Chaque semaine, nous faisons le point avec vous.',
-      /* `portrait` is a path under public/, or '' for the card without a
-         photograph. */
+      /* `portrait` is a path under public/, without the suffixes of the two
+         files scripts/build-portraits.mjs makes. */
       /** Alt text of a portrait; {name} is the founder's name. */
       portraitAlt: 'Portrait de {name}',
+      /** Accessible name of the link; {name} is the founder's name. */
+      linkedinLabel: 'LinkedIn de {name}',
       people: [
-        { name: 'Vincent Wendling', city: 'Paris', portrait: '/images/founders/vincent-wendling.webp' },
-        { name: 'Filipe Augusto', city: 'Strasbourg', portrait: '/images/founders/filipe-augusto.webp' },
+        {
+          name: 'Vincent Wendling',
+          role: 'Cofondateur, développeur full stack',
+          portrait: '/images/founders/vincent-wendling',
+          linkedin: 'https://www.linkedin.com/in/vincent-wendling/',
+        },
+        {
+          name: 'Filipe Augusto',
+          role: 'Cofondateur, DevOps et data',
+          portrait: '/images/founders/filipe-augusto',
+          linkedin: 'https://www.linkedin.com/in/augustofilipe/',
+        },
       ],
     },
 
@@ -399,7 +411,7 @@ export const fr = {
        the thin capitals fill the column. */
     closing: {
       title: 'Parlons-en.',
-      lead: 'Une heure offerte avec Vincent, au téléphone ou en visio.',
+      lead: 'Racontez-nous votre projet, au téléphone ou en visio. Le premier appel est gratuit.',
       cta: 'Réserver un appel',
     },
   },
