@@ -1,4 +1,5 @@
 import { COMPANY } from '@/lib/company'
+import { CLIENTS } from '@/lib/clients'
 import { homeFaq, siteDescription, subscriptionPlans } from '@/lib/home'
 import { format, getMessages, LOCALE_LABELS, locales, type Locale } from '@/lib/i18n'
 import { formatPrice } from '@/lib/offer'
@@ -34,7 +35,7 @@ function links(id: PublicPageId, locale: Locale) {
 
 /**
  * The home page, in the order of the view: the offer and its price, the
- * two plans and their terms, ownership, the founders, the questions, the
+ * clients, the two plans and their terms, ownership, the founders, the questions, the
  * call. Prices come from lib/offer through lib/home.
  */
 function home(locale: Locale): MarkdownDocument {
@@ -48,6 +49,10 @@ function home(locale: Locale): MarkdownDocument {
     locale,
     intro: `${h.hero.lede.before}${h.hero.lede.after}`,
     sections: [
+      {
+        title: h.clients.title,
+        blocks: [{ kind: 'bullets', items: CLIENTS.map((client) => client.name) }],
+      },
       {
         title: h.offer.name,
         intro: h.hero.terms,

@@ -1,6 +1,7 @@
 ---
 import ContactCta from '@/src/components/ContactCta.astro'
 import Faq from '@/src/components/Faq.astro'
+import Clients from '@/src/components/home/Clients.astro'
 import Founders from '@/src/components/home/Founders.astro'
 import Hero from '@/src/components/home/Hero.astro'
 import Offer from '@/src/components/home/Offer.astro'
@@ -13,8 +14,9 @@ import { ANCHORS } from '@/lib/routes'
 
 /**
  * The home page, built around the subscription: what it is and its price,
- * the plans and their terms, the product on a painting, ownership,
- * the founders, the terms as questions, the seal, and the call.
+ * who we have worked with, the plans and their terms, the product on a
+ * painting, ownership, the founders, the terms as questions, the seal,
+ * and the call.
  */
 interface Props {
   locale: Locale
@@ -25,6 +27,7 @@ const t = getMessages(locale)
 ---
 
 <Hero locale={locale} />
+<Clients locale={locale} />
 <Offer locale={locale} />
 <Stage locale={locale} />
 <Ownership locale={locale} />

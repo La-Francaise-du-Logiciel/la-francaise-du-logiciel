@@ -160,6 +160,11 @@ export const en = {
       },
     },
 
+    /* The logos themselves are in lib/clients. */
+    clients: {
+      title: 'They have already worked with us.',
+    },
+
     offer: {
       select: 'Choose {plan}',
       enquiry: 'Hello, I’m interested in the {plan} plan.',

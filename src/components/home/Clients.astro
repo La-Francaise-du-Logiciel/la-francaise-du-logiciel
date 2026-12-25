@@ -1,0 +1,33 @@
+---
+import { CLIENTS } from '@/lib/clients'
+import { getMessages, type Locale } from '@/lib/i18n'
+
+/** Who we have worked with: one line of logos, in ink on the paper. */
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getMessages(locale).home.clients
+---
+
+<section class="wrap clients" aria-labelledby="clients-title">
+  <h2 class="clients__title" id="clients-title">{t.title}</h2>
+  <ul class="clients__row" role="list">
+    {
+      CLIENTS.map((client) => (
+        <li>
+          <img
+            src={client.src}
+            alt={client.name}
+            width={client.width}
+            height={client.height}
+            style={`--shown: ${client.shown}px`}
+            loading="lazy"
+            decoding="async"
+          />
+        </li>
+      ))
+    }
+  </ul>
+</section>

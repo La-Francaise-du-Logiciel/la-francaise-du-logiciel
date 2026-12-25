@@ -174,6 +174,11 @@ export const fr = {
       },
     },
 
+    /* The logos themselves are in lib/clients. */
+    clients: {
+      title: 'Ils ont déjà travaillé avec nous.',
+    },
+
     offer: {
       select: 'Choisir {plan}',
       enquiry: 'Bonjour, je m’intéresse à la formule {plan}.',
