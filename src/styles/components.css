@@ -393,6 +393,10 @@
   margin-top: 1em;
 }
 
+.block-section .card-grid + p {
+  margin-top: 28px;
+}
+
 .block-section__intro {
   color: var(--ink-2);
 }

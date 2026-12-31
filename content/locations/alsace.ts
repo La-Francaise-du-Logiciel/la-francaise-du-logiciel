@@ -1,4 +1,4 @@
-import { monthlyRatesFr } from '@/lib/offer'
+import { formatPrice, monthlyRatesFr, OFFER } from '@/lib/offer'
 import type { Location } from '@/lib/locations'
 
 export const alsace: Location = {
@@ -10,17 +10,69 @@ export const alsace: Location = {
   metaTitle: 'Développement de logiciel sur mesure en Alsace',
   title: 'Développement de logiciel sur mesure en Alsace.',
   description:
-    'Logiciel sur mesure en Alsace, hors Strasbourg : outils métier pour les PME de Mulhouse, Colmar ou Haguenau, documents bilingues, cadrage dans vos locaux.',
+    'Logiciel sur mesure en Alsace : outils métier pour les PME de Mulhouse, Colmar, Haguenau et Strasbourg, prix mensuel affiché, cadrage dans vos locaux.',
   published: '2026-09-06',
-  updated: '2026-12-11',
+  updated: '2026-12-31',
   sections: [
     {
       blocks: [
         {
           kind: 'prose',
           paragraphs: [
-            'La Française du Logiciel construit des logiciels métier sur mesure pour les PME industrielles, les négoces et les entreprises familiales d’Alsace, dans le Haut-Rhin comme dans le Bas-Rhin hors de Strasbourg.',
+            'La Française du Logiciel construit des logiciels métier sur mesure pour les PME industrielles, les négoces et les entreprises familiales d’Alsace, dans le Bas-Rhin comme dans le Haut-Rhin.',
             'Mulhouse, Colmar, Haguenau, Sélestat, Saverne, Guebwiller : nous venons chez vous, en ville, dans les vallées ou dans les zones d’activité qui les relient. Pour un projet dans l’Eurométropole, voyez notre page [logiciel sur mesure à Strasbourg](/logiciel-sur-mesure/strasbourg).',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Les outils que nous développons pour les PME alsaciennes',
+      blocks: [
+        {
+          kind: 'cards',
+          items: [
+            {
+              title: 'Suivi de production',
+              desc: 'Les ordres de fabrication, les temps et les rebuts saisis au poste, et l’avancement de chaque commande visible depuis le bureau.',
+            },
+            {
+              title: 'Chiffrage et devis',
+              desc: 'Vos gammes, vos coûts matière et vos remises dans un même calcul, avec un devis en français ou en allemand à la sortie.',
+            },
+            {
+              title: 'Stocks et commandes',
+              desc: 'Les quantités par dépôt, les réservations et un portail où vos clients commandent à leurs tarifs.',
+            },
+            {
+              title: 'Chantiers et tournées',
+              desc: 'Le planning des équipes, les bons signés sur téléphone et les photos, pour les entreprises du bâtiment et les services de maintenance.',
+            },
+          ],
+        },
+        {
+          kind: 'prose',
+          paragraphs: [
+            'Nous détaillons ces outils par métier : [industrie](/logiciel-metier/industrie), [négoce et distribution](/logiciel-metier/negoce-distribution), [bâtiment](/logiciel-metier/btp).',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Comment démarre un projet',
+      blocks: [
+        {
+          kind: 'bullets',
+          items: [
+            'Un premier appel gratuit, d’une demi-heure en général. Vous décrivez le problème et nous vous disons si un logiciel sur mesure est la bonne réponse.',
+            'Une visite dans vos locaux. Nous regardons le travail se faire et nous listons les fichiers et les logiciels à reprendre ou à relier.',
+            'Une première version limitée à un seul usage, par exemple la saisie des temps sur une ligne. Votre équipe s’en sert et nous dit ce qui gêne.',
+            'La suite, demande par demande, dans l’ordre que vous fixez. Un second développeur relit chaque livraison.',
+          ],
+        },
+        {
+          kind: 'prose',
+          paragraphs: [
+            'Vous hésitez avec une embauche ? Nous avons comparé l’abonnement et le [recrutement d’un développeur](/comparer/recruter-un-developpeur).',
           ],
         },
       ],
@@ -68,7 +120,7 @@ export const alsace: Location = {
     {
       question: 'Combien coûte un logiciel sur mesure pour une PME alsacienne ?',
       answer:
-        `${monthlyRatesFr} En Alsace, une PME peut ainsi faire évoluer son logiciel d’atelier au rythme de ses besoins.`,
+        `${monthlyRatesFr} Six mois avec Essentiel reviennent à ${formatPrice(OFFER.essentiel * 6, 'fr')} HT, hors hébergement et licences. Vous arrêtez quand vous voulez, le mois commencé est dû. Nous pouvons aussi travailler au forfait si votre projet s’y prête mieux.`,
     },
     {
       question: 'Vous déplacez-vous à Mulhouse, Colmar ou Haguenau ?',
