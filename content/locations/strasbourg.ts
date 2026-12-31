@@ -1,4 +1,4 @@
-import { monthlyRatesFr } from '@/lib/offer'
+import { formatPrice, monthlyRatesFr, OFFER } from '@/lib/offer'
 import type { Location } from '@/lib/locations'
 
 export const strasbourg: Location = {
@@ -10,9 +10,9 @@ export const strasbourg: Location = {
   metaTitle: 'Développement de logiciel sur mesure à Strasbourg',
   title: 'Développement de logiciel sur mesure à Strasbourg.',
   description:
-    'Logiciel sur mesure à Strasbourg : outils métier et applications web pour l’Eurométropole, rendez-vous dans vos locaux, code livré dans un dépôt à votre nom.',
+    'Logiciel métier et application web sur mesure à Strasbourg : prix mensuel affiché, rendez-vous dans vos locaux, code livré dans un dépôt à votre nom.',
   published: '2026-09-06',
-  updated: '2026-12-11',
+  updated: '2026-12-31',
   sections: [
     {
       blocks: [
@@ -20,6 +20,65 @@ export const strasbourg: Location = {
           kind: 'prose',
           paragraphs: [
             'La Française du Logiciel est un studio de développement immatriculé à Strasbourg, qui construit des logiciels métier et des applications web sur mesure pour les entreprises, les cabinets et les associations de Strasbourg et de l’Eurométropole.',
+            'Nous nous déplaçons aussi à Schiltigheim, Illkirch-Graffenstaden, Ostwald, Lingolsheim, Bischheim ou Entzheim. Ailleurs dans la région, voyez notre page [logiciel sur mesure en Alsace](/logiciel-sur-mesure/alsace).',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Les logiciels que nous développons à Strasbourg',
+      blocks: [
+        {
+          kind: 'cards',
+          items: [
+            {
+              title: 'Suivi des clients et des dossiers',
+              desc: 'Un CRM limité aux étapes que vous suivez, avec les relances, les pièces jointes et l’historique de chaque dossier.',
+            },
+            {
+              title: 'Devis et facturation',
+              desc: 'Un devis calculé avec vos tarifs, repris dans la facture sans ressaisie, puis transmis à votre logiciel comptable quand il le permet.',
+            },
+            {
+              title: 'Planning et interventions',
+              desc: 'Qui va où, avec quel matériel, et le compte rendu rempli sur place depuis un téléphone.',
+            },
+            {
+              title: 'Espace client ou adhérent',
+              desc: 'Vos clients déposent leurs documents, suivent leur demande et retrouvent leurs factures sans vous appeler.',
+            },
+            {
+              title: 'Reprise d’un fichier Excel ou d’une base Access',
+              desc: 'Nous reprenons les données et les règles de calcul dans une application que plusieurs personnes peuvent utiliser en même temps.',
+            },
+            {
+              title: 'Liaison entre vos logiciels',
+              desc: 'Une commande saisie une fois arrive dans la comptabilité, le stock et le tableau de bord, si vos logiciels ont une API ou un export.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Quand choisir un logiciel sur mesure',
+      blocks: [
+        {
+          kind: 'prose',
+          paragraphs: [
+            'Pour la comptabilité, la paie ou la messagerie, prenez un logiciel du marché. Il coûte moins cher et son éditeur suit la réglementation à votre place.',
+            'Le sur-mesure se justifie quand vos règles ne rentrent pas dans ces logiciels, quand vos équipes recopient les mêmes données d’un écran à l’autre, ou quand un tableur est devenu l’outil principal d’un service. Vous pouvez aussi garder le logiciel en place et nous faire développer la partie qui manque.',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Combien coûte un logiciel sur mesure à Strasbourg',
+      blocks: [
+        {
+          kind: 'prose',
+          paragraphs: [
+            `${monthlyRatesFr} Avec Essentiel, trois mois de développement reviennent donc à ${formatPrice(OFFER.essentiel * 3, 'fr')} HT et six mois à ${formatPrice(OFFER.essentiel * 6, 'fr')} HT.`,
+            'La durée dépend surtout du nombre d’écrans, des données à reprendre et des logiciels à relier. L’hébergement, les licences et les API se paient en plus, directement à leurs fournisseurs. Si vous avez besoin d’un prix total avant de commencer, nous pouvons travailler au forfait.',
           ],
         },
       ],
@@ -65,8 +124,10 @@ export const strasbourg: Location = {
           kind: 'prose',
           paragraphs: [
             'Avant de signer avec un prestataire strasbourgeois, nous ou un autre, posez trois questions. Qui écrit le code, et qui le relit ? À qui appartient le dépôt ? Que se passe-t-il le jour où vous arrêtez ?',
+            'Sur un devis, vérifiez que la reprise de vos données, les tests, la documentation et la correction des bugs après livraison sont écrits noir sur blanc. Demandez aussi ce qui sera facturé en plus.',
             'Chez nous, un développeur cadre chaque demande et un second relit chaque livraison. Nous utilisons l’IA pour préparer du code, que nous vérifions et testons. Le dépôt est à votre nom dès le départ, et arrêter ne coûte rien de plus que le mois commencé.',
             'Vous classez vos demandes dans un tableau partagé. Nous traitons une demande à la fois avec Essentiel ou deux en parallèle avec Intensif. Pour reprendre un outil hérité, la première étape peut être un [audit](/audit).',
+            'Pour choisir entre plusieurs types de prestataires, nous comparons notre abonnement avec [une agence web](/comparer/agence-web), [un freelance](/comparer/freelance) et [une ESN](/comparer/esn).',
           ],
         },
       ],
@@ -74,9 +135,9 @@ export const strasbourg: Location = {
   ],
   faq: [
     {
-      question: 'Combien coûte un développeur logiciel sur mesure à Strasbourg ?',
+      question: 'Combien de temps faut-il pour développer un logiciel sur mesure ?',
       answer:
-        `${monthlyRatesFr} À Strasbourg, vous pouvez commencer par une seule demande, comme la reprise d’une application existante.`,
+        'Cela dépend du nombre d’écrans, des données à reprendre et des logiciels à relier. Nous découpons le projet en étapes, et la première version utilisable passe avant le reste. L’abonnement ne comprend pas de délai garanti.',
     },
     {
       question: 'Pouvez-vous venir dans nos locaux à Strasbourg ?',

@@ -420,10 +420,10 @@ export const fr = {
     conseil: {
       metaTitle: 'Développement de logiciel sur mesure',
       metaDescription:
-        'Sites, logiciels métier et automatisations par abonnement. Vous fixez les priorités, nous développons et relisons chaque livraison.',
-      title: 'Nous construisons l’outil qui manque à votre équipe.',
+        'Développement de logiciel sur mesure par abonnement : applications métier, sites et automatisations. Vous fixez les priorités, le code est à vous.',
+      title: 'Nous développons le logiciel sur mesure qui manque à votre équipe.',
       intro:
-        'Nous développons des logiciels adaptés à la façon dont vos équipes travaillent, à partir de vos outils actuels et de vos règles de gestion.',
+        'Il s’adapte à la façon dont vos équipes travaillent, à partir de vos outils actuels et de vos règles de gestion.',
       build: {
         title: 'Ce que nous construisons',
         items: [

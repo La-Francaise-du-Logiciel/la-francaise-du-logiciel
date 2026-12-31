@@ -6,6 +6,7 @@ import LandingFacts from '@/src/components/LandingFacts.astro'
 import LinkList from '@/src/components/LinkList.astro'
 import PageHeader from '@/src/components/PageHeader.astro'
 import RailSection from '@/src/components/RailSection.astro'
+import Clients from '@/src/components/home/Clients.astro'
 import { getMessages, type Locale } from '@/lib/i18n'
 import type { FaqItem, Section as Body } from '@/lib/markdown/render'
 
@@ -15,7 +16,7 @@ import type { FaqItem, Section as Body } from '@/lib/markdown/render'
  * place or trade, and they link to each other and to the service pages.
  *
  * Facts first, so a reader or an engine gets who, what and how much before
- * the argument; then the page's own sections; then its questions. The
+ * the argument; who we have worked with; then the page's own sections; then its questions. The
  * markdown form follows the same order (lib/landing).
  */
 interface Props {
@@ -30,6 +31,7 @@ const t = getMessages(page.locale)
 
 <PageHeader title={page.title} intro={page.description} />
 <LandingFacts locale={page.locale} />
+<Clients locale={page.locale} />
 <div class="landing wrap">
   <BlockSections sections={page.sections} />
 </div>
