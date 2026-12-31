@@ -79,7 +79,7 @@ Read each result: `wait` hides a failure. Revert a fix you can't get to pass, an
 
 ## 6. Push
 
-One commit, saying what changed on which page and which query it is for. Push the branch and open a pull request to `master`. Vercel builds a preview from it: open the preview and check the new text is there. If there is no fix, there is no branch to push.
+One commit, saying what changed on which page and which query it is for. Push the branch and open a pull request to `master`. Vercel builds a preview from it and comments with the link. The preview needs a Vercel login, so a plain fetch gets a redirect: check that the Vercel check passed, and rely on the pages you looked at in step 5. If there is no fix, there is no branch to push.
 
 ## 7. Report
 
